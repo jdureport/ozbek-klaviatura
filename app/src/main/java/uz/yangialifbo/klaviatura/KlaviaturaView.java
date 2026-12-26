@@ -34,6 +34,14 @@ public class KlaviaturaView extends View {
         boolean onKeyLongPress(Key key);
         /** Böş joyni surib til almaştiriş: +1 — keyingi, -1 — oldingi. */
         void onSpaceSwipe(int direction);
+        /** Böş joyni bosib turib surish: kursor {@code steps} belgiga suriladi. */
+        void onCursorMove(int steps);
+        /** ⌫ ni çapga surish: oxirgi {@code words} ta söz belgilanadi (0 — heç narsa). */
+        void onDeleteSwipe(int words);
+        /** ⌫ qöyib yuborildi — belgilangan matn öçiriladi. */
+        void onDeleteSwipeEnd();
+        /** Harflar ustidan çizilgan yöl (söz çizib yoziş). */
+        void onGlide(float[] xs, float[] ys, int n);
     }
 
     public static final int SHIFT_OFF = 0;
@@ -59,11 +67,27 @@ public class KlaviaturaView extends View {
     private final SparseArray<Press> presses = new SparseArray<>();
 
     private List<List<Key>> rows = new ArrayList<>();
-    private final Key[] suggestionKeys = new Key[3];
+    /** Takliflar qatori: odatda 3 ta, emoji qidiruvida 8 tagaça. */
+    private final Key[] suggestionKeys = new Key[8];
     private List<String> suggestions = new ArrayList<>();
     private boolean stripVisible = true;
     private final Key[] toolKeys = {
-            new Key(Key.TOOL_CLIP, "", null, 1f), new Key(Key.TOOL_SETTINGS, "", null, 1f)};
+            new Key(Key.TOOL_CLIP, "", null, 1f), new Key(Key.TOOL_CONVERT, "", null, 1f),
+            new Key(Key.TOOL_ONEHAND, "", null, 1f), new Key(Key.TOOL_MIC, "", null, 1f),
+            new Key(Key.TOOL_SETTINGS, "", null, 1f)};
+    private final Path micPath = new Path();
+    private final Path oneHandPath = new Path();
+    private final Path chevronLeft = new Path();
+    private final Path chevronRight = new Path();
+    private final Path expandPath = new Path();
+    /** Bir qöl rejimi: 0 — öçiq, 1 — çapda, 2 — öngda. */
+    private int oneHand;
+    private final Key[] sideKeys = {
+            new Key(Key.ONEHAND_SWAP, "", null, 1f), new Key(Key.ONEHAND_EXIT, "", null, 1f)};
+    private boolean glideEnabled;
+    private final Paint trailPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path trailPath = new Path();
+    private float cursorStep, deleteStep;
     private final Path clipPath = new Path();
     private final Path gearPath = new Path();
     private final Path smilePath = new Path();
@@ -89,8 +113,24 @@ public class KlaviaturaView extends View {
 
     private final class Press implements Runnable {
         Key key;
-        float startX;
+        float startX, startY, lastX;
         boolean consumed;
+        boolean cursorMode, cursorMoved;   // böş joy: bosib turib surish
+        boolean deleteSwipe;               // ⌫: çapga surish
+        int delWords;
+        boolean glide;                     // harflar ustidan çiziş
+        float[] xs = new float[64], ys = new float[64];
+        int n;
+
+        void addPoint(float x, float y) {
+            if (n == xs.length) {
+                xs = java.util.Arrays.copyOf(xs, n * 2);
+                ys = java.util.Arrays.copyOf(ys, n * 2);
+            }
+            xs[n] = x;
+            ys[n] = y;
+            n++;
+        }
 
         Press(Key key) {
             this.key = key;
@@ -98,7 +138,16 @@ public class KlaviaturaView extends View {
 
         @Override
         public void run() {
-            if (consumed || listener == null) return;
+            if (consumed || listener == null || glide || deleteSwipe) return;
+            if (key.type == Key.SPACE) {
+                // Bosib turiş — kursor rejimi; qimirlatilmasa, qöyib yuborilganda klaviatura tanlaş.
+                cursorMode = true;
+                consumed = true;
+                lastX = startX;
+                performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                invalidate();
+                return;
+            }
             if (listener.onKeyLongPress(key)) {
                 consumed = true;
                 performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -184,6 +233,37 @@ public class KlaviaturaView extends View {
             gearPath.lineTo((float) (12 + 9.5 * Math.cos(a)), (float) (12 + 9.5 * Math.sin(a)));
         }
 
+        // Mikrofon
+        micPath.addRoundRect(new RectF(9, 3, 15, 14), 3, 3, Path.Direction.CW);
+        micPath.moveTo(5.5f, 11);
+        micPath.cubicTo(5.5f, 19, 18.5f, 19, 18.5f, 11);
+        micPath.moveTo(12, 17.5f);
+        micPath.lineTo(12, 21);
+        // Bir qöl: telefon va çetdagi klaviatura
+        oneHandPath.addRoundRect(new RectF(6, 2.5f, 18, 21.5f), 2.5f, 2.5f, Path.Direction.CW);
+        oneHandPath.addRoundRect(new RectF(8.5f, 12, 15.5f, 18.5f), 1, 1, Path.Direction.CW);
+        chevronLeft.moveTo(14.5f, 6);
+        chevronLeft.lineTo(8.5f, 12);
+        chevronLeft.lineTo(14.5f, 18);
+        chevronRight.moveTo(9.5f, 6);
+        chevronRight.lineTo(15.5f, 12);
+        chevronRight.lineTo(9.5f, 18);
+        expandPath.moveTo(4, 9);
+        expandPath.lineTo(4, 4);
+        expandPath.lineTo(9, 4);
+        expandPath.moveTo(15, 20);
+        expandPath.lineTo(20, 20);
+        expandPath.lineTo(20, 15);
+        expandPath.moveTo(4, 4);
+        expandPath.lineTo(10, 10);
+        expandPath.moveTo(20, 20);
+        expandPath.lineTo(14, 14);
+
+        trailPaint.setStyle(Paint.Style.STROKE);
+        trailPaint.setStrokeCap(Paint.Cap.ROUND);
+        trailPaint.setStrokeJoin(Paint.Join.ROUND);
+        trailPaint.setStrokeWidth(dp(dm, 5));
+
         setHapticFeedbackEnabled(true);
     }
 
@@ -217,6 +297,9 @@ public class KlaviaturaView extends View {
         emojiCatSize = sp(dm, 19);
         swipeSlop = dp(dm, 28);
         previewSize = sp(dm, 30);
+        cursorStep = dp(dm, 9);
+        deleteStep = dp(dm, 26);
+        oneHand = Prefs.oneHand(getContext());
         if (getWidth() > 0) layoutKeys(getWidth());
         requestLayout();
         invalidate();
@@ -276,8 +359,56 @@ public class KlaviaturaView extends View {
     }
 
     public void setSuggestions(List<String> list) {
+        int before = slotCount();
         suggestions = list == null ? new ArrayList<>() : new ArrayList<>(list);
+        if (suggestions.size() > suggestionKeys.length) {
+            suggestions = new ArrayList<>(suggestions.subList(0, suggestionKeys.length));
+        }
+        if (slotCount() != before) layoutKeys(getWidth());
         invalidate();
+    }
+
+    private int slotCount() {
+        return Math.max(3, suggestions.size());
+    }
+
+    /** Söz çizib yoziş faqat harflar qatlamida va luğatli tilda. */
+    public void setGlideEnabled(boolean on) {
+        glideEnabled = on;
+    }
+
+    public void setOneHand(int side) {
+        if (oneHand != side) {
+            oneHand = side;
+            layoutKeys(getWidth());
+            invalidate();
+        }
+    }
+
+    public int oneHand() {
+        return oneHand;
+    }
+
+    /** Harf tugmalari markazlari (söz çiziş uçun). */
+    public java.util.Map<Character, float[]> letterCenters() {
+        java.util.Map<Character, float[]> m = new java.util.HashMap<>();
+        for (List<Key> row : rows) {
+            for (Key k : row) {
+                if (k.type == Key.CHAR && k.text.length() == 1 && Character.isLetter(k.text.charAt(0))
+                        || (k.type == Key.CHAR && "ʼ".equals(k.text))) {
+                    m.put(k.text.charAt(0), new float[]{k.rect.centerX(), k.rect.centerY()});
+                }
+            }
+        }
+        return m;
+    }
+
+    /** Oddiy harf tugmasi kengligi. */
+    public float letterKeyWidth() {
+        for (List<Key> row : rows) {
+            for (Key k : row) if (k.type == Key.CHAR && !k.small) return k.rect.width();
+        }
+        return 0;
     }
 
     public void setStripVisible(boolean visible) {
@@ -333,20 +464,34 @@ public class KlaviaturaView extends View {
 
     private void layoutKeys(int width) {
         if (width <= 0 || rows.isEmpty()) return;
-        float slot = width / (float) suggestionKeys.length;
+        int slots = slotCount();
+        float slot = width / (float) slots;
         for (int i = 0; i < suggestionKeys.length; i++) {
-            suggestionKeys[i].rect.set(i * slot, 0, (i + 1) * slot, stripVisible ? stripHeight : 0);
+            if (i < slots) suggestionKeys[i].rect.set(i * slot, 0, (i + 1) * slot, stripVisible ? stripHeight : 0);
+            else suggestionKeys[i].rect.setEmpty();
         }
-        float tool = stripHeight * 1.25f;
-        for (int i = 0; i < toolKeys.length; i++) {
+        // Asboblar: çapda 📋 Ö 📱 🎤, öngda ⚙
+        float tool = stripHeight * 1.2f;
+        for (int i = 0; i < toolKeys.length - 1; i++) {
             toolKeys[i].rect.set(sidePad + i * tool, 0, sidePad + (i + 1) * tool, stripHeight);
+        }
+        toolKeys[toolKeys.length - 1].rect.set(width - sidePad - tool, 0, width - sidePad, stripHeight);
+        // Bir qöl rejimi: klaviatura 80% kenglikda, yon tomonda ikki tugma
+        float kbLeft = 0, kbWidth = width;
+        if (oneHand != 0) {
+            kbWidth = width * 0.8f;
+            kbLeft = oneHand == 2 ? width - kbWidth : 0;
+            float sx = oneHand == 2 ? 0 : kbWidth;
+            float top = keysTop(), h = keysHeight();
+            sideKeys[0].rect.set(sx, top, sx + width - kbWidth, top + h / 2f);
+            sideKeys[1].rect.set(sx, top + h / 2f, sx + width - kbWidth, top + h);
         }
         float maxUnits = 0;
         for (List<Key> row : rows) maxUnits = Math.max(maxUnits, units(row));
-        float unit = (width - 2 * sidePad) / maxUnits;
+        float unit = (kbWidth - 2 * sidePad) / maxUnits;
         for (int i = 0; i < rows.size(); i++) {
             List<Key> row = rows.get(i);
-            float x = sidePad + (maxUnits - units(row)) * unit / 2f;
+            float x = kbLeft + sidePad + (maxUnits - units(row)) * unit / 2f;
             float top = keysTop() + rowTop(i);
             for (Key k : row) {
                 k.rect.set(x, top, x + k.width * unit, top + rowH(row));
@@ -380,13 +525,17 @@ public class KlaviaturaView extends View {
     private Key findKey(float x, float y) {
         if (rows.isEmpty()) return null;
         if (stripVisible && y < stripHeight) {
-            int si = (int) (x / (getWidth() / (float) suggestionKeys.length));
-            si = Math.max(0, Math.min(suggestionKeys.length - 1, si));
+            int si = (int) (x / (getWidth() / (float) slotCount()));
+            si = Math.max(0, Math.min(slotCount() - 1, si));
             if (suggestions.isEmpty()) {
                 for (Key t : toolKeys) if (x >= t.rect.left && x < t.rect.right) return t;
                 return null;
             }
             return si < suggestions.size() ? suggestionKeys[si] : null;
+        }
+        if (oneHand != 0) {
+            for (Key s : sideKeys) if (s.rect.contains(x, y)) return s;
+            if (sideKeys[0].rect.left <= x && x < sideKeys[0].rect.right) return y < sideKeys[1].rect.top ? sideKeys[0] : sideKeys[1];
         }
         int ri = rows.size() - 1;
         for (int i = 0; i < rows.size(); i++) {
@@ -417,7 +566,38 @@ public class KlaviaturaView extends View {
         for (List<Key> row : rows) {
             for (Key k : row) drawKey(canvas, k, isPressed(k));
         }
+        if (oneHand != 0) drawSideKeys(canvas);
         if (previewOn) drawPreview(canvas);
+        drawTrail(canvas);
+    }
+
+    private void drawSideKeys(Canvas canvas) {
+        for (int i = 0; i < sideKeys.length; i++) {
+            Key k = sideKeys[i];
+            drawRect.set(k.rect.left + gapH, k.rect.top + gapV, k.rect.right - gapH, k.rect.bottom - gapV);
+            if (isPressed(k)) {
+                keyPaint.setColor(c.pressed);
+                canvas.drawRoundRect(drawRect, radius, radius, keyPaint);
+            }
+            iconPaint.setStyle(Paint.Style.STROKE);
+            iconPaint.setColor(c.hint);
+            if (i == 0) drawIcon(canvas, oneHand == 2 ? chevronLeft : chevronRight);
+            else drawIcon(canvas, expandPath);
+        }
+    }
+
+    /** Söz çizilayotganda barmoq izi. */
+    private void drawTrail(Canvas canvas) {
+        for (int i = 0; i < presses.size(); i++) {
+            Press p = presses.valueAt(i);
+            if (!p.glide || p.n < 2) continue;
+            trailPath.reset();
+            int from = Math.max(0, p.n - 60);
+            trailPath.moveTo(p.xs[from], p.ys[from]);
+            for (int k = from + 1; k < p.n; k++) trailPath.lineTo(p.xs[k], p.ys[k]);
+            trailPaint.setColor((c.accent & 0x00FFFFFF) | 0xB0000000);
+            canvas.drawPath(trailPath, trailPaint);
+        }
     }
 
     /** Bosilgan harfni tugma ustida kattalaştirib körsatiş (Gboard kabi). */
@@ -454,8 +634,8 @@ public class KlaviaturaView extends View {
     private void drawStrip(Canvas canvas) {
         stripPaint.setColor(c.hint);
         if (suggestions.isEmpty()) {
-            // Asboblar: 📋 bufer, ⚙ sozlamalar
-            Path[] icons = {clipPath, gearPath};
+            // Asboblar: 📋 bufer, Ö alifbo, 📱 bir qöl, 🎤 ovoz, ⚙ sozlamalar
+            Path[] icons = {clipPath, null, oneHandPath, micPath, gearPath};
             for (int i = 0; i < toolKeys.length; i++) {
                 Key t = toolKeys[i];
                 if (isPressed(t)) {
@@ -466,11 +646,18 @@ public class KlaviaturaView extends View {
                 drawRect.set(t.rect);
                 iconPaint.setStyle(Paint.Style.STROKE);
                 iconPaint.setColor(c.hint);
-                drawIcon(canvas, icons[i]);
+                if (icons[i] != null) {
+                    drawIcon(canvas, icons[i]);
+                } else {
+                    // Yangi alifboga öğiriş: "Ö" harfi
+                    textPaint.setTypeface(Typeface.DEFAULT_BOLD);
+                    drawText(canvas, "Ö", suggestionSize * 1.05f, c.hint);
+                    textPaint.setTypeface(Typeface.DEFAULT);
+                }
             }
             return;
         }
-        for (int i = 0; i < suggestionKeys.length; i++) {
+        for (int i = 0; i < slotCount(); i++) {
             Key k = suggestionKeys[i];
             if (i > 0 && i < suggestions.size()) {
                 float x = k.rect.left;
@@ -612,7 +799,7 @@ public class KlaviaturaView extends View {
                 textPaint.setColor(k.index < 0 ? c.hint : fg);
                 textPaint.setTextAlign(Paint.Align.LEFT);
                 float max = drawRect.width() - hintInset * 4;
-                String s = k.text.replace('\n', ' ');
+                String s = (k.alt != null ? "📌 " : "") + k.text.replace('\n', ' ');
                 if (textPaint.measureText(s) > max) {
                     int n = textPaint.breakText(s, true, max - textPaint.measureText("…"), null);
                     s = s.substring(0, Math.max(0, n)) + "…";
@@ -682,7 +869,7 @@ public class KlaviaturaView extends View {
                 // Tez yozişda: oldingi barmoq hali turgan bölsa, uning harfini darhol yozamiz.
                 for (int i = 0; i < presses.size(); i++) {
                     Press o = presses.valueAt(i);
-                    if (!o.consumed && (o.key.type == Key.CHAR || o.key.type == Key.SPACE
+                    if (!o.consumed && !o.glide && (o.key.type == Key.CHAR || o.key.type == Key.SPACE
                             || o.key.type == Key.SHIFT || o.key.type == Key.T9)) {
                         handler.removeCallbacks(o);
                         o.consumed = true;
@@ -691,6 +878,8 @@ public class KlaviaturaView extends View {
                 }
                 Press p = new Press(k);
                 p.startX = e.getX(idx);
+                p.startY = e.getY(idx);
+                p.addPoint(p.startX, p.startY);
                 presses.put(e.getPointerId(idx), p);
                 performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 if (listener != null) listener.onKeyDown(k);
@@ -701,19 +890,35 @@ public class KlaviaturaView extends View {
             case MotionEvent.ACTION_MOVE: {
                 for (int i = 0; i < e.getPointerCount(); i++) {
                     Press p = presses.get(e.getPointerId(i));
-                    if (p != null && !p.consumed && p.key.type == Key.SPACE) {
-                        float dx = e.getX(i) - p.startX;
-                        if (Math.abs(dx) > swipeSlop) {
-                            handler.removeCallbacks(p);
-                            p.consumed = true;
-                            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                            if (listener != null) listener.onSpaceSwipe(dx > 0 ? 1 : -1);
-                            invalidate();
-                        }
+                    if (p == null) continue;
+                    float x = e.getX(i), y = e.getY(i);
+                    if (p.key.type == Key.SPACE) {
+                        moveSpace(p, x);
                         continue;
                     }
-                    if (p == null || p.consumed || p.key.type != Key.CHAR) continue;
-                    Key k = findKey(e.getX(i), e.getY(i));
+                    if (p.key.type == Key.DELETE) {
+                        moveDelete(p, x);
+                        continue;
+                    }
+                    if (p.key.type != Key.CHAR) continue;
+                    if (p.glide) {
+                        p.addPoint(x, y);
+                        invalidate();
+                        continue;
+                    }
+                    if (p.consumed) continue;
+                    p.addPoint(x, y);
+                    float kw = Math.max(1f, letterKeyWidth());
+                    if (glideEnabled && presses.size() == 1
+                            && Math.hypot(x - p.startX, y - p.startY) > kw * 0.9f) {
+                        // Söz çiziş boşlandi
+                        handler.removeCallbacks(p);
+                        p.glide = true;
+                        p.consumed = true;
+                        invalidate();
+                        continue;
+                    }
+                    Key k = findKey(x, y);
                     if (k != null && k != p.key && k.type == Key.CHAR) {
                         handler.removeCallbacks(p);
                         p.key = k;
@@ -731,7 +936,16 @@ public class KlaviaturaView extends View {
                 if (p != null) {
                     handler.removeCallbacks(p);
                     if (listener != null) {
-                        if (!p.consumed) listener.onKeyTap(p.key);
+                        if (p.glide) {
+                            p.addPoint(e.getX(e.getActionIndex()), e.getY(e.getActionIndex()));
+                            listener.onGlide(p.xs, p.ys, p.n);
+                        } else if (p.deleteSwipe) {
+                            listener.onDeleteSwipeEnd();
+                        } else if (p.cursorMode) {
+                            if (!p.cursorMoved) listener.onKeyLongPress(p.key);
+                        } else if (!p.consumed) {
+                            listener.onKeyTap(p.key);
+                        }
                         listener.onKeyUp(p.key);
                     }
                 }
@@ -743,6 +957,47 @@ public class KlaviaturaView extends View {
                 return true;
             default:
                 return true;
+        }
+    }
+
+    /** Böş joy: tez surish — til almaşadi; bosib turib surish — kursor yuradi. */
+    private void moveSpace(Press p, float x) {
+        if (p.cursorMode) {
+            int steps = (int) ((x - p.lastX) / cursorStep);
+            if (steps != 0) {
+                p.lastX += steps * cursorStep;
+                p.cursorMoved = true;
+                performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+                if (listener != null) listener.onCursorMove(steps);
+            }
+            return;
+        }
+        if (p.consumed) return;
+        float dx = x - p.startX;
+        if (Math.abs(dx) > swipeSlop) {
+            handler.removeCallbacks(p);
+            p.consumed = true;
+            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            if (listener != null) listener.onSpaceSwipe(dx > 0 ? 1 : -1);
+            invalidate();
+        }
+    }
+
+    /** ⌫ ni çapga surish: har {@code deleteStep} da bitta söz belgilanadi. */
+    private void moveDelete(Press p, float x) {
+        float dx = p.startX - x;
+        if (!p.deleteSwipe) {
+            if (dx < swipeSlop) return;
+            p.deleteSwipe = true;
+            p.consumed = true;
+            handler.removeCallbacks(p);
+            if (listener != null) listener.onKeyUp(p.key);   // takroriy öçirişni töxtatiş
+        }
+        int words = Math.max(0, (int) Math.floor((dx - swipeSlop) / deleteStep) + 1);
+        if (words != p.delWords) {
+            p.delWords = words;
+            performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            if (listener != null) listener.onDeleteSwipe(words);
         }
     }
 

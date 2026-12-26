@@ -25,6 +25,11 @@
             android:label="Sozlamalar" />
 
         <activity
+            android:name=".ShortcutsActivity"
+            android:exported="false"
+            android:label="Qisqartmalar" />
+
+        <activity
             android:name=".LayoutEditorActivity"
             android:exported="false"
             android:label="Harf joylari" />

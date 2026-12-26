@@ -17,10 +17,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.Arrays;
+import java.util.List;
 
 /** Klaviatura sozlamalari: köriniş, ölçam, tillar, yoziş, harf joylari, ilova haqida. */
 public class SettingsActivity extends Activity {
 
+    private static final int REQ_EXPORT = 41;
+    private static final int REQ_IMPORT = 42;
     private static final String PRIVACY_URL = "https://klaviatura.volontyor.uz/maxfiylik/";
 
     private Ui ui;
@@ -163,6 +166,15 @@ public class SettingsActivity extends Activity {
                     refreshPreviewLayout();
                 }));
         typing.addView(ui.divider());
+        typing.addView(ui.switchRow("Söz çizib yoziş", "Barmoqni harflar ustidan uzmay yurgizing — söz özi çiqadi",
+                Prefs.glide(this), on -> Prefs.setGlide(this, on)));
+        typing.addView(ui.divider());
+        typing.addView(ui.switchRow("Sözga mos emoji", "Masalan, \"rahmat\" yozsangiz takliflarda 🙏 çiqadi",
+                Prefs.emojiSuggest(this), on -> Prefs.setEmojiSuggest(this, on)));
+        typing.addView(ui.divider());
+        typing.addView(ui.row("Qisqartmalar", "\"asa\" → \"Assalomu alaykum!\" kabi tez yoziş",
+                ui.chevron(), v -> startActivity(new Intent(this, ShortcutsActivity.class))));
+        typing.addView(ui.divider());
         typing.addView(ui.row("Harf joylari", "Harflarni özingizga qulay qilib almaştiring",
                 ui.chevron(), v -> startActivity(new Intent(this, LayoutEditorActivity.class))));
         typing.addView(ui.divider());
@@ -177,6 +189,46 @@ public class SettingsActivity extends Activity {
                         .setNegativeButton("Bekor qiliş", null)
                         .show()));
         col.addView(typing);
+
+        // ---- Imo-işoralar (yordam) ----
+        col.addView(ui.section("Imo-işoralar"));
+        LinearLayout tips = ui.card();
+        String[][] gestures = {
+                {"Böş joyni surish", "Tilni almaştiradi"},
+                {"Böş joyni bosib turib surish", "Kursorni çapga-öngga suradi"},
+                {"⌫ ni çapga surish", "Oxirgi sözlarni belgilab öçiradi"},
+                {"Harfni bosib turiş", "Qöşimça belgi: ç → c, v → w"},
+                {"Ö tugmasi (asboblar qatori)", "Matnni kirill yoki eski lotindan yangi alifboga öğiradi"},
+                {"Buferdagi yozuvni bosib turiş", "Uni mahkamlaydi 📌"}};
+        for (int i = 0; i < gestures.length; i++) {
+            if (i > 0) tips.addView(ui.divider());
+            tips.addView(ui.row(gestures[i][0], gestures[i][1], null, null));
+        }
+        col.addView(tips);
+
+        // ---- Maʼlumotlar ----
+        col.addView(ui.section("Maʼlumotlar"));
+        LinearLayout data = ui.card();
+        data.addView(ui.row("Yoziş statistikasi", "Qança yozdingiz, köp tuzatilgan xatolar",
+                ui.chevron(), v -> showStats()));
+        data.addView(ui.divider());
+        data.addView(ui.row("Zaxira nusxa oliş", "Örganilgan sözlar va qisqartmalarni faylga saqlaş",
+                ui.chevron(), v -> {
+                    Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_TITLE, "ozbek-klaviatura-zaxira.txt");
+                    startActivityForResult(i, REQ_EXPORT);
+                }));
+        data.addView(ui.divider());
+        data.addView(ui.row("Zaxiradan tiklaş", "Boşqa telefondan ötkaziş uçun ham",
+                ui.chevron(), v -> {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("text/plain");
+                    startActivityForResult(i, REQ_IMPORT);
+                }));
+        col.addView(data);
 
         // ---- Haqida ----
         col.addView(ui.section("Ilova haqida"));
@@ -301,6 +353,76 @@ public class SettingsActivity extends Activity {
                     refreshTheme();
                 })
                 .setNegativeButton("Bekor qiliş", null)
+                .show();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        boolean export = requestCode == REQ_EXPORT;
+        if (!export && requestCode != REQ_IMPORT) return;
+        new Thread(() -> {
+            String msg;
+            try {
+                if (export) {
+                    KlaviaturaService.saveAllNow(this);
+                    String text = Backup.build(this);
+                    try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                        if (out == null) throw new java.io.IOException("fayl oçilmadi");
+                        out.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    }
+                    msg = "Zaxira nusxa saqlandi";
+                } else {
+                    String text = Backup.read(getContentResolver().openInputStream(uri));
+                    int n = Backup.restore(this, text);
+                    KlaviaturaService.reloadAll();
+                    msg = n < 0 ? "Bu fayl klaviatura zaxirasi emas" : "Zaxiradan tiklandi";
+                }
+            } catch (Exception e) {
+                msg = "Bajarib bölmadi: " + e.getMessage();
+            }
+            final String m = msg;
+            runOnUiThread(() -> Toast.makeText(this, m, Toast.LENGTH_LONG).show());
+        }).start();
+    }
+
+    private void showStats() {
+        StringBuilder b = new StringBuilder();
+        b.append("Yozilgan sözlar: ").append(Stats.get(this, Stats.WORDS)).append('\n');
+        b.append("Tanlangan takliflar: ").append(Stats.get(this, Stats.PICKS)).append('\n');
+        b.append("Tuzatilgan xatolar: ").append(Stats.get(this, Stats.FIXES)).append('\n');
+        b.append("Çizib yozilgan sözlar: ").append(Stats.get(this, Stats.GLIDE)).append('\n');
+        b.append("Yangi alifboga öğirişlar: ").append(Stats.get(this, Stats.CONVERT)).append('\n');
+        b.append("Qisqartmalar: ").append(Stats.get(this, Stats.SHORTCUT)).append('\n');
+        b.append("Emojilar: ").append(Stats.get(this, Stats.EMOJI)).append('\n');
+        Dictionary uz = KlaviaturaService.dictionary(this, "uz");
+        if (uz.isReady()) {
+            List<String> top = uz.topLearned(10);
+            if (!top.isEmpty()) {
+                b.append("\nEng köp yozgan sözlaringiz:\n");
+                for (String w : top) b.append("• ").append(w).append("  ×").append(uz.learnedCount(w)).append('\n');
+            }
+        }
+        List<String> typos = Stats.topTypos(this, 10);
+        if (!typos.isEmpty()) {
+            b.append("\nKöp tuzatilgan xatolar:\n");
+            for (String t : typos) b.append("• ").append(t).append('\n');
+        }
+        b.append("\nStatistika faqat şu telefonda saqlanadi.");
+        TextView t = ui.text(b.toString(), 15, ui.text, false);
+        t.setPadding(ui.px(22), ui.px(12), ui.px(22), ui.px(4));
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(t);
+        new AlertDialog.Builder(this)
+                .setTitle("Yoziş statistikasi")
+                .setView(sv)
+                .setPositiveButton("Yopiş", null)
+                .setNeutralButton("Tozalaş", (d, w) -> {
+                    Stats.clear(this);
+                    Toast.makeText(this, "Statistika tozalandi", Toast.LENGTH_SHORT).show();
+                })
                 .show();
     }
 

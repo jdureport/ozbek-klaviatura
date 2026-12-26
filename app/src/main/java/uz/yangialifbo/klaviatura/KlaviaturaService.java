@@ -15,6 +15,11 @@ import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.ExtractedText;
+import android.view.inputmethod.ExtractedTextRequest;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodSubtype;
+import android.widget.Toast;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
 
@@ -67,6 +72,21 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         });
     }
 
+    /** Zaxira nusxa olişdan oldin: xotiradagi sözlarni diskka yoziş. */
+    static void saveAllNow(Context context) {
+        Context app = context.getApplicationContext();
+        synchronized (KlaviaturaService.class) {
+            for (Dictionary d : DICTS.values()) d.save(app);
+        }
+    }
+
+    /** Zaxiradan tiklangandan keyin: luğatlar qaytadan öqiladi. */
+    static void reloadAll() {
+        synchronized (KlaviaturaService.class) {
+            DICTS.clear();
+        }
+    }
+
     private final Handler handler = new Handler(Looper.getMainLooper());
     /** Bosib turilganda takrorlanadigan tugma (⌫, ←, →). */
     private Key repeatKey;
@@ -115,11 +135,38 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     /** Takliflar qatoridagi sözlar (kiçik harfda). */
     private List<String> shownRaw = new ArrayList<>();
 
+    // Söz çizib yoziş
+    private boolean glidePref = true;
+    private boolean glideActive;            // takliflar qatorida çizilgan sözning variantlari
+    private List<String> glideAlts = new ArrayList<>();
+    private String glideWord = "";          // matnga qöyilgan söz (böş joysiz)
+    private int glideCase;                  // 0 — kiçik, 1 — Boş harf, 2 — KATTA
+
+    // Yangi alifboga öğiriş va uni bekor qiliş
+    private boolean undoActive;
+    private String undoOldBefore = "", undoOldAfter = "", undoNewBefore = "", undoNewAfter = "";
+
+    // Emoji qidiruvi
+    private boolean emojiSearch;
+    private final StringBuilder emojiQuery = new StringBuilder();
+
+    // Qisqartmalar, emoji takliflari
+    private Map<String, String> shortcuts = new HashMap<>();
+    private boolean emojiSuggestOn = true;
+    /** Taklif tanlanganda qöyilgan böş joy: keyin tinis belgisi yozilsa, böş joy olib taşlanadi. */
+    private boolean autoSpace;
+
+    // ⌫ ni surib öçiriş
+    private int delCursor = -1;             // -1 — yöq, -2 — maydon belgilaşni qöllamaydi
+    private String delBefore = "";
+    private int delChars;
+
     // ---- Bufer (nusxalangan matnlar faqat xotirada, diskka yozilmaydi) ----
     private static final int CLIP_MAX = 20;
     private final java.util.LinkedList<String> clips = new java.util.LinkedList<>();
     private ClipboardManager clipboard;
     private boolean clipMode;
+    private List<String> clipItems = new ArrayList<>();
     private boolean emojiMode;
     private int emojiCat = 1;
     private final ClipboardManager.OnPrimaryClipChangedListener clipListener = this::captureClip;
@@ -164,10 +211,13 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     private List<List<Key>> clipRows() {
         captureClip();
+        List<String> pins = Prefs.pinned(this);
+        clipItems = new ArrayList<>(pins);
+        for (String c : clips) if (!pins.contains(c)) clipItems.add(c);
         List<List<Key>> rows = new ArrayList<>();
-        int shown = Math.min(6, clips.size());
+        int shown = Math.min(6, clipItems.size());
         if (shown == 0) {
-            Key empty = new Key(Key.CLIP, "Bufer böş — biror matnni nusxalang", null, 2f);
+            Key empty = new Key(Key.CLIP, "Bufer böş. Nusxalangan matnlar şu yerda çiqadi", null, 2f);
             empty.index = -1;
             List<Key> r = new ArrayList<>();
             r.add(empty);
@@ -180,7 +230,8 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
                 for (int c = 0; c < 2; c++) {
                     int i = r * 2 + c;
                     if (i < shown) {
-                        Key k = new Key(Key.CLIP, clips.get(i), null, 1f);
+                        String item = clipItems.get(i);
+                        Key k = new Key(Key.CLIP, item, pins.contains(item) ? "1" : null, 1f);
                         k.index = i;
                         row.add(k);
                     } else {
@@ -212,13 +263,14 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             rows.add(row);
         }
         List<Key> bottom = new ArrayList<>();
-        bottom.add(Key.special(Key.TO_LETTERS, lang.t9 ? "T9" : lang.abc, 1.5f));
+        bottom.add(Key.special(Key.TO_LETTERS, lang.t9 ? "T9" : lang.abc, 1f));
+        bottom.add(Key.special(Key.EMOJI_SEARCH, "🔍", 1f));
         for (int i = 0; i < Emoji.ICONS.length; i++) {
             Key k = new Key(Key.EMOJI_CAT, Emoji.ICONS[i], i == emojiCat ? "1" : null, 1f);
             k.index = i;
             bottom.add(k);
         }
-        bottom.add(Key.special(Key.DELETE, "", 1.5f));
+        bottom.add(Key.special(Key.DELETE, "", 1f));
         rows.add(bottom);
         return rows;
     }
@@ -265,6 +317,12 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         pad = cls == InputType.TYPE_CLASS_PHONE ? 2
                 : (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_DATETIME) ? 1 : 0;
         forceMultitap = password;
+        glidePref = Prefs.glide(this);
+        emojiSuggestOn = Prefs.emojiSuggest(this);
+        shortcuts = Prefs.shortcuts(this);
+        glideActive = undoActive = emojiSearch = autoSpace = false;
+        delCursor = -1;
+        if (view != null) view.setOneHand(Prefs.oneHand(this));
         webField = cls == InputType.TYPE_CLASS_TEXT
                 && (variation == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
                 || variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS
@@ -298,6 +356,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         handler.removeCallbacks(repeatDelete);
         finishComposing();
         saveDictionaries();
+        Stats.flush(this);
     }
 
     @Override
@@ -397,6 +456,17 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     @Override
     public void onKeyDown(Key key) {
+        if (key.type != Key.SUGGESTION) {
+            if (key.type == Key.DELETE && glideActive && deleteGlidedWord()) {
+                glideActive = false;
+                return;
+            }
+            glideActive = false;
+            if (undoActive) {
+                undoActive = false;
+                if (key.type != Key.TOOL_CONVERT) refreshSuggestions();
+            }
+        }
         if (key.type == Key.DELETE || key.type == Key.LEFT || key.type == Key.RIGHT) {
             repeatAction(key);
             repeatKey = key;
@@ -425,9 +495,21 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     @Override
     public void onKeyTap(Key key) {
         if (key.type != Key.T9) punctActive = false;
+        boolean auto = autoSpace;
+        autoSpace = false;
+        if (emojiSearch && (key.type == Key.TO_SYMBOLS || key.type == Key.EMOJI_KEY
+                || key.type == Key.ENTER)) {
+            exitEmojiSearch(true);
+            return;
+        }
+        if (emojiSearch && key.type == Key.SPACE) {
+            if (emojiQuery.length() > 0) emojiQuery.append(' ');
+            refreshSuggestions();
+            return;
+        }
         switch (key.type) {
             case Key.CHAR:
-                typeChar(key.text);
+                typeChar(key.text, auto);
                 break;
             case Key.T9:
                 t9Digit(key.text.charAt(0));
@@ -496,8 +578,8 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
                 openSettings();
                 break;
             case Key.CLIP:
-                if (key.index >= 0 && key.index < clips.size()) {
-                    commit(clips.get(key.index));
+                if (key.index >= 0 && key.index < clipItems.size()) {
+                    commit(clipItems.get(key.index));
                     clipMode = false;
                     applyLayer();
                     updateAutoCaps();
@@ -508,6 +590,29 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
                 clips.clear();
                 applyLayer();
                 break;
+            case Key.TOOL_CONVERT:
+                convertText();
+                break;
+            case Key.TOOL_MIC:
+                voiceInput();
+                break;
+            case Key.TOOL_ONEHAND:
+                setOneHand(view != null && view.oneHand() == 0 ? 2 : 0);
+                break;
+            case Key.ONEHAND_SWAP:
+                if (view != null) setOneHand(view.oneHand() == 2 ? 1 : 2);
+                break;
+            case Key.ONEHAND_EXIT:
+                setOneHand(0);
+                break;
+            case Key.EMOJI_SEARCH:
+                emojiSearch = true;
+                emojiMode = false;
+                emojiQuery.setLength(0);
+                setShift(KlaviaturaView.SHIFT_OFF);
+                applyLayer();
+                refreshSuggestions();
+                break;
             default:
                 // DELETE bosilgan zahoti bajariladi (onKeyDown).
                 break;
@@ -516,17 +621,261 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     @Override
     public void onSpaceSwipe(int direction) {
+        if (emojiSearch) return;
         nextLang(direction);
+    }
+
+    // ---- Kursor, ⌫ surish, söz çiziş ----
+
+    @Override
+    public void onCursorMove(int steps) {
+        finishComposing();
+        int code = steps > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT;
+        for (int i = 0; i < Math.abs(steps); i++) sendDownUpKeyEvents(code);
+    }
+
+    @Override
+    public void onDeleteSwipe(int words) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null || emojiSearch) return;
+        if (delCursor == -1) {
+            finishComposing();
+            ExtractedText et = ic.getExtractedText(new ExtractedTextRequest(), 0);
+            CharSequence b = ic.getTextBeforeCursor(3000, 0);
+            delBefore = b == null ? "" : b.toString();
+            delCursor = et != null && et.selectionStart == et.selectionEnd && et.selectionStart >= 0
+                    ? et.startOffset + et.selectionEnd : -2;
+        }
+        delChars = charsForWords(delBefore, words);
+        if (delCursor >= 0) ic.setSelection(delCursor - delChars, delCursor);
+    }
+
+    @Override
+    public void onDeleteSwipeEnd() {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic != null && delChars > 0) {
+            if (delCursor >= 0) ic.commitText("", 1);
+            else ic.deleteSurroundingText(delChars, 0);
+        }
+        delCursor = -1;
+        delChars = 0;
+        updateAutoCaps();
+        refreshSuggestions();
+    }
+
+    /** Matn oxiridan {@code words} ta söz (böş joylari bilan) uzunligi. */
+    private static int charsForWords(String s, int words) {
+        int i = s.length();
+        for (int w = 0; w < words && i > 0; w++) {
+            while (i > 0 && Character.isWhitespace(s.charAt(i - 1))) i--;
+            if (i > 0 && !Character.isLetterOrDigit(s.charAt(i - 1))) {
+                i--;   // tinis belgisi alohida "söz"
+                continue;
+            }
+            while (i > 0 && Character.isLetterOrDigit(s.charAt(i - 1)) || (i > 0 && s.charAt(i - 1) == 'ʼ')) i--;
+        }
+        return s.length() - i;
+    }
+
+    private boolean glideAllowed() {
+        return glidePref && suggestOn && !symbols && !inPad() && !clipMode && !emojiMode && !emojiSearch
+                && lang != null && !lang.t9 && lang.dict != null;
+    }
+
+    @Override
+    public void onGlide(float[] xs, float[] ys, int n) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null || view == null || !glideAllowed() || !dict.isReady()) return;
+        CharSequence before = ic.getTextBeforeCursor(1, 0);
+        boolean needSpace = before != null && before.length() > 0
+                && !Character.isWhitespace(before.charAt(0)) && "([{«\"„".indexOf(before.charAt(0)) < 0;
+        String prev;
+        if (needSpace) {
+            learnWordBeforeCursor();
+            prev = lang.lower(wordBeforeCursor());
+        } else {
+            prev = prevWord(0);
+        }
+        List<String> cands = dict.glide(xs, ys, n, view.letterCenters(), view.letterKeyWidth(), prev, SHOWN);
+        if (cands.isEmpty()) return;
+        glideCase = shift == KlaviaturaView.SHIFT_LOCK ? 2 : (shift == KlaviaturaView.SHIFT_ONCE ? 1 : 0);
+        String w = glideCased(cands.get(0));
+        ic.commitText((needSpace ? " " : "") + w + " ", 1);
+        if (learnOn) {
+            dict.learn(cands.get(0));
+            if (!prev.isEmpty()) dict.learnPair(prev, cands.get(0));
+        }
+        Stats.add(this, Stats.GLIDE);
+        Stats.add(this, Stats.WORDS);
+        glideAlts = cands;
+        glideWord = w;
+        glideActive = true;
+        autoSpace = true;
+        if (shift == KlaviaturaView.SHIFT_ONCE) setShift(KlaviaturaView.SHIFT_OFF);
+        refreshSuggestions();
+    }
+
+    private String glideCased(String raw) {
+        if (glideCase == 2) return lang.upper(raw);
+        if (glideCase == 1) return lang.capitalize(raw);
+        return raw;
+    }
+
+    /** Çizilgan söz darhol keyin ⌫ bosilsa — butun söz öçiriladi. */
+    private boolean deleteGlidedWord() {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return false;
+        String expect = glideWord + " ";
+        CharSequence b = ic.getTextBeforeCursor(expect.length(), 0);
+        if (b == null || !b.toString().equals(expect)) return false;
+        ic.deleteSurroundingText(expect.length(), 0);
+        return true;
+    }
+
+    // ---- Yangi alifboga öğiriş ----
+
+    private void convertText() {
+        finishComposing();
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        CharSequence sel = ic.getSelectedText(0);
+        boolean selection = sel != null && sel.length() > 0;
+        String ob, oa;
+        if (selection) {
+            ob = sel.toString();
+            oa = "";
+        } else {
+            CharSequence b = ic.getTextBeforeCursor(5000, 0);
+            CharSequence a = ic.getTextAfterCursor(5000, 0);
+            ob = b == null ? "" : b.toString();
+            oa = a == null ? "" : a.toString();
+        }
+        String nb = Translit.toNew(ob), na = Translit.toNew(oa);
+        if (nb.equals(ob) && na.equals(oa)) {
+            Toast.makeText(this, ob.isEmpty() && oa.isEmpty() ? "Öğiriladigan matn yöq"
+                    : "Matn allaqaçon yangi alifboda", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        ic.beginBatchEdit();
+        if (selection) {
+            ic.commitText(nb, 1);
+        } else {
+            ic.deleteSurroundingText(ob.length(), oa.length());
+            ic.commitText(nb, 1);
+            if (!na.isEmpty()) ic.commitText(na, 0);
+        }
+        ic.endBatchEdit();
+        undoOldBefore = ob;
+        undoOldAfter = oa;
+        undoNewBefore = nb;
+        undoNewAfter = na;
+        undoActive = true;
+        Stats.add(this, Stats.CONVERT);
+        refreshSuggestions();
+    }
+
+    private void undoConvert() {
+        undoActive = false;
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        CharSequence b = ic.getTextBeforeCursor(undoNewBefore.length(), 0);
+        CharSequence a = ic.getTextAfterCursor(undoNewAfter.length(), 0);
+        if (b == null || !b.toString().equals(undoNewBefore)
+                || (undoNewAfter.length() > 0 && (a == null || !a.toString().equals(undoNewAfter)))) {
+            refreshSuggestions();
+            return;
+        }
+        ic.beginBatchEdit();
+        ic.deleteSurroundingText(undoNewBefore.length(), undoNewAfter.length());
+        ic.commitText(undoOldBefore, 1);
+        if (!undoOldAfter.isEmpty()) ic.commitText(undoOldAfter, 0);
+        ic.endBatchEdit();
+        refreshSuggestions();
+    }
+
+    // ---- Ovozli yoziş, bir qöl rejimi, bufer ----
+
+    /** Ovozli yoziş: telefondagi ovozli kiritiş klaviaturasiga ötiş (Google, Samsung). */
+    private void voiceInput() {
+        finishComposing();
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            for (InputMethodInfo imi : imm.getEnabledInputMethodList()) {
+                for (InputMethodSubtype st : imm.getEnabledInputMethodSubtypeList(imi, true)) {
+                    if ("voice".equals(st.getMode())) {
+                        try {
+                            if (Build.VERSION.SDK_INT >= 28) {
+                                switchInputMethod(imi.getId(), st);
+                            } else {
+                                android.os.IBinder token = getWindow().getWindow().getAttributes().token;
+                                //noinspection deprecation
+                                imm.setInputMethodAndSubtype(token, imi.getId(), st);
+                            }
+                            return;
+                        } catch (RuntimeException ignored) {
+                            // keyingisini sinaymiz
+                        }
+                    }
+                }
+            }
+        }
+        Toast.makeText(this, "Ovozli yoziş topilmadi. Telefon sozlamalarida "
+                + "«Google ovozli yoziş»ni yoqing.", Toast.LENGTH_LONG).show();
+    }
+
+    private void setOneHand(int side) {
+        Prefs.setOneHand(this, side);
+        if (view != null) view.setOneHand(side);
+    }
+
+    private void togglePin(String text) {
+        List<String> pins = Prefs.pinned(this);
+        boolean pinned = pins.remove(text);
+        if (!pinned) {
+            pins.add(0, text);
+            while (pins.size() > 10) pins.remove(pins.size() - 1);
+        }
+        Prefs.setPinned(this, pins);
+        Toast.makeText(this, pinned ? "Mahkamlaş olib taşlandi" : "Mahkamlandi 📌", Toast.LENGTH_SHORT).show();
+        applyLayer();
+    }
+
+    // ---- Emoji qidiruvi ----
+
+    private void exitEmojiSearch(boolean toPanel) {
+        emojiSearch = false;
+        emojiQuery.setLength(0);
+        emojiMode = toPanel;
+        applyLayer();
+        if (!toPanel) updateAutoCaps();
+        refreshSuggestions();
+    }
+
+    private void showEmojiSearch() {
+        List<String> res = EmojiWords.search(emojiQuery.toString(), 7);
+        List<String> list = new ArrayList<>();
+        list.add("🔍 " + (emojiQuery.length() == 0 ? "Söz yozing…" : emojiQuery.toString()));
+        list.addAll(res);
+        shownRaw = list;
+        if (view != null) view.setSuggestions(list);
     }
 
     @Override
     public boolean onKeyLongPress(Key key) {
         switch (key.type) {
-            case Key.CHAR:
-                if (key.alt == null) return false;
-                learnWordBeforeCursor();
-                commit(key.alt);
+            case Key.CHAR: {
+                if (key.alt == null || emojiSearch) return false;
+                // Katta harf yoqilgan bölsa — bosib turilganda çiqadigan harf ham katta (Ç → C).
+                String alt = key.alt;
+                if (!symbols && !inPad() && shift != KlaviaturaView.SHIFT_OFF) alt = lang.upper(alt);
+                if (!lang.isWordChar(alt.charAt(0))) learnWordBeforeCursor();
+                commit(alt);
                 if (shift == KlaviaturaView.SHIFT_ONCE) setShift(KlaviaturaView.SHIFT_OFF);
+                return true;
+            }
+            case Key.CLIP:
+                if (key.index < 0 || key.index >= clipItems.size()) return false;
+                togglePin(clipItems.get(key.index));
                 return true;
             case Key.T9:
                 finishComposing();
@@ -559,7 +908,24 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     // ---- Oddiy klaviatura ----
 
-    private void typeChar(String text) {
+    private void typeChar(String text, boolean auto) {
+        if (emojiSearch) {
+            if (text.length() == 1 && Character.isLetter(text.charAt(0))) emojiQuery.append(lang.lower(text));
+            refreshSuggestions();
+            return;
+        }
+        // Taklifdan keyin qöyilgan böş joy: "söz ." → "söz. "
+        if (auto && text.length() == 1 && ".,?!:;".indexOf(text.charAt(0)) >= 0) {
+            InputConnection ic = getCurrentInputConnection();
+            CharSequence b = ic == null ? null : ic.getTextBeforeCursor(1, 0);
+            if (b != null && b.length() == 1 && b.charAt(0) == ' ') {
+                ic.beginBatchEdit();
+                ic.deleteSurroundingText(1, 0);
+                ic.commitText(text + " ", 1);
+                ic.endBatchEdit();
+                return;
+            }
+        }
         boolean letter = text.length() == 1 && lang.isWordChar(text.charAt(0)) && !symbols && !inPad();
         if (!letter) learnWordBeforeCursor();
         String t = text;
@@ -605,9 +971,11 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     }
 
     private void learnWordBeforeCursor() {
-        if (!learnOn || symbols || t9Layout()) return;
+        if (symbols || t9Layout()) return;
         String w = wordBeforeCursor();
         if (w.isEmpty()) return;
+        Stats.add(this, Stats.WORDS);
+        if (!learnOn) return;
         String lw = lang.lower(w);
         if (w.length() >= 2) dict.learn(lw);
         String prev = prevWord(w.length());
@@ -646,6 +1014,22 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     private void refreshSuggestions() {
         if (view == null) return;
         view.setStripVisible(true);
+        if (emojiSearch) {
+            showEmojiSearch();
+            return;
+        }
+        if (undoActive) {
+            shownRaw = new ArrayList<>(java.util.Collections.singletonList("↶"));
+            view.setSuggestions(java.util.Collections.singletonList("↶ Bekor qiliş (eski yoziş)"));
+            return;
+        }
+        if (glideActive) {
+            shownRaw = new ArrayList<>(glideAlts);
+            List<String> d = new ArrayList<>();
+            for (String w : glideAlts) d.add(glideCased(w));
+            view.setSuggestions(d);
+            return;
+        }
         if (!suggestOn || symbols || clipMode || emojiMode || !dict.isReady()) {
             setShown(new ArrayList<>(), "");
             return;
@@ -660,7 +1044,20 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             return;
         }
         String prev = prevWord(typed.length());
-        setShown(dict.suggest(lang.lower(typed), prev, Lang.UZ.equals(lang.id), SHOWN), typed);
+        String lt = lang.lower(typed);
+        List<String> list = new ArrayList<>(dict.suggest(lt, prev, Lang.UZ.equals(lang.id), SHOWN));
+        String phrase = shortcuts.get(lt);
+        if (phrase != null) {
+            list.remove(phrase);
+            list.add(0, phrase);
+        }
+        String em = emojiSuggestOn ? EmojiWords.forWord(lt) : null;
+        if (em != null) {
+            while (list.size() >= SHOWN) list.remove(list.size() - 1);
+            list.add(em);
+        }
+        while (list.size() > SHOWN) list.remove(list.size() - 1);
+        setShown(list, typed);
     }
 
     private void setShown(List<String> raw, String typed) {
@@ -670,11 +1067,68 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         if (view != null) view.setSuggestions(display);
     }
 
+    private static boolean isEmoji(String s) {
+        return !s.isEmpty() && !Character.isLetterOrDigit(s.codePointAt(0)) && s.indexOf(' ') < 0;
+    }
+
     private void pickSuggestion(int index) {
         if (index >= shownRaw.size()) return;
         String raw = shownRaw.get(index);
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
+        if (emojiSearch) {
+            if (index == 0) {
+                exitEmojiSearch(true);
+            } else {
+                commit(raw);
+                Emoji.addRecent(this, raw);
+                Stats.add(this, Stats.EMOJI);
+                exitEmojiSearch(false);
+            }
+            return;
+        }
+        if (undoActive) {
+            undoConvert();
+            return;
+        }
+        if (glideActive) {
+            String expect = glideWord + " ";
+            CharSequence b = ic.getTextBeforeCursor(expect.length(), 0);
+            if (b != null && b.toString().equals(expect)) {
+                String w = glideCased(raw);
+                ic.beginBatchEdit();
+                ic.deleteSurroundingText(expect.length(), 0);
+                ic.commitText(w + " ", 1);
+                ic.endBatchEdit();
+                if (learnOn) dict.learn(raw);
+                glideWord = w;
+                autoSpace = true;
+            }
+            glideActive = false;
+            refreshSuggestions();
+            return;
+        }
+        if (!(t9Layout() && isComposing()) && isEmoji(raw)) {
+            // Söz qoladi, yoniga emoji qöşiladi: "rahmat 🙏 "
+            learnWordBeforeCursor();
+            String typedNow = wordBeforeCursor();
+            ic.commitText((typedNow.isEmpty() ? "" : " ") + raw + " ", 1);
+            Emoji.addRecent(this, raw);
+            Stats.add(this, Stats.EMOJI);
+            autoSpace = true;
+            return;
+        }
+        if (!(t9Layout() && isComposing()) && raw.equals(shortcuts.get(lang.lower(wordBeforeCursor())))) {
+            String typed = wordBeforeCursor();
+            ic.beginBatchEdit();
+            if (!typed.isEmpty()) ic.deleteSurroundingText(typed.length(), 0);
+            ic.commitText(raw + " ", 1);
+            ic.endBatchEdit();
+            Stats.add(this, Stats.SHORTCUT);
+            autoSpace = true;
+            if (shift == KlaviaturaView.SHIFT_ONCE) setShift(KlaviaturaView.SHIFT_OFF);
+            return;
+        }
         if (t9Layout() && isComposing()) {
             String w = applyCase(raw);
             String prev = prevWord(mtWord.length() > 0 ? mtWord.length() : t9Raw.length());
@@ -693,6 +1147,11 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         if (!typed.isEmpty()) ic.deleteSurroundingText(typed.length(), 0);
         ic.commitText(lang.matchCase(typed, raw) + " ", 1);
         ic.endBatchEdit();
+        autoSpace = true;
+        Stats.add(this, Stats.PICKS);
+        Stats.add(this, Stats.WORDS);
+        String lt = lang.lower(typed);
+        if (!lt.isEmpty() && !raw.startsWith(lt)) Stats.typo(this, lt, raw);
         if (learnOn) {
             dict.learn(raw);
             if (!prev.isEmpty()) dict.learnPair(prev, raw);
@@ -853,6 +1312,9 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             view.setRows(emojiRows(), true, lang);
         } else if (clipMode) {
             view.setRows(clipRows(), true, lang);
+        } else if (emojiSearch) {
+            Lang l = lang.t9 ? langFor(Lang.UZ) : lang;
+            view.setRows(l.letters, false, l);
         } else if (inPad()) {
             view.setRows(pad == 2 ? lang.phonePad : lang.numberPad, true, lang);
         } else {
@@ -862,6 +1324,16 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         view.setShiftState(shift);
         view.setSpaceLabel(Prefs.enabledLangs(this).size() > 1 ? "◂  " + lang.label + "  ▸" : lang.label);
         view.setModeLabel(predictive() ? "T9" : "abc");
+        view.setGlideEnabled(glideAllowed());
+    }
+
+    private Lang langFor(String id) {
+        Lang l = langs.get(id);
+        if (l == null) {
+            l = Lang.create(this, id);
+            langs.put(id, l);
+        }
+        return l;
     }
 
     private void setShift(int s) {
@@ -886,6 +1358,11 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     private void deleteOne() {
         punctActive = false;
+        if (emojiSearch) {
+            if (emojiQuery.length() > 0) emojiQuery.setLength(emojiQuery.length() - 1);
+            refreshSuggestions();
+            return;
+        }
         if (t9Layout() && isComposing()) {
             if (mtWord.length() > 0) {
                 mtWord.setLength(mtWord.length() - 1);

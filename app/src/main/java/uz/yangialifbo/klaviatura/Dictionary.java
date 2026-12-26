@@ -389,6 +389,167 @@ final class Dictionary {
         return d > maxS ? maxS + 1 : d;
     }
 
+    // ---- Söz çizib yoziş (glide) ----
+
+    private static final int GN = 40;   // yöl nuqtalari soni (qayta tanlangandan keyin)
+
+    /**
+     * Barmoq yöliga mos sözlar. Har söz uçun harf tugmalari markazlaridan "ideal yöl" quriladi
+     * va barmoq yöli bilan solişiriladi (SHARK² usuli, soddalaştirilgan):
+     * boşlanğiç/oxirgi harf yaqinligi, har harf yöl yaqinidan ötişi, şakl masofasi va söz
+     * işlatiliş darajasi hisobga olinadi.
+     */
+    synchronized List<String> glide(float[] xs, float[] ys, int n, Map<Character, float[]> centers,
+                                    float keyW, String prev, int max) {
+        List<String> out = new ArrayList<>();
+        if (n < 2 || centers.isEmpty() || keyW <= 0) return out;
+        float[][] upath = resample(xs, ys, n, GN);
+        float userLen = pathLen(xs, ys, n);
+        if (userLen < keyW * 0.8f) return out;
+        Map<String, Integer> ctx = contextScores(prev);
+        List<Character> starts = nearKeys(centers, xs[0], ys[0], keyW * 1.25f);
+        List<Character> ends = nearKeys(centers, xs[n - 1], ys[n - 1], keyW * 1.25f);
+        if (starts.isEmpty() || ends.isEmpty()) return out;
+        double maxLog = Math.log(1 + words.length + boost * 50.0);
+
+        List<String> best = new ArrayList<>();
+        List<Double> bestCost = new ArrayList<>();
+        float[] ix = new float[32], iy = new float[32];
+        for (char f : starts) {
+            String fs = String.valueOf(f);
+            int i = lowerBound(words, fs);
+            for (; i < words.length && words[i].charAt(0) == f; i++) {
+                String w = words[i];
+                Integer u = user.get(w);
+                tryGlideWord(w, scores[i] + (u == null ? 0 : u * boost), ctx, ends, centers, keyW,
+                        upath, userLen, maxLog, ix, iy, best, bestCost, max);
+            }
+        }
+        for (Map.Entry<String, Integer> e : user.entrySet()) {
+            String w = e.getKey();
+            if (w.isEmpty() || !starts.contains(w.charAt(0)) || Arrays.binarySearch(words, w) >= 0) continue;
+            tryGlideWord(w, e.getValue() * boost, ctx, ends, centers, keyW,
+                    upath, userLen, maxLog, ix, iy, best, bestCost, max);
+        }
+        return best;
+    }
+
+    private void tryGlideWord(String w, long freq, Map<String, Integer> ctx, List<Character> ends,
+                              Map<Character, float[]> centers, float keyW, float[][] user, float userLen,
+                              double maxLog, float[] ix, float[] iy, List<String> best,
+                              List<Double> bestCost, int max) {
+        int len = w.length();
+        if (len < 2 || len > 30 || !ends.contains(w.charAt(len - 1))) return;
+        // Ideal yöl: harflar markazlari (ketma-ket bir xil harflar bitta nuqta)
+        int m = 0;
+        char last = 0;
+        for (int k = 0; k < len; k++) {
+            char ch = w.charAt(k);
+            if (ch == last) continue;
+            float[] c = centers.get(ch);
+            if (c == null) return;
+            ix[m] = c[0];
+            iy[m] = c[1];
+            m++;
+            last = ch;
+        }
+        if (m < 2) return;
+        // Har harf barmoq yöli yaqinidan ötgan bölişi kerak
+        float tol = keyW * 0.95f, tol2 = tol * tol;
+        for (int k = 1; k < m - 1; k++) {
+            float bestD = Float.MAX_VALUE;
+            for (float[] p : user) {
+                float dx = p[0] - ix[k], dy = p[1] - iy[k];
+                float d = dx * dx + dy * dy;
+                if (d < bestD) bestD = d;
+            }
+            if (bestD > tol2) return;
+        }
+        float idealLen = pathLen(ix, iy, m);
+        if (idealLen > 0) {
+            float ratio = userLen / idealLen;
+            if (ratio < 0.55f || ratio > 1.9f) return;
+        }
+        float[][] ideal = resample(ix, iy, m, GN);
+        double sum = 0;
+        for (int k = 0; k < GN; k++) {
+            float dx = ideal[k][0] - user[k][0], dy = ideal[k][1] - user[k][1];
+            sum += Math.sqrt(dx * dx + dy * dy);
+        }
+        double shape = sum / GN / keyW;
+        Integer c = ctx.get(w);
+        double f = Math.log(1 + freq + (c == null ? 0 : c)) / maxLog;
+        double cost = shape + 0.45 * (1 - f);
+        int at = 0;
+        while (at < bestCost.size() && bestCost.get(at) <= cost) at++;
+        if (at >= max) return;
+        best.add(at, w);
+        bestCost.add(at, cost);
+        if (best.size() > max) {
+            best.remove(best.size() - 1);
+            bestCost.remove(bestCost.size() - 1);
+        }
+    }
+
+    private static List<Character> nearKeys(Map<Character, float[]> centers, float x, float y, float r) {
+        List<Character> out = new ArrayList<>();
+        float r2 = r * r;
+        for (Map.Entry<Character, float[]> e : centers.entrySet()) {
+            float dx = e.getValue()[0] - x, dy = (e.getValue()[1] - y) * 0.8f;
+            if (dx * dx + dy * dy <= r2) out.add(e.getKey());
+        }
+        return out;
+    }
+
+    private static float pathLen(float[] xs, float[] ys, int n) {
+        float s = 0;
+        for (int i = 1; i < n; i++) s += (float) Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]);
+        return s;
+    }
+
+    /** Yölni teng oraliqli {@code count} nuqtaga keltiriş. */
+    static float[][] resample(float[] xs, float[] ys, int n, int count) {
+        float[][] out = new float[count][2];
+        float total = pathLen(xs, ys, n);
+        if (total <= 0) {
+            for (float[] p : out) {
+                p[0] = xs[0];
+                p[1] = ys[0];
+            }
+            return out;
+        }
+        float step = total / (count - 1);
+        int seg = 1;
+        float segStart = 0;  // seg boşigaça bosib ötilgan masofa
+        for (int k = 0; k < count; k++) {
+            float target = k * step;
+            while (seg < n - 1) {
+                float sl = (float) Math.hypot(xs[seg] - xs[seg - 1], ys[seg] - ys[seg - 1]);
+                if (segStart + sl >= target) break;
+                segStart += sl;
+                seg++;
+            }
+            float sl = (float) Math.hypot(xs[seg] - xs[seg - 1], ys[seg] - ys[seg - 1]);
+            float t = sl > 0 ? Math.min(1f, Math.max(0f, (target - segStart) / sl)) : 0f;
+            out[k][0] = xs[seg - 1] + (xs[seg] - xs[seg - 1]) * t;
+            out[k][1] = ys[seg - 1] + (ys[seg] - ys[seg - 1]) * t;
+        }
+        return out;
+    }
+
+    /** Foydalanuvçi eng köp yozgan sözlar (statistika uçun). */
+    synchronized List<String> topLearned(int max) {
+        List<String> out = new ArrayList<>();
+        List<Integer> sc = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : user.entrySet()) insert(out, sc, e.getKey(), e.getValue(), max);
+        return out;
+    }
+
+    synchronized int learnedCount(String w) {
+        Integer u = user.get(w);
+        return u == null ? 0 : u;
+    }
+
     /** Köp adaştiriladigan harflar. */
     private static boolean similar(char x, char y) {
         return pair(x, y, 'o', 'ö') || pair(x, y, 'g', 'ğ') || pair(x, y, 's', 'ş')

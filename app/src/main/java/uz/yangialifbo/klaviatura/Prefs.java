@@ -173,4 +173,84 @@ final class Prefs {
         get(c).edit().putInt("oraliq", index).apply();
         bumpVersion(c);
     }
+
+    // ---- Söz çizib yoziş, emoji takliflari, bir qöl rejimi ----
+
+    static boolean glide(Context c) {
+        return get(c).getBoolean("chizib_yozish", true);
+    }
+
+    static void setGlide(Context c, boolean on) {
+        get(c).edit().putBoolean("chizib_yozish", on).apply();
+    }
+
+    static boolean emojiSuggest(Context c) {
+        return get(c).getBoolean("emoji_taklif", true);
+    }
+
+    static void setEmojiSuggest(Context c, boolean on) {
+        get(c).edit().putBoolean("emoji_taklif", on).apply();
+    }
+
+    /** 0 — öçiq, 1 — çapda, 2 — öngda. */
+    static int oneHand(Context c) {
+        return get(c).getInt("bir_qol", 0);
+    }
+
+    static void setOneHand(Context c, int side) {
+        get(c).edit().putInt("bir_qol", side).apply();
+    }
+
+    // ---- Qisqartmalar: "asa" → "Assalomu alaykum!" ----
+
+    private static final String DEFAULT_SHORTCUTS =
+            "asa\tAssalomu alaykum!\nrmt\tRahmat!\nxsb\tXayr, salomat böling!\n";
+
+    static java.util.LinkedHashMap<String, String> shortcuts(Context c) {
+        java.util.LinkedHashMap<String, String> m = new java.util.LinkedHashMap<>();
+        String s = get(c).getString("qisqartmalar", DEFAULT_SHORTCUTS);
+        for (String line : s.split("\n")) {
+            int t = line.indexOf('\t');
+            if (t > 0 && t < line.length() - 1) m.put(line.substring(0, t), line.substring(t + 1));
+        }
+        return m;
+    }
+
+    static void setShortcuts(Context c, java.util.Map<String, String> m) {
+        StringBuilder b = new StringBuilder();
+        for (java.util.Map.Entry<String, String> e : m.entrySet()) {
+            String k = clean(e.getKey()).toLowerCase(java.util.Locale.ROOT).replace(" ", "");
+            String v = clean(e.getValue());
+            if (!k.isEmpty() && !v.isEmpty()) b.append(k).append('\t').append(v).append('\n');
+        }
+        get(c).edit().putString("qisqartmalar", b.toString()).apply();
+    }
+
+    static String shortcutsRaw(Context c) {
+        return get(c).getString("qisqartmalar", DEFAULT_SHORTCUTS);
+    }
+
+    static void setShortcutsRaw(Context c, String raw) {
+        get(c).edit().putString("qisqartmalar", raw).apply();
+    }
+
+    private static String clean(String s) {
+        return s.replace('\t', ' ').replace('\n', ' ').trim();
+    }
+
+    // ---- Mahkamlangan bufer yozuvlari (foydalanuvçi tanlagani — telefonda saqlanadi) ----
+
+    private static final String SEP = "\u0001";
+
+    static List<String> pinned(Context c) {
+        List<String> out = new ArrayList<>();
+        String s = get(c).getString("mahkamlangan", "");
+        if (s.isEmpty()) return out;
+        for (String p : s.split(SEP)) if (!p.isEmpty()) out.add(p);
+        return out;
+    }
+
+    static void setPinned(Context c, List<String> list) {
+        get(c).edit().putString("mahkamlangan", String.join(SEP, list)).apply();
+    }
 }
