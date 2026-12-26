@@ -28,12 +28,14 @@ final class Lang {
     final String dict;
     final boolean t9;
     final List<List<Key>> letters;
+    /** E-mail va sayt manzili maydonlari uçun (ʼ örnida w, vergul örnida @); null — oddiysi. */
+    final List<List<Key>> lettersWeb;
     final List<List<Key>> symbols;
     final List<List<Key>> numberPad;
     final List<List<Key>> phonePad;
 
     private Lang(String id, String label, String settingsName, String abc, String dict,
-                 boolean t9, List<List<Key>> letters) {
+                 boolean t9, List<List<Key>> letters, List<List<Key>> lettersWeb) {
         this.id = id;
         this.label = label;
         this.settingsName = settingsName;
@@ -41,6 +43,7 @@ final class Lang {
         this.dict = dict;
         this.t9 = t9;
         this.letters = letters;
+        this.lettersWeb = lettersWeb;
         this.symbols = Layouts.symbols(abc);
         String letterLabel = t9 ? "T9" : abc;
         this.numberPad = Layouts.numberPad(letterLabel);
@@ -48,22 +51,28 @@ final class Lang {
     }
 
     static Lang create(Context c, String id) {
+        boolean nr = Prefs.numberRow(c);
         switch (id) {
             case UZ_T9:
-                return new Lang(UZ_T9, "Özbek T9", "Özbekça T9 (12 tugma)", "T9", "uz", true, Layouts.uzT9());
+                return new Lang(UZ_T9, "Özbek T9", "Özbekça T9 (12 tugma)", "T9", "uz", true,
+                        Layouts.uzT9(), null);
             case KAA:
-                return new Lang(KAA, "Qaraqalpaqsha", "Qoraqalpoqça", "ABD", "kaa", false,
-                        Layouts.letters(KAA, Prefs.layoutRows(c, KAA), Prefs.numberRow(c)));
             case EN:
-                return new Lang(EN, "English", "Inglizça", "ABC", "en", false,
-                        Layouts.letters(EN, Prefs.layoutRows(c, EN), Prefs.numberRow(c)));
-            case RU:
-                return new Lang(RU, "Русский", "Rusça", "АБВ", "ru", false,
-                        Layouts.letters(RU, Prefs.layoutRows(c, RU), Prefs.numberRow(c)));
+            case RU: {
+                String[] rows = Prefs.layoutRows(c, id);
+                String label = EN.equals(id) ? "English" : RU.equals(id) ? "Русский" : "Qaraqalpaqsha";
+                String abc = EN.equals(id) ? "ABC" : RU.equals(id) ? "АБВ" : "ABD";
+                return new Lang(id, label, settingsName(id), abc, id, false,
+                        Layouts.letters(id, rows, nr, false), Layouts.letters(id, rows, nr, true));
+            }
             case UZ:
-            default:
+            default: {
+                String[] rows = Prefs.layoutRows(c, UZ);
+                if (Prefs.wKey(c)) rows = Layouts.withW(rows);
                 return new Lang(UZ, "Özbek", "Özbekça", "ABD", "uz", false,
-                        Layouts.letters(UZ, Prefs.layoutRows(c, UZ), Prefs.numberRow(c)));
+                        Layouts.letters(UZ, rows, nr, false),
+                        Layouts.letters(UZ, Layouts.webRows(rows), nr, true));
+            }
         }
     }
 

@@ -57,7 +57,37 @@ final class Layouts {
      * Harf qatorlaridan töliq joylaşuv quriş:
      * 1-qatorda raqamlar (bosib turilsa), 3-qatorda ⇧ va ⌫, pastda umumiy qator.
      */
+    /** w tugmasini v dan keyin qöşiş (v qaysi qatorda bölsa, öşa qatorda). */
+    static String[] withW(String[] rows) {
+        String[] out = rows.clone();
+        for (String r : out) if (r.indexOf('w') >= 0) return out;
+        for (int i = 0; i < out.length; i++) {
+            int v = out[i].indexOf('v');
+            if (v >= 0) {
+                out[i] = out[i].substring(0, v + 1) + "w" + out[i].substring(v + 1);
+                return out;
+            }
+        }
+        out[out.length - 1] = out[out.length - 1] + "w";
+        return out;
+    }
+
+    /** E-mail va sayt manzillari: ʼ kerak emas, örniga w (w bor bölsa — ʼ olib taşlanadi). */
+    static String[] webRows(String[] rows) {
+        boolean hasW = false;
+        for (String r : rows) if (r.indexOf('w') >= 0) hasW = true;
+        String[] out = rows.clone();
+        for (int i = 0; i < out.length; i++) {
+            if (out[i].indexOf('ʼ') >= 0) out[i] = hasW ? out[i].replace("ʼ", "") : out[i].replace('ʼ', 'w');
+        }
+        return out;
+    }
+
     static List<List<Key>> letters(String langId, String[] rows, boolean numberRow) {
+        return letters(langId, rows, numberRow, false);
+    }
+
+    static List<List<Key>> letters(String langId, String[] rows, boolean numberRow, boolean web) {
         float w = Lang.EN.equals(langId) ? 1.1f : 1f;
         float total = Math.max(rows[0].length(), rows[1].length()) * w;
         List<List<Key>> out = new ArrayList<>();
@@ -104,7 +134,9 @@ final class Layouts {
         }
         r2.add(Key.special(Key.DELETE, "", side));
         out.add(r2);
-        out.add(bottomRow("123", total));
+        List<Key> bottom = bottomRow("123", total);
+        if (web) bottom.set(2, Key.ch("@", ","));   // e-mail / manzil: vergul örnida @
+        out.add(bottom);
         return out;
     }
 

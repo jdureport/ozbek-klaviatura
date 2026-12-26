@@ -144,6 +144,16 @@ final class Prefs {
         bumpVersion(c);
     }
 
+    /** Özbekça joylaşuvda alohida w tugmasi (inglizça sözlar, nomlar uçun). */
+    static boolean wKey(Context c) {
+        return get(c).getBoolean("w_tugmasi", false);
+    }
+
+    static void setWKey(Context c, boolean on) {
+        get(c).edit().putBoolean("w_tugmasi", on).apply();
+        bumpVersion(c);
+    }
+
     // ---- Tugmalar oralığı ----
 
     static final String[] GAP_NAMES = {"Tor", "Oddiy", "Keng"};

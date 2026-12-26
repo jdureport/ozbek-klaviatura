@@ -157,6 +157,12 @@ public class SettingsActivity extends Activity {
         typing.addView(ui.switchRow("Söz takliflari", "Yozayotganda klaviatura ustida sözlar çiqadi",
                 Prefs.suggestions(this), on -> Prefs.setSuggestions(this, on)));
         typing.addView(ui.divider());
+        typing.addView(ui.switchRow("W tugmasi", "Özbekça klaviaturada v yonida w. Öçiq bölsa ham v ni bosib tursangiz w çiqadi",
+                Prefs.wKey(this), on -> {
+                    Prefs.setWKey(this, on);
+                    refreshPreviewLayout();
+                }));
+        typing.addView(ui.divider());
         typing.addView(ui.row("Harf joylari", "Harflarni özingizga qulay qilib almaştiring",
                 ui.chevron(), v -> startActivity(new Intent(this, LayoutEditorActivity.class))));
         typing.addView(ui.divider());

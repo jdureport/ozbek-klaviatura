@@ -91,6 +91,8 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     private boolean suggestOn;      // takliflar körsatiladimi
     private boolean learnOn;        // sözlar eslab qolinadimi
     private boolean forceMultitap;  // parol maydonida T9 luğatsiz
+    private boolean webField;       // e-mail yoki sayt manzili
+    private String t9Prev = "";     // T9 da yozilayotgan sözdan oldingi söz
     /** Raqamli klaviatura: 0 — yöq, 1 — son/sana/kod, 2 — telefon. */
     private int pad;
     private boolean padOff;         // foydalanuvçi harflarga ötdi
@@ -255,23 +257,19 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         resetComposingState();
         int cls = info.inputType & InputType.TYPE_MASK_CLASS;
         int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
-        boolean password = cls == InputType.TYPE_CLASS_TEXT
-                && (variation == InputType.TYPE_TEXT_VARIATION_PASSWORD
-                || variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                || variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD);
-        boolean noSuggest = (info.inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) != 0;
-        boolean textClass = cls == InputType.TYPE_CLASS_TEXT;
+        boolean password = isPassword(info);
         symbols = false;
         padOff = false;
         clipMode = false;
         emojiMode = false;
         pad = cls == InputType.TYPE_CLASS_PHONE ? 2
                 : (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_DATETIME) ? 1 : 0;
-        suggestOn = Prefs.suggestions(this) && textClass && !password && !noSuggest;
-        learnOn = suggestOn
-                && variation != InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
-                && variation != InputType.TYPE_TEXT_VARIATION_URI;
         forceMultitap = password;
+        webField = cls == InputType.TYPE_CLASS_TEXT
+                && (variation == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+                || variation == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS
+                || variation == InputType.TYPE_TEXT_VARIATION_URI);
+        updateSuggestFlags(info);
         t9Predictive = Prefs.t9Predictive(this);
         shift = KlaviaturaView.SHIFT_OFF;
 
@@ -323,6 +321,39 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         refreshSuggestions();
     }
 
+    /**
+     * Haqiqiy parol maydoni. Köp ilovalar takliflarni öçiriş uçun "körinadigan parol" turini
+     * işlatadi — köp qatorli bölsa, bu parol emas.
+     */
+    private static boolean isPassword(EditorInfo info) {
+        if (info == null) return false;
+        int cls = info.inputType & InputType.TYPE_MASK_CLASS;
+        int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
+        if (cls == InputType.TYPE_CLASS_NUMBER) {
+            return variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD;
+        }
+        if (cls != InputType.TYPE_CLASS_TEXT) return false;
+        if (variation == InputType.TYPE_TEXT_VARIATION_PASSWORD
+                || variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD) return true;
+        return variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                && (info.inputType & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0;
+    }
+
+    /**
+     * Takliflar qayerda çiqadi. Instagram, Telegram kabi ilovalar xabar maydonida ham
+     * "taklifsiz" (NO_SUGGESTIONS) belgisini qöyadi — Gboard kabi, biz baribir taklif körsatamiz.
+     * Faqat parol, raqam va "maxfiy" (inkognito) rejimda öçiq.
+     */
+    private void updateSuggestFlags(EditorInfo info) {
+        boolean textClass = info != null
+                && (info.inputType & InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_TEXT;
+        boolean password = isPassword(info);
+        suggestOn = Prefs.suggestions(this) && textClass && !password;
+        boolean incognito = info != null
+                && (info.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0;
+        learnOn = suggestOn && !webField && !incognito;
+    }
+
     // ---- Til ----
 
     private void selectLang(String id, boolean remember) {
@@ -349,11 +380,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         if (i < 0) i = 0;
         String next = enabled.get(((i + dir) % enabled.size() + enabled.size()) % enabled.size());
         selectLang(next, true);
-        EditorInfo ei = getCurrentInputEditorInfo();
-        boolean textField = ei != null && (ei.inputType & InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_TEXT;
-        suggestOn = Prefs.suggestions(this) && textField && !forceMultitap
-                && (ei.inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) == 0;
-        learnOn = suggestOn;
+        updateSuggestFlags(getCurrentInputEditorInfo());
         updateAutoCaps();
         refreshSuggestions();
     }
@@ -632,7 +659,8 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             showPredictions();
             return;
         }
-        setShown(dict.complete(lang.lower(typed), SHOWN), typed);
+        String prev = prevWord(typed.length());
+        setShown(dict.suggest(lang.lower(typed), prev, Lang.UZ.equals(lang.id), SHOWN), typed);
     }
 
     private void setShown(List<String> raw, String typed) {
@@ -727,7 +755,10 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
                 return;
             }
             punctActive = false;
-            if (t9Seq.length() == 0) captureCaps();
+            if (t9Seq.length() == 0) {
+                captureCaps();
+                t9Prev = prevWord(0);
+            }
             t9Seq.append(d);
             refreshT9();
         } else {
@@ -737,7 +768,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     private void refreshT9() {
         String seq = t9Seq.toString();
-        t9Cands = dict.isReady() ? dict.t9(seq, 8) : new ArrayList<>();
+        t9Cands = dict.isReady() ? dict.t9(seq, 8, t9Prev) : new ArrayList<>();
         if (!t9Cands.isEmpty()) {
             t9Raw = t9Cands.get(0);
         } else {
@@ -783,7 +814,10 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             mtIndex = (mtIndex + 1) % letters.length();
             mtWord.setCharAt(mtWord.length() - 1, letters.charAt(mtIndex));
         } else {
-            if (mtWord.length() == 0) captureCaps();
+            if (mtWord.length() == 0) {
+                captureCaps();
+                t9Prev = prevWord(0);
+            }
             mtIndex = 0;
             mtWord.append(letters.charAt(0));
         }
@@ -822,7 +856,8 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         } else if (inPad()) {
             view.setRows(pad == 2 ? lang.phonePad : lang.numberPad, true, lang);
         } else {
-            view.setRows(symbols ? lang.symbols : lang.letters, symbols, lang);
+            List<List<Key>> letters = webField && lang.lettersWeb != null ? lang.lettersWeb : lang.letters;
+            view.setRows(symbols ? lang.symbols : letters, symbols, lang);
         }
         view.setShiftState(shift);
         view.setSpaceLabel(Prefs.enabledLangs(this).size() > 1 ? "◂  " + lang.label + "  ▸" : lang.label);
