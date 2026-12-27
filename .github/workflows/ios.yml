@@ -82,6 +82,7 @@ jobs:
           mkdir -p /tmp/rasmlar && cd /tmp/rasmlar
           tail -c 400000 /tmp/ui.log > ui.log || true
           grep -E "error|warning" /tmp/build.log | sort -u > build.txt || true
+          ls ~/Library/Logs/DiagnosticReports > hisobotlar.txt || true
           cp -r ~/Library/Logs/DiagnosticReports/*ugmalar*.ips . 2>/dev/null || true
           git init -qb iphone-rasmlar-${{ matrix.mac }} && git add -A
           git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "iPhone sinovi ${{ github.run_number }}"

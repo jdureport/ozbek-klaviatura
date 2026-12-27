@@ -97,7 +97,7 @@ struct BoshSahifa: View {
         .background(LinearGradient(colors: th.bg.map { Color($0) }, startPoint: .top, endPoint: .bottom).ignoresSafeArea())
         .overlay(alignment: .top) {
             // Matn soat va batareya ostidan ötganda aralaşib ketmasin
-            Color.clear.frame(height: 0).background(Color(th.bg[0]).opacity(0.94), ignoresSafeAreaEdges: .top)
+            Color.clear.frame(height: 0).background(Color(th.bg[0]), ignoresSafeAreaEdges: .top)
         }
         .onChange(of: phase) { _ in yoqilgan = Self.tekşir() }
         .sheet(isPresented: $litsenziya) { Litsenziya(th: th) }

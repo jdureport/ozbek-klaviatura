@@ -93,12 +93,19 @@ final class EkranSinov: XCTestCase {
 
     private func start(_ name: String) {
         continueAfterFailure = true
-        app.launch()
-        shot("\(name)-1-ilova")
-        app.textViews["sinov"].tap()
-        for _ in 0..<8 {
-            Thread.sleep(forTimeInterval: 1.5)
-            if findKeyboard() { return }
+        // Ilova yangi örnatilgandan keyin tizim baʼzan birinçi safar öz klaviaturasini çiqaradi.
+        for n in 1...3 {
+            app.launch()
+            shot("\(name)-1-ilova")
+            app.textViews["sinov"].tap()
+            for _ in 0..<6 {
+                Thread.sleep(forTimeInterval: 1.5)
+                if findKeyboard() {
+                    print("klaviatura uriniş", n)
+                    return
+                }
+            }
+            shot("xato-urinish-\(n)")
         }
         shot("xato-klaviatura")
         continueAfterFailure = false
