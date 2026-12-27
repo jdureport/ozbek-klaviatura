@@ -89,43 +89,61 @@ def run(tag):
         sh(f'input tap {int(left + (i + .5) * (W - 2 * left) / 3)} {int(top + 22 * D)}')
         time.sleep(.6)
 
-    for c in 'men ':
-        key(c)
-    shot(f'{tag}-3-men')
-    pick(2)
-    shot(f'{tag}-4-seni')
-    for _ in range(4):
-        pick(0)
-    shot(f'{tag}-5-davomi')
-    t = field()[0]
-    print(tag, 'matn:', t)
-    if not t.lower().startswith('men seni ') or len(t.split()) != 6:
-        errors.append(f'{tag}: {t}')
-    for c in 'mak':
-        key(c)
-    shot(f'{tag}-6-yozyapti')
+    def word(t):
+        for c in t:
+            if c.isupper():
+                sh(f'input tap {int(.75 * unit)} {y(2)}')
+                time.sleep(.3)
+            key(c.lower())
+            time.sleep(.15)
+
+    def clear():
+        sh('input keycombination 113 29')
+        sh('input keyevent 67')
+        time.sleep(.6)
+
+    def text(t):
+        # Avto katta harf yoqilgan bölsa, ⇧ bosilsa kiçrayib qoladi: natijaga qarab qayta yoziladi
+        word(t)
+        if not field()[0].startswith(t[0]):
+            clear()
+            word(t.lower())
+
+    text('Ötgan kuni çiroyli ğunça oçil')
+    shot(f'{tag}-d1')
+    print(field()[0])
+    clear()
+    text('Men seni ')
+    shot(f'{tag}-d2')
+    clear()
+    text('Ertaga körişamiz ')
+    shot(f'{tag}-d3')
+    print(field()[0])
     sh(f'input tap {int(22 * D)} {int(top + 22 * D)}')
-    shot(f'{tag}-7-asboblar')
+    shot(f'{tag}-d4')
     sh(f'input tap {int(22 * D)} {int(top + 22 * D)}')
-    sh(f'input tap {int(.7 * unit)} {y(3)}')
-    shot(f'{tag}-8-belgilar')
-    sh(f'input tap {int(.7 * unit)} {y(3)}')
-    time.sleep(1)
+    time.sleep(.5)
     sh(f'input tap {int(2 * unit)} {y(3)}')
-    shot(f'{tag}-9-emoji')
+    shot(f'{tag}-d5')
+    sh(f'input tap {int(.7 * unit)} {y(3)}')
+    time.sleep(.5)
+    for i in range(4):
+        sh(f'input swipe {int(4.5 * unit)} {y(3)} {int(7 * unit)} {y(3)} 150')
+        shot(f'{tag}-t{i}')
     sh('input keyevent 4')
     sh(f'am start -n {PKG}/{CLS}SettingsActivity')
     time.sleep(3)
-    shot(f'{tag}-a-sozlama')
-    sh(f'input swipe {W // 2} 2000 {W // 2} 700 500')
-    shot(f'{tag}-b-sozlama')
-    sh(f'am start -n {PKG}/{CLS}LayoutEditorActivity')
-    time.sleep(3)
-    shot(f'{tag}-c-harflar')
+    shot(f'{tag}-d6')
 
 
 tag = os.environ.get('REJIM', 'kun')
 sh('cmd uimode night ' + ('yes' if tag == 'tun' else 'no'))
+sh('settings put global hide_error_dialogs 1')
+sh('settings put system time_12_24 24')
+sh('settings put global sysui_demo_allowed 1')
+D0 = 'am broadcast -a com.android.systemui.demo -e command '
+for c in ['enter', 'clock -e hhmm 0930', 'battery -e level 100 -e plugged false', 'network -e wifi show -e level 4 -e fully true', 'network -e mobile hide', 'notifications -e visible false']:
+    sh(D0 + c)
 time.sleep(2)
 run(tag)
 sh('input keyevent 3')

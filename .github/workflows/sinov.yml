@@ -2,7 +2,7 @@ name: Virtual telefonda sinov
 
 on:
   push:
-    branches: [faylgir-dizayni]
+    branches: [dokon-rasmlari]
   workflow_dispatch:
 
 permissions:
@@ -48,6 +48,6 @@ jobs:
       # Rasmlarni köriş oson bölsin deb alohida şoxga ham qöyiladi
       - if: always()
         run: |
-          cd rasmlar && git init -qb sinov-rasmlar-$REJIM && git add -A
+          cd rasmlar && git init -qb dokon-rasmlar-$REJIM && git add -A
           git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "Sinov rasmlari"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sinov-rasmlar-$REJIM
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dokon-rasmlar-$REJIM
