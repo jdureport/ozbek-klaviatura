@@ -33,7 +33,12 @@ adb('root')
 time.sleep(4)
 adb('wait-for-device')
 ime = f'{PKG}/{CLS}KlaviaturaService'
-print(sh(f'ime enable {ime}'), sh(f'ime set {ime}'))
+for _ in range(10):
+    print(sh(f'ime enable {ime}'), sh(f'ime set {ime}'))
+    time.sleep(2)
+    if PKG in sh('settings get secure default_input_method'):
+        break
+print(sh('settings get secure default_input_method'), sh('ime list -s'))
 D = int(re.findall(r'(\d+)', sh('wm density'))[-1]) / 160
 W = int(re.search(r'(\d+)x\d+', sh('wm size')).group(1))
 errors = []

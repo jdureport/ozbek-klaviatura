@@ -51,6 +51,14 @@ jobs:
             ozbek-klaviatura.apk
             ozbek-klaviatura-play.aab
 
+      # Sinov şoxida: fayllar alohida şoxga qöyiladi, reliz çiqarilmaydi
+      - if: github.ref != 'refs/heads/main'
+        run: |
+          mkdir /tmp/n && cp ozbek-klaviatura.apk ozbek-klaviatura-play.aab /tmp/n && cd /tmp/n
+          git init -qb sinov-apk && git add -A
+          git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "Sinov APK ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sinov-apk
+
       # Reliz faqat main dan; sinov şoxlari artefakt sifatida qoladi.
       - name: Reliz çiqariş
         if: github.ref == 'refs/heads/main'

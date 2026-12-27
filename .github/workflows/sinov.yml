@@ -5,6 +5,9 @@ on:
     branches: [faylgir-dizayni]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   sinov:
     runs-on: ubuntu-latest
@@ -36,3 +39,9 @@ jobs:
         with:
           name: rasmlar
           path: rasmlar
+      # Rasmlarni köriş oson bölsin deb alohida şoxga ham qöyiladi
+      - if: always()
+        run: |
+          cd rasmlar && git init -qb sinov-rasmlar && git add -A
+          git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "Sinov rasmlari"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sinov-rasmlar
