@@ -55,7 +55,6 @@ def ime_top():
 
 
 def run(tag):
-    sh(f'am force-stop {PKG}')
     sh(f'am start -n {PKG}/{CLS}MainActivity')
     time.sleep(4)
     shot(f'{tag}-1-bosh')
