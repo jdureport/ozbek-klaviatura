@@ -251,9 +251,15 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         c.restoreGState()
     }
 
+    /// UIBezierPath(roundedRect:) tor tugmalarda burçakni buzadi, CGPath — yöq.
+    private func rr(_ r: CGRect, _ rad: CGFloat) -> UIBezierPath {
+        let a = max(0, min(rad, r.width / 2, r.height / 2))
+        return UIBezierPath(cgPath: CGPath(roundedRect: r, cornerWidth: a, cornerHeight: a, transform: nil))
+    }
+
     private func rounded(_ r: CGRect, _ rad: CGFloat, _ color: UIColor) {
         color.setFill()
-        UIBezierPath(roundedRect: r, cornerRadius: min(rad, r.height / 2)).fill()
+        rr(r, rad).fill()
     }
 
     private func isPressed(_ k: Key) -> Bool { presses.values.contains { $0.key === k && !$0.glide } }
@@ -323,7 +329,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
             drawTile(c, k, r, pressed, m)
             return
         case .option:
-            fill(c, UIBezierPath(roundedRect: r, cornerRadius: radius), r, k.on ? theme.accent : theme.key, diagonal: true)
+            fill(c, rr(r, radius), r, k.on ? theme.accent : theme.key, diagonal: true)
             if pressed { rounded(r, radius, theme.pressed) }
             let fg = k.on ? theme.onAccent : theme.text
             if let sub = k.alt {
@@ -340,7 +346,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         let accent = k.kind == .enter || (k.kind == .shift && shift == .lock)
         let layer = k.kind == .toSymbols || k.kind == .toLetters
         let special = ![.char, .space, .t9, .clip].contains(k.kind)
-        let path = UIBezierPath(roundedRect: r, cornerRadius: radius)
+        let path = rr(r, radius)
         if theme.glass { rounded(r.offsetBy(dx: 0, dy: 1.5), radius, theme.shadow) }
         if layer {
             theme.layerKey.setFill()
@@ -349,7 +355,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
             fill(c, path, r, accent ? theme.accent : special ? theme.special : theme.key, diagonal: accent)
         }
         if theme.glass, !accent {
-            let s = UIBezierPath(roundedRect: r.insetBy(dx: 0.5, dy: 0.5), cornerRadius: radius - 0.5)
+            let s = rr(r.insetBy(dx: 0.5, dy: 0.5), radius - 0.5)
             s.lineWidth = 1
             (special ? theme.specialStroke : theme.stroke).setStroke()
             s.stroke()
@@ -392,7 +398,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
 
     /// ▦ panelidagi katak: ikonka va ostida nomi.
     private func drawTile(_ c: CGContext, _ k: Key, _ r: CGRect, _ pressed: Bool, _ m: Key.Menu) {
-        fill(c, UIBezierPath(roundedRect: r, cornerRadius: 14), r, theme.key)
+        fill(c, rr(r, 14), r, theme.key)
         if pressed || k.on { rounded(r, 14, k.on ? theme.pill : theme.pressed) }
         let top = CGRect(x: r.minX, y: r.minY + r.height * 0.12, width: r.width, height: r.height * 0.5)
         switch m {
@@ -416,7 +422,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         let bottom = k.rect.minY + gapV / 2 + (k.rect.height - gapV) * 0.3
         let b = CGRect(x: max(0, min(bounds.width - w, k.rect.midX - w / 2)), y: max(0, bottom - h), width: w, height: h)
         rounded(b.offsetBy(dx: 0, dy: 2), 15, UIColor(white: 0, alpha: 0.18))
-        fill(c, UIBezierPath(roundedRect: b, cornerRadius: 15), b, theme.accent, diagonal: true)
+        fill(c, rr(b, 15), b, theme.accent, diagonal: true)
         text(label(k), b, 31, theme.onAccent)
     }
 
@@ -435,7 +441,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
             b.append(UIBezierPath(ovalIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r)))
         }
         func box(_ x: CGFloat, _ y: CGFloat, _ x2: CGFloat, _ y2: CGFloat, _ r: CGFloat) {
-            b.append(UIBezierPath(roundedRect: CGRect(x: x, y: y, width: x2 - x, height: y2 - y), cornerRadius: r))
+            b.append(rr(CGRect(x: x, y: y, width: x2 - x, height: y2 - y), r))
         }
         switch i {
         case .shift: line(12, 3.5, 20.5, 12.5, 15.5, 12.5, 15.5, 19, 8.5, 19, 8.5, 12.5, 3.5, 12.5, close: true)
