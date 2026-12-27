@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   sinov:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-15]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -70,6 +74,6 @@ jobs:
           tail -c 400000 /tmp/ui.log > ui.log || true
           grep -E "error|warning" /tmp/build.log | sort -u > build.txt || true
           cp -r ~/Library/Logs/DiagnosticReports/*.ips . 2>/dev/null || true
-          git init -qb iphone-rasmlar && git add -A
+          git init -qb iphone-rasmlar-${{ matrix.mac }} && git add -A
           git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "iPhone sinovi ${{ github.run_number }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iphone-rasmlar
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iphone-rasmlar-${{ matrix.mac }}

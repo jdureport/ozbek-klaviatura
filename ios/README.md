@@ -8,4 +8,4 @@ Swift + UIKit, uçinçi tomon kutubxonalarisiz. Luğatlar va şrift Android ilov
 - `Sinov/`, `EkranSinov/` — luğat va ekran sinovlari
 
 Loyiha fayli [XcodeGen](https://github.com/yonaskolb/XcodeGen) bilan yaratiladi: `cd ios && xcodegen generate`.
-`iphone` şoxiga push qilinganda GitHub Actions ilovani yiğadi, simulyatorda sinaydi va rasmlarni `iphone-rasmlar` şoxiga qöyadi.
+`iphone` şoxiga push qilinganda GitHub Actions ilovani yiğadi, simulyatorda sinaydi va rasmlarni `iphone-rasmlar-…` şoxiga qöyadi.
