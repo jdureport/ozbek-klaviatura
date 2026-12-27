@@ -1,0 +1,646 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -scheme Ilova -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /tmp/dd "-only-testing:EkranSinov"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2026-12-27 10:18:08.912625+0000 EkranSinov-Runner[14836:49476] [Default] Running tests...
+2026-12-27 10:18:08.980513+0000 EkranSinov-Runner[14836:50164] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-27 10:18:09.026036+0000 EkranSinov-Runner[14836:50156] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[14836]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a3bc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a848398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-27 10:18:15.625.
+Test Suite 'EkranSinov.xctest' started at 2026-12-27 10:18:15.626.
+Test Suite 'EkranSinov' started at 2026-12-27 10:18:15.627.
+Test Case '-[EkranSinov.EkranSinov test1Kun]' started.
+    t =     0.00s Start Test at 2026-12-27 10:18:15.630
+    t =     1.01s Set Up
+    t =     1.01s Setting appearance mode to Light
+    t =     1.20s     Wait for com.apple.springboard to idle
+2026-12-27 10:18:18.185 xcodebuild[13700:45978] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 10:18:18.185 xcodebuild[13700:45978] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s Open uz.volontyor.klaviatura
+    t =     1.28s     Launch uz.volontyor.klaviatura
+    t =     8.02s         Setting up automation session
+    t =     8.55s         Wait for uz.volontyor.klaviatura to idle
+    t =    11.25s Tap "sinov" TextView
+    t =    11.25s     Wait for uz.volontyor.klaviatura to idle
+    t =    11.26s     Find the "sinov" TextView
+    t =    11.37s     Check for interrupting elements affecting "sinov" TextView
+    t =    11.40s     Synthesize event
+    t =    11.81s     Wait for uz.volontyor.klaviatura to idle
+    t =    12.68s Waiting 15.0s for Any (First Match) to exist
+    t =    13.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.69s         Checking existence of `Any (First Match)`
+    t =    14.90s         Capturing element debug description
+    t =    15.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.75s         Checking existence of `Any (First Match)`
+    t =    16.26s         Capturing element debug description
+    t =    16.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.75s         Checking existence of `Any (First Match)`
+    t =    16.95s         Capturing element debug description
+    t =    17.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.69s         Checking existence of `Any (First Match)`
+    t =    17.81s         Capturing element debug description
+    t =    18.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.73s         Checking existence of `Any (First Match)`
+    t =    19.29s         Capturing element debug description
+    t =    19.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.71s         Checking existence of `Any (First Match)`
+    t =    20.03s         Capturing element debug description
+    t =    20.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.75s         Checking existence of `Any (First Match)`
+    t =    20.89s         Capturing element debug description
+    t =    21.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.73s         Checking existence of `Any (First Match)`
+    t =    21.85s         Capturing element debug description
+    t =    22.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.69s         Checking existence of `Any (First Match)`
+    t =    22.81s         Capturing element debug description
+    t =    23.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.75s         Checking existence of `Any (First Match)`
+    t =    23.91s         Capturing element debug description
+    t =    24.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.75s         Checking existence of `Any (First Match)`
+    t =    24.85s         Capturing element debug description
+    t =    25.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.69s         Checking existence of `Any (First Match)`
+    t =    25.83s         Capturing element debug description
+    t =    26.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.78s         Checking existence of `Any (First Match)`
+    t =    26.92s         Capturing element debug description
+    t =    27.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.68s         Checking existence of `Any (First Match)`
+    t =    27.77s         Capturing element debug description
+    t =    27.77s     Checking existence of `Any (First Match)`
+    t =    27.90s Collecting debug information to assist test failure triage
+    t =    27.90s     Requesting snapshot of accessibility hierarchy for app with pid 15324
+    t =    29.19s Requesting snapshot of accessibility hierarchy for app with pid 15324
+    t =    29.54s Requesting snapshot of accessibility hierarchy for app with pid 15324
+Attributes: Application, 0x11832a800, pid: 15324, label: 'Özbek klaviatura'
+Element subtree:
+ →Application, 0x11832a800, pid: 15324, label: 'Özbek klaviatura'
+    Window (Main), 0x11832a940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11832aa80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11832abc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11832ad00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11832ae40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x11832af80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11832b0c0, {{0.0, -27.0}, {402.0, 1121.0}}
+                  StaticText, 0x11832b200, {{16.0, -3.0}, {239.7, 38.3}}, label: 'Özbek klaviatura'
+                  StaticText, 0x11832b340, {{16.0, 39.3}, {255.7, 20.7}}, label: 'Yangi alifbo harflari öz tugmalarida'
+                  StaticText, 0x11832b480, {{32.0, 98.0}, {165.7, 23.0}}, label: 'Klaviatura yoqilgan'
+                  StaticText, 0x11832b5c0, {{34.3, 131.0}, {11.3, 19.3}}, label: '✓'
+                  StaticText, 0x11832b700, {{58.0, 131.0}, {286.7, 38.3}}, label: 'Yozayotganda 🌐 tugmasini bosib turing va röyxatdan «Özbek»ni tanlang.'
+                  Button, 0x11832b840, {{32.0, 183.3}, {338.0, 50.0}}, label: 'Sozlamalarni oçiş'
+                  StaticText, 0x11832b980, {{32.0, 279.3}, {108.7, 23.0}}, label: 'Sinab köring'
+                  TextView, 0x11832bac0, {{40.0, 320.3}, {322.0, 96.0}}, identifier: 'sinov', Keyboard Focused
+                    Other, 0x11832bc00, {{40.0, 320.3}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                      Other, 0x11832bd40, {{40.0, 320.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                        Other, 0x11832be80, {{32.8, 306.8}, {16.5, 16.5}}
+                        Other, 0x1182c8dc0, {{40.0, 320.3}, {2.0, 0.0}}
+                      Other, 0x1182c8c80, {{40.0, 320.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                        Other, 0x1182c8b40, {{32.8, 306.8}, {16.5, 16.5}}
+                        Other, 0x1182c8a00, {{40.0, 320.3}, {2.0, 0.0}}
+                    Other, 0x1182c88c0, {{329.0, 320.3}, {30.0, 96.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                      Other, 0x1182c8780, {{356.0, 381.3}, {3.0, 32.0}}
+                  StaticText, 0x1182c8640, {{45.0, 328.3}, {129.0, 22.0}}, label: 'Şu yerga yozing'
+                  StaticText, 0x1182c8500, {{32.0, 470.3}, {106.7, 23.0}}, label: 'Imkoniyatlar'
+                  StaticText, 0x1182c83c0, {{32.0, 503.3}, {77.0, 19.3}}, label: 'Çizib yoziş'
+                  StaticText, 0x1182c8280, {{32.0, 524.7}, {295.3, 19.3}}, label: 'Barmoqni kötarmay, harflar ustidan suring.'
+                  StaticText, 0x1182c8140, {{32.0, 554.0}, {104.0, 19.3}}, label: 'Alifboga öğiriş'
+                  StaticText, 0x1182c8000, {{32.0, 575.3}, {314.3, 38.3}}, label: 'Ö tugmasi kirill va eski lotindagi matnni yangi alifboga ötkazadi.'
+                  StaticText, 0x107607700, {{32.0, 623.7}, {103.7, 19.3}}, label: '5 xil klaviatura'
+                  StaticText, 0x107607840, {{32.0, 645.0}, {316.7, 57.7}}, label: 'Özbekça, özbekça T9, qoraqalpoqça, inglizça va rusça. Almaştiriş uçun böş joy tugmasini suring.'
+                  StaticText, 0x107607980, {{32.0, 712.7}, {47.3, 19.3}}, label: 'Kursor'
+                  StaticText, 0x107607ac0, {{32.0, 734.0}, {252.3, 19.3}}, label: 'Böş joy tugmasini bosib turib suring.'
+                  StaticText, 0x107607c00, {{32.0, 763.3}, {78.3, 19.3}}, label: 'Sozlamalar'
+                  StaticText, 0x107607d40, {{32.0, 784.7}, {305.0, 38.3}}, label: 'Klaviaturadagi ▦ tugmasida: mavzular, tillar, balandlik va boşqalar.'
+                  StaticText, 0x107607e80, {{32.0, 869.0}, {78.3, 23.0}}, label: 'Maxfiylik'
+                  StaticText, 0x1182a8f00, {{32.0, 902.0}, {332.3, 38.3}}, label: 'Klaviatura internetga ulanmaydi. Yozganlaringiz telefoningizdan taşqariga çiqmaydi.'
+                  StaticText, 0x1182a9040, {{32.0, 950.3}, {328.3, 57.7}}, label: '«Allow Full Access» faqat nusxalangan matnlar (bufer) uçun kerak. Uni yoqmasangiz ham, qolgan hamma narsa işlaydi.'
+                  Button, 0x1182a9180, {{32.0, 1030.3}, {170.3, 19.3}}, label: 'Luğatlar va litsenziyalar'
+                Other, 0x1182a92c0, {{369.0, 62.0}, {30.0, 435.3}}, label: 'Vertical scroll bar, 3 pages', value: 13%
+                  Other, 0x1182a9400, {{396.0, 89.3}, {3.0, 240.7}}
+                Other, 0x1182a9540, {{369.0, 62.0}, {30.0, 435.3}}, label: 'Vertical scroll bar, 3 pages', value: 13%
+                  Other, 0x1182a9680, {{396.0, 89.3}, {3.0, 240.7}}
+    Window, 0x1182a8dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1182a8c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1182a8b40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1182a8a00, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x1182a88c0, {{0.0, 514.3}, {402.0, 359.7}}, identifier: 'inputView'
+    Window, 0x1182a8780, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1182a8640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1182a8500, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x1182abe80, {{0.0, 497.3}, {402.0, 301.7}}
+            Other, 0x1182abd40, {{0.0, 497.3}, {402.0, 301.7}}
+              Other, 0x1182abc00, {{0.0, 497.3}, {402.0, 301.7}}
+                Other, 0x1182abac0, {{0.0, 497.3}, {402.0, 301.7}}
+                  Other, 0x1182ab980, {{0.0, 497.3}, {402.0, 301.7}}
+                    Other, 0x1182ab840, {{0.0, 497.3}, {402.0, 301.7}}
+                      Other, 0x1182ab700, {{0.0, 497.3}, {402.0, 301.7}}
+                        Other, 0x1182ab5c0, {{0.0, 497.3}, {402.0, 301.7}}
+                          Other, 0x1182ab480, {{0.0, 497.3}, {402.0, 301.7}}
+                            Other, 0x1182ab340, {{0.0, 497.3}, {402.0, 301.7}}
+                              Other, 0x1182ab200, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182ab0c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aaf80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aae40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aad00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aabc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aaa80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa940, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa800, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa6c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa580, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa440, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa300, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa1c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182aa080, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a9f40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a9e00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a9cc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a9b80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a9a40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a9900, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a8000, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a8140, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a8280, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1182a83c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0000, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0140, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0280, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b03c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0500, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0640, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0780, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b08c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0a00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0b40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0c80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0dc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b0f00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1040, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1180, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b12c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1400, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1540, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1680, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b17c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1900, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1a40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1b80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1cc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1e00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b1f40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b2080, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1183b21c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Key, 0x1183b2300, {{345.0, 742.9}, {54.0, 52.0}}, label: 'Yangi qator'
+          Other, 0x1183b2440, {{0.0, 497.3}, {402.0, 376.7}}
+            Other, 0x1183b2580, {{0.0, 497.3}, {402.0, 376.7}}
+              Other, 0x1183b26c0, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x1183b2800, {{0.0, 497.3}, {402.0, 376.7}}
+            Button, 0x1183b2940, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate', Disabled
+              StaticText, 0x1183b2a80, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x11832a800, pid: 15324, label: 'Özbek klaviatura'
+Query chain:
+ →Find: Target Application 'uz.volontyor.klaviatura'
+  Output: {
+    Application, 0x1183b2bc0, pid: 15324, label: 'Özbek klaviatura'
+  }
+
+/Users/runner/work/ozbek-klaviatura/ozbek-klaviatura/ios/EkranSinov/EkranSinov.swift:40: error: -[EkranSinov.EkranSinov test1Kun] : failed - Klaviatura çiqmadi
+    t =    30.06s Tear Down
+Test Case '-[EkranSinov.EkranSinov test1Kun]' failed (30.705 seconds).
+Test Case '-[EkranSinov.EkranSinov test2Tun]' started.
+    t =     0.00s Start Test at 2026-12-27 10:18:46.334
+    t =     0.07s Set Up
+    t =     0.07s Setting appearance mode to Dark
+    t =     2.08s     Wait for uz.volontyor.klaviatura to idle
+    t =     2.09s Open uz.volontyor.klaviatura
+    t =     2.09s     Launch uz.volontyor.klaviatura
+    t =     2.09s         Terminate uz.volontyor.klaviatura:15324
+2026-12-27 10:18:49.443 xcodebuild[13700:45978] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 10:18:49.443 xcodebuild[13700:45978] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.53s         Setting up automation session
+    t =     7.17s         Wait for uz.volontyor.klaviatura to idle
+    t =    10.36s Tap "sinov" TextView
+    t =    10.36s     Wait for uz.volontyor.klaviatura to idle
+    t =    10.36s     Find the "sinov" TextView
+    t =    10.49s     Check for interrupting elements affecting "sinov" TextView
+    t =    10.52s     Synthesize event
+    t =    10.83s     Wait for uz.volontyor.klaviatura to idle
+    t =    11.07s Waiting 15.0s for Any (First Match) to exist
+    t =    12.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.11s         Checking existence of `Any (First Match)`
+    t =    12.29s         Capturing element debug description
+    t =    13.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.08s         Checking existence of `Any (First Match)`
+    t =    13.21s         Capturing element debug description
+    t =    14.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.16s         Checking existence of `Any (First Match)`
+    t =    14.29s         Capturing element debug description
+    t =    15.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.13s         Checking existence of `Any (First Match)`
+    t =    15.26s         Capturing element debug description
+    t =    16.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.09s         Checking existence of `Any (First Match)`
+    t =    16.23s         Capturing element debug description
+    t =    17.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.08s         Checking existence of `Any (First Match)`
+    t =    17.36s         Capturing element debug description
+    t =    18.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.11s         Checking existence of `Any (First Match)`
+    t =    18.26s         Capturing element debug description
+    t =    19.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.07s         Checking existence of `Any (First Match)`
+    t =    19.25s         Capturing element debug description
+    t =    20.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.10s         Checking existence of `Any (First Match)`
+    t =    20.38s         Capturing element debug description
+    t =    21.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.11s         Checking existence of `Any (First Match)`
+    t =    21.35s         Capturing element debug description
+    t =    22.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.07s         Checking existence of `Any (First Match)`
+    t =    22.24s         Capturing element debug description
+    t =    23.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.11s         Checking existence of `Any (First Match)`
+    t =    23.28s         Capturing element debug description
+    t =    24.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.10s         Checking existence of `Any (First Match)`
+    t =    24.33s         Capturing element debug description
+    t =    25.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.07s         Checking existence of `Any (First Match)`
+    t =    25.21s         Capturing element debug description
+    t =    26.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.07s         Checking existence of `Any (First Match)`
+    t =    26.17s         Capturing element debug description
+    t =    26.17s     Checking existence of `Any (First Match)`
+    t =    26.28s Collecting debug information to assist test failure triage
+    t =    26.28s     Requesting snapshot of accessibility hierarchy for app with pid 16673
+    t =    27.42s Requesting snapshot of accessibility hierarchy for app with pid 16673
+    t =    27.64s Requesting snapshot of accessibility hierarchy for app with pid 16673
+Attributes: Application, 0x118449e00, pid: 16673, label: 'Özbek klaviatura'
+Element subtree:
+ →Application, 0x118449e00, pid: 16673, label: 'Özbek klaviatura'
+    Window (Main), 0x118449f40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11844a080, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11844a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11844a300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11844a440, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x11844a580, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11844a6c0, {{0.0, -27.0}, {402.0, 1121.0}}
+                  StaticText, 0x11844a800, {{16.0, -3.0}, {239.7, 38.3}}, label: 'Özbek klaviatura'
+                  StaticText, 0x11844a940, {{16.0, 39.3}, {255.7, 20.7}}, label: 'Yangi alifbo harflari öz tugmalarida'
+                  StaticText, 0x11844aa80, {{32.0, 98.0}, {165.7, 23.0}}, label: 'Klaviatura yoqilgan'
+                  StaticText, 0x11844abc0, {{34.3, 131.0}, {11.3, 19.3}}, label: '✓'
+                  StaticText, 0x11844ad00, {{58.0, 131.0}, {286.7, 38.3}}, label: 'Yozayotganda 🌐 tugmasini bosib turing va röyxatdan «Özbek»ni tanlang.'
+                  Button, 0x11844ae40, {{32.0, 183.3}, {338.0, 50.0}}, label: 'Sozlamalarni oçiş'
+                  StaticText, 0x11844af80, {{32.0, 279.3}, {108.7, 23.0}}, label: 'Sinab köring'
+                  TextView, 0x11844b0c0, {{40.0, 320.3}, {322.0, 96.0}}, identifier: 'sinov', Keyboard Focused
+                    Other, 0x11844b200, {{40.0, 320.3}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                      Other, 0x11844b340, {{40.0, 320.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                        Other, 0x11844b480, {{32.8, 306.8}, {16.5, 16.5}}
+                        Other, 0x11844b5c0, {{40.0, 320.3}, {2.0, 0.0}}
+                      Other, 0x11844b700, {{40.0, 320.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                        Other, 0x11844b840, {{32.8, 306.8}, {16.5, 16.5}}
+                        Other, 0x11844b980, {{40.0, 320.3}, {2.0, 0.0}}
+                    Other, 0x11844bac0, {{329.0, 320.3}, {30.0, 96.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                      Other, 0x11844bc00, {{356.0, 381.3}, {3.0, 32.0}}
+                  StaticText, 0x11844bd40, {{45.0, 328.3}, {129.0, 22.0}}, label: 'Şu yerga yozing'
+                  StaticText, 0x11844be80, {{32.0, 470.3}, {106.7, 23.0}}, label: 'Imkoniyatlar'
+                  StaticText, 0x1184283c0, {{32.0, 503.3}, {77.0, 19.3}}, label: 'Çizib yoziş'
+                  StaticText, 0x118428280, {{32.0, 524.7}, {295.3, 19.3}}, label: 'Barmoqni kötarmay, harflar ustidan suring.'
+                  StaticText, 0x118428140, {{32.0, 554.0}, {104.0, 19.3}}, label: 'Alifboga öğiriş'
+                  StaticText, 0x118428000, {{32.0, 575.3}, {314.3, 38.3}}, label: 'Ö tugmasi kirill va eski lotindagi matnni yangi alifboga ötkazadi.'
+                  StaticText, 0x118327700, {{32.0, 623.7}, {103.7, 19.3}}, label: '5 xil klaviatura'
+                  StaticText, 0x118327e80, {{32.0, 645.0}, {316.7, 57.7}}, label: 'Özbekça, özbekça T9, qoraqalpoqça, inglizça va rusça. Almaştiriş uçun böş joy tugmasini suring.'
+                  StaticText, 0x118327d40, {{32.0, 712.7}, {47.3, 19.3}}, label: 'Kursor'
+                  StaticText, 0x118327c00, {{32.0, 734.0}, {252.3, 19.3}}, label: 'Böş joy tugmasini bosib turib suring.'
+                  StaticText, 0x118327ac0, {{32.0, 763.3}, {78.3, 19.3}}, label: 'Sozlamalar'
+                  StaticText, 0x118327980, {{32.0, 784.7}, {305.0, 38.3}}, label: 'Klaviaturadagi ▦ tugmasida: mavzular, tillar, balandlik va boşqalar.'
+                  StaticText, 0x118327840, {{32.0, 869.0}, {78.3, 23.0}}, label: 'Maxfiylik'
+                  StaticText, 0x1183275c0, {{32.0, 902.0}, {332.3, 38.3}}, label: 'Klaviatura internetga ulanmaydi. Yozganlaringiz telefoningizdan taşqariga çiqmaydi.'
+                  StaticText, 0x118327480, {{32.0, 950.3}, {328.3, 57.7}}, label: '«Allow Full Access» faqat nusxalangan matnlar (bufer) uçun kerak. Uni yoqmasangiz ham, qolgan hamma narsa işlaydi.'
+                  Button, 0x118327340, {{32.0, 1030.3}, {170.3, 19.3}}, label: 'Luğatlar va litsenziyalar'
+                Other, 0x118327200, {{369.0, 62.0}, {30.0, 435.3}}, label: 'Vertical scroll bar, 3 pages', value: 13%
+                  Other, 0x1183270c0, {{396.0, 89.3}, {3.0, 240.7}}
+                Other, 0x118326f80, {{369.0, 62.0}, {30.0, 435.3}}, label: 'Vertical scroll bar, 3 pages', value: 13%
+                  Other, 0x118326e40, {{396.0, 89.3}, {3.0, 240.7}}
+    Window, 0x107607480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11842c500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11842c640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11842c780, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x11842c8c0, {{0.0, 514.3}, {402.0, 359.7}}, identifier: 'inputView'
+    Window, 0x11842ca00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11842cb40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11842cc80, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x11842c3c0, {{0.0, 497.3}, {402.0, 301.7}}
+            Other, 0x11842c280, {{0.0, 497.3}, {402.0, 301.7}}
+              Other, 0x11842c140, {{0.0, 497.3}, {402.0, 301.7}}
+                Other, 0x11842c000, {{0.0, 497.3}, {402.0, 301.7}}
+                  Other, 0x11842cf00, {{0.0, 497.3}, {402.0, 301.7}}
+                    Other, 0x11842d040, {{0.0, 497.3}, {402.0, 301.7}}
+                      Other, 0x11842d180, {{0.0, 497.3}, {402.0, 301.7}}
+                        Other, 0x11842d2c0, {{0.0, 497.3}, {402.0, 301.7}}
+                          Other, 0x11842fe80, {{0.0, 497.3}, {402.0, 301.7}}
+                            Other, 0x11842fd40, {{0.0, 497.3}, {402.0, 301.7}}
+                              Other, 0x11842fc00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842fac0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f980, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f840, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f700, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f5c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f480, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f340, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f200, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842f0c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842ef80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842ee40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842ed00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842ebc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842ea80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e940, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e800, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e6c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e580, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e440, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e300, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e1c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842e080, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842df40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842de00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842dcc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842db80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842da40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842d900, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842d7c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842d680, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842d540, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x11842d400, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464000, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464140, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464280, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184643c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464500, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464640, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464780, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184648c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464a00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464b40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464c80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464dc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118464f00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118465040, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118465180, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184652c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118465400, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118465540, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x118465680, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184657c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Key, 0x118465900, {{345.0, 742.9}, {54.0, 52.0}}, label: 'Yangi qator'
+          Other, 0x118465a40, {{0.0, 497.3}, {402.0, 376.7}}
+            Other, 0x118465b80, {{0.0, 497.3}, {402.0, 376.7}}
+              Other, 0x118465cc0, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x118465e00, {{0.0, 497.3}, {402.0, 376.7}}
+            Button, 0x118465f40, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate', Disabled
+              StaticText, 0x118466080, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x118449e00, pid: 16673, label: 'Özbek klaviatura'
+Query chain:
+ →Find: Target Application 'uz.volontyor.klaviatura'
+  Output: {
+    Application, 0x1184661c0, pid: 16673, label: 'Özbek klaviatura'
+  }
+
+/Users/runner/work/ozbek-klaviatura/ozbek-klaviatura/ios/EkranSinov/EkranSinov.swift:40: error: -[EkranSinov.EkranSinov test2Tun] : failed - Klaviatura çiqmadi
+    t =    27.73s Tear Down
+Test Case '-[EkranSinov.EkranSinov test2Tun]' failed (27.996 seconds).
+Test Case '-[EkranSinov.EkranSinov test3Öğiriş]' started.
+    t =     0.00s Start Test at 2026-12-27 10:19:14.331
+    t =     0.03s Set Up
+    t =     0.03s Setting appearance mode to Light
+    t =     2.05s     Wait for uz.volontyor.klaviatura to idle
+    t =     2.05s Open uz.volontyor.klaviatura
+    t =     2.05s     Launch uz.volontyor.klaviatura
+    t =     2.05s         Terminate uz.volontyor.klaviatura:16673
+2026-12-27 10:19:17.429 xcodebuild[13700:45978] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 10:19:17.429 xcodebuild[13700:45978] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.04s         Setting up automation session
+    t =     5.24s         Wait for uz.volontyor.klaviatura to idle
+    t =     7.66s Tap "sinov" TextView
+    t =     7.66s     Wait for uz.volontyor.klaviatura to idle
+    t =     7.67s     Find the "sinov" TextView
+    t =     7.91s     Check for interrupting elements affecting "sinov" TextView
+    t =     7.95s     Synthesize event
+    t =     8.28s     Wait for uz.volontyor.klaviatura to idle
+    t =     8.97s Waiting 15.0s for Any (First Match) to exist
+    t =     9.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.99s         Checking existence of `Any (First Match)`
+    t =    10.11s         Capturing element debug description
+    t =    10.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.97s         Checking existence of `Any (First Match)`
+    t =    11.09s         Capturing element debug description
+    t =    12.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.02s         Checking existence of `Any (First Match)`
+    t =    12.20s         Capturing element debug description
+    t =    13.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.02s         Checking existence of `Any (First Match)`
+    t =    13.14s         Capturing element debug description
+    t =    13.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.98s         Checking existence of `Any (First Match)`
+    t =    14.12s         Capturing element debug description
+    t =    15.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.06s         Checking existence of `Any (First Match)`
+    t =    15.42s         Capturing element debug description
+    t =    16.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.05s         Checking existence of `Any (First Match)`
+    t =    16.20s         Capturing element debug description
+    t =    17.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.04s         Checking existence of `Any (First Match)`
+    t =    17.20s         Capturing element debug description
+    t =    18.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.03s         Checking existence of `Any (First Match)`
+    t =    18.20s         Capturing element debug description
+    t =    19.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.03s         Checking existence of `Any (First Match)`
+    t =    19.22s         Capturing element debug description
+    t =    19.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.98s         Checking existence of `Any (First Match)`
+    t =    20.18s         Capturing element debug description
+    t =    21.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.02s         Checking existence of `Any (First Match)`
+    t =    21.35s         Capturing element debug description
+    t =    21.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.97s         Checking existence of `Any (First Match)`
+    t =    22.07s         Capturing element debug description
+    t =    23.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.02s         Checking existence of `Any (First Match)`
+    t =    23.13s         Capturing element debug description
+    t =    23.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.98s         Checking existence of `Any (First Match)`
+    t =    24.06s         Capturing element debug description
+    t =    24.06s     Checking existence of `Any (First Match)`
+    t =    24.17s Collecting debug information to assist test failure triage
+    t =    24.17s     Requesting snapshot of accessibility hierarchy for app with pid 17454
+    t =    25.22s Requesting snapshot of accessibility hierarchy for app with pid 17454
+    t =    25.38s Requesting snapshot of accessibility hierarchy for app with pid 17454
+Attributes: Application, 0x1184ad400, pid: 17454, label: 'Özbek klaviatura'
+Element subtree:
+ →Application, 0x1184ad400, pid: 17454, label: 'Özbek klaviatura'
+    Window (Main), 0x1184ad540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1184ad680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1184ad7c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1184ad900, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1184ada40, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1184adb80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1184adcc0, {{0.0, -27.0}, {402.0, 1121.0}}
+                  StaticText, 0x1184ade00, {{16.0, -3.0}, {239.7, 38.3}}, label: 'Özbek klaviatura'
+                  StaticText, 0x1184adf40, {{16.0, 39.3}, {255.7, 20.7}}, label: 'Yangi alifbo harflari öz tugmalarida'
+                  StaticText, 0x1184ae080, {{32.0, 98.0}, {165.7, 23.0}}, label: 'Klaviatura yoqilgan'
+                  StaticText, 0x1184ae1c0, {{34.3, 131.0}, {11.3, 19.3}}, label: '✓'
+                  StaticText, 0x1184ae300, {{58.0, 131.0}, {286.7, 38.3}}, label: 'Yozayotganda 🌐 tugmasini bosib turing va röyxatdan «Özbek»ni tanlang.'
+                  Button, 0x1184ae440, {{32.0, 183.3}, {338.0, 50.0}}, label: 'Sozlamalarni oçiş'
+                  StaticText, 0x1184ae580, {{32.0, 279.3}, {108.7, 23.0}}, label: 'Sinab köring'
+                  TextView, 0x1184ae6c0, {{40.0, 320.3}, {322.0, 96.0}}, identifier: 'sinov', Keyboard Focused
+                    Other, 0x1184ae800, {{40.0, 320.3}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                      Other, 0x1184ae940, {{40.0, 320.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                        Other, 0x1184aea80, {{32.8, 306.8}, {16.5, 16.5}}
+                        Other, 0x1184aebc0, {{40.0, 320.3}, {2.0, 0.0}}
+                      Other, 0x1184aed00, {{40.0, 320.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                        Other, 0x1184aee40, {{32.8, 306.8}, {16.5, 16.5}}
+                        Other, 0x1184aef80, {{40.0, 320.3}, {2.0, 0.0}}
+                    Other, 0x1184af0c0, {{329.0, 320.3}, {30.0, 96.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                      Other, 0x1184af200, {{356.0, 381.3}, {3.0, 32.0}}
+                  StaticText, 0x1184af340, {{45.0, 328.3}, {129.0, 22.0}}, label: 'Şu yerga yozing'
+                  StaticText, 0x1184af480, {{32.0, 470.3}, {106.7, 23.0}}, label: 'Imkoniyatlar'
+                  StaticText, 0x1184af5c0, {{32.0, 503.3}, {77.0, 19.3}}, label: 'Çizib yoziş'
+                  StaticText, 0x1184af700, {{32.0, 524.7}, {295.3, 19.3}}, label: 'Barmoqni kötarmay, harflar ustidan suring.'
+                  StaticText, 0x1184af840, {{32.0, 554.0}, {104.0, 19.3}}, label: 'Alifboga öğiriş'
+                  StaticText, 0x1184af980, {{32.0, 575.3}, {314.3, 38.3}}, label: 'Ö tugmasi kirill va eski lotindagi matnni yangi alifboga ötkazadi.'
+                  StaticText, 0x1184afac0, {{32.0, 623.7}, {103.7, 19.3}}, label: '5 xil klaviatura'
+                  StaticText, 0x1184afc00, {{32.0, 645.0}, {316.7, 57.7}}, label: 'Özbekça, özbekça T9, qoraqalpoqça, inglizça va rusça. Almaştiriş uçun böş joy tugmasini suring.'
+                  StaticText, 0x1184afd40, {{32.0, 712.7}, {47.3, 19.3}}, label: 'Kursor'
+                  StaticText, 0x1184afe80, {{32.0, 734.0}, {252.3, 19.3}}, label: 'Böş joy tugmasini bosib turib suring.'
+                  StaticText, 0x11849df40, {{32.0, 763.3}, {78.3, 19.3}}, label: 'Sozlamalar'
+                  StaticText, 0x118447ac0, {{32.0, 784.7}, {305.0, 38.3}}, label: 'Klaviaturadagi ▦ tugmasida: mavzular, tillar, balandlik va boşqalar.'
+                  StaticText, 0x118447980, {{32.0, 869.0}, {78.3, 23.0}}, label: 'Maxfiylik'
+                  StaticText, 0x118447840, {{32.0, 902.0}, {332.3, 38.3}}, label: 'Klaviatura internetga ulanmaydi. Yozganlaringiz telefoningizdan taşqariga çiqmaydi.'
+                  StaticText, 0x118447700, {{32.0, 950.3}, {328.3, 57.7}}, label: '«Allow Full Access» faqat nusxalangan matnlar (bufer) uçun kerak. Uni yoqmasangiz ham, qolgan hamma narsa işlaydi.'
+                  Button, 0x118446800, {{32.0, 1030.3}, {170.3, 19.3}}, label: 'Luğatlar va litsenziyalar'
+                Other, 0x118446940, {{369.0, 62.0}, {30.0, 435.3}}, label: 'Vertical scroll bar, 3 pages', value: 13%
+                  Other, 0x118446a80, {{396.0, 89.3}, {3.0, 240.7}}
+                Other, 0x118446d00, {{369.0, 62.0}, {30.0, 435.3}}, label: 'Vertical scroll bar, 3 pages', value: 13%
+                  Other, 0x118446e40, {{396.0, 89.3}, {3.0, 240.7}}
+    Window, 0x118446f80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1184470c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118447200, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118447340, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x118447480, {{0.0, 514.3}, {402.0, 359.7}}, identifier: 'inputView'
+    Window, 0x1184475c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118447e80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118447d40, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x118447c00, {{0.0, 497.3}, {402.0, 301.7}}
+            Other, 0x1184a4000, {{0.0, 497.3}, {402.0, 301.7}}
+              Other, 0x1184a4140, {{0.0, 497.3}, {402.0, 301.7}}
+                Other, 0x1184a43c0, {{0.0, 497.3}, {402.0, 301.7}}
+                  Other, 0x1184a4500, {{0.0, 497.3}, {402.0, 301.7}}
+                    Other, 0x1184a4640, {{0.0, 497.3}, {402.0, 301.7}}
+                      Other, 0x1184a4780, {{0.0, 497.3}, {402.0, 301.7}}
+                        Other, 0x1184a48c0, {{0.0, 497.3}, {402.0, 301.7}}
+                          Other, 0x1184a4a00, {{0.0, 497.3}, {402.0, 301.7}}
+                            Other, 0x1184a4b40, {{0.0, 497.3}, {402.0, 301.7}}
+                              Other, 0x1184a4c80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7e80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7d40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7c00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7ac0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7980, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7840, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7700, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a75c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7480, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7340, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a7200, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a70c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6f80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6e40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6d00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6bc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6a80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6940, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6800, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a66c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6580, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6440, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6300, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a61c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a6080, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5f40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5e00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5cc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5b80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5a40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5900, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a57c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5680, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5540, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5400, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a52c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5180, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a5040, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a4f00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184a4dc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0000, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0140, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0280, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b03c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0500, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0640, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0780, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b08c0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0a00, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0b40, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0c80, {{0.0, 0.0}, {0.0, 0.0}}
+                              Other, 0x1184b0dc0, {{0.0, 0.0}, {0.0, 0.0}}
+                              Key, 0x1184b0f00, {{345.0, 742.9}, {54.0, 52.0}}, label: 'Yangi qator'
+          Other, 0x1184b1040, {{0.0, 497.3}, {402.0, 376.7}}
+            Other, 0x1184b1180, {{0.0, 497.3}, {402.0, 376.7}}
+              Other, 0x1184b12c0, {{0.0, 497.3}, {402.0, 376.7}}
+          Other, 0x1184b1400, {{0.0, 497.3}, {402.0, 376.7}}
+            Button, 0x1184b1540, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate', Disabled
+              StaticText, 0x1184b1680, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1184ad400, pid: 17454, label: 'Özbek klaviatura'
+Query chain:
+ →Find: Target Application 'uz.volontyor.klaviatura'
+  Output: {
+    Application, 0x1184b17c0, pid: 17454, label: 'Özbek klaviatura'
+  }
+
+/Users/runner/work/ozbek-klaviatura/ozbek-klaviatura/ios/EkranSinov/EkranSinov.swift:40: error: -[EkranSinov.EkranSinov test3Öğiriş] : failed - Klaviatura çiqmadi
+    t =    25.44s Tear Down
+Test Case '-[EkranSinov.EkranSinov test3Öğiriş]' failed (25.689 seconds).
+Test Suite 'EkranSinov' failed at 2026-12-27 10:19:40.021.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 84.391 (84.394) seconds
+Test Suite 'EkranSinov.xctest' failed at 2026-12-27 10:19:40.021.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 84.391 (84.395) seconds
+Test Suite 'All tests' failed at 2026-12-27 10:19:40.022.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 84.391 (84.397) seconds
+2026-12-27 10:20:12.027 xcodebuild[13700:45978] [MT] IDETestOperationsObserverDebug: 150.537 elapsed -- Testing started completed.
+2026-12-27 10:20:12.028 xcodebuild[13700:45978] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 10:20:12.028 xcodebuild[13700:45978] [MT] IDETestOperationsObserverDebug: 150.537 sec, +150.537 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Ilova-2026.12.27_10-17-25-+0000.xcresult
+
+Failing tests:
+	EkranSinov.test1Kun()
+	EkranSinov.test2Tun()
+	EkranSinov.test3Öğiriş()
+
+** TEST EXECUTE FAILED **
+
+Testing started
