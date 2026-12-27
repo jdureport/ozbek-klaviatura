@@ -33,9 +33,9 @@ public class LayoutEditorActivity extends Activity {
         density = ui.d;
         textColor = ui.text;
         mutedColor = ui.muted;
-        keyColor = ui.night ? 0xFF33353A : 0xFFFFFFFF;
-        bgColor = ui.night ? 0xFF24272B : 0xFFE6E8EC;
-        accent = ui.accent;
+        keyColor = ui.night ? 0xFF34427C : 0xFFFFFFFF;
+        bgColor = ui.field;
+        accent = 0xFF1F5CF0;
 
         LinearLayout col = ui.screen();
         col.addView(ui.title("Harf joylari", this::finish));
@@ -96,6 +96,7 @@ public class LayoutEditorActivity extends Activity {
                 TextView k = new TextView(this);
                 k.setText(String.valueOf(rows[r].charAt(c)));
                 k.setTextSize(20);
+                k.setTypeface(Fonts.medium(this));
                 k.setGravity(Gravity.CENTER);
                 boolean sel = r == selRow && c == selCol;
                 k.setTextColor(sel ? 0xFFFFFFFF : textColor);

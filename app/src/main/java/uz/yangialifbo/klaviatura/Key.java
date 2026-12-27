@@ -39,6 +39,8 @@ public final class Key {
     public static final int ONEHAND_SWAP = 24;
     public static final int ONEHAND_EXIT = 25;
     public static final int EMOJI_SEARCH = 26;
+    /** Takliflar turganda asboblarni oçiş / yopiş (‹ ›). */
+    public static final int TOOL_MORE = 27;
 
     public final int type;
     /** Tugmada körinadigan va yoziladigan matn. */

@@ -1,59 +1,59 @@
 assalomu	alaykum
 vaalaykum	assalom
-salom	qalaysiz yaxşimisiz
-qalaysiz	yaxşimisiz
-rahmat	katta sizga
-katta	rahmat bölmagan yordamçisi inspektorlari
-juda	yaxşi katta ham köp
-yaxşi	rahmat kun yaxşi taklifni
-xayr	körişgunça ehson ehsonni
+salom	qalaysiz yaxşimisiz hammaga qalaysan
+qalaysiz	yaxşimisiz işlaringiz sizlar
+rahmat	katta sizga kattakon hammaga
+katta	rahmat iş yordam odam bölmagan yordamçisi
+juda	yaxşi ham zör katta çiroyli köp
+yaxşi	rahmat kun böladi ekan boryapti yaxşi
+xayr	körişgunça ertagaça salomat ehson ehsonni
 körişgunça	xayr
-körişamiz	ertaga
-tuğilgan	kuningiz kun sanasi yili
-kuningiz	bilan muborak
-bilan	tabriklayman tabriklaymiz boğliq jazolanadi
-yangi	yil oçilgan jinoyat taşkil
-yil	bilan muborak davomida yanvarga
-bayram	bilan kunlari kunlaridagi kuni
-bayramingiz	muborak
-hayit	muborak
+körişamiz	ertaga keyin nasib
+tuğilgan	kuningiz kun kuning sanasi yili
+kuningiz	bilan muborak xayrli
+bilan	birga gaplaşdim tabriklayman boğliq salomlaş tabriklaymiz
+yangi	yil iş telefon maktab narsa oçilgan
+yil	muborak bilan kirib davomida yanvarga
+bayram	muborak bilan kunlari kunlaridagi kuni
+bayramingiz	muborak bilan
+hayit	muborak bilan
 xayrli	tong kun keç tun
 tun	xayrli
-nima	gap qilyapsiz qilyapsan uçun
-qayerdasiz	hozir
-qayerdasan	hozir
-men	hozir sizga seni ham
-siz	qayerdasiz uçun
-sizga	rahmat yoqdimi
-hozir	kelaman boraman aytaman yozaman
-keyin	gaplaşamiz yozaman bir sodir
-keyinroq	gaplaşamiz
-ertaga	körişamiz gaplaşamiz
-bugun	keçqurun ertalab
-iltimos	yordam qiliş qilayotgan bilan
-yordam	bering körsatiş bergan körsatadigan
-uzr	keçikdim söraş
-keçirasiz	bezovta
-iş	bilan beruvçi böyiça yuritişga
-ota	onam ona onalik onasi
-ona	tili qaramoğidan tilida va
-özbek	tili tilida
-özbekiston	respublikasi respublikasining respublikasida respublikasidan
-toşkent	şahri şahar şahrining şahrida
-ha	albatta mayli yaxşi
-yöq	rahmat qiliş qilib bölgan
-mayli	keyin
-xöp	böladi
-albatta	boraman xabardor iştirok yuz
-omad	tilayman
-soğ	böling
+nima	gap qilyapsan uçun bölyapti kerak deysiz
+qayerdasiz	hozir men kutyapman
+qayerdasan	hozir men keç
+men	hozir ham seni sizga uyda bugun
+siz	bilan uçun ham qayerdasiz qanday
+sizga	ham rahmat kerak yoqdimi yozaman omad
+hozir	kelaman boraman men qayerdasan uyda işdaman
+keyin	gaplaşamiz yozaman aytaman boraman ham bir
+keyinroq	gaplaşamiz yozaman qayta
+ertaga	körişamiz keçqurun ertalab kelaman boramiz soat
+bugun	keçqurun ertalab kelasizmi boramiz men ham
+iltimos	menga yordam ayting tezroq qiliş qilayotgan
+yordam	bering kerak berasizmi beraman qiling körsatiş
+uzr	keçikdim hozir bezovta sizga söraş
+keçirasiz	bezovta men hozir keçikdim
+iş	bor köp boryapti bilan vaqti beruvçi
+ota	ona onam onalik onasi
+ona	tili bola qaramoğidan tilida va
+özbek	tili tilida xalqi
+özbekiston	respublikasi böylab respublikasining respublikasida respublikasidan
+toşkent	şahri şahrida viloyati şahar şahrining
+ha	albatta mayli yaxşi bor tuşundim
+yöq	men hali rahmat ekan bölsa qiliş
+mayli	keyin rahmat unda böladi
+xöp	böladi mayli rahmat unda
+albatta	boraman kelaman böladi yordam xabardor iştirok
+omad	tilayman yor bölsin
+soğ	bölsin böling bölgin
 salomat	böling
 ollohga	şukur
 inşalloh	böladi
 nazarda	tutilgan tutilmagan tutuvçi tutilişi
 uşbu	kodeksning moddaning kodeks kodeksda
 hal	qiluv etiş qiliş etiladi
-va	boşqa uning toşkent ularning
+va	men yana sizga boşqa uning toşkent
 bazaviy	hisoblaş soliq
 hisoblaş	miqdorining uçun maşinalari töğrisidagi
 amalga	oşiriladi oşiriş oşiruvçi oşirilişi
@@ -61,22 +61,22 @@ miqdorda	jarima zarar va sodir
 belgilangan	tartibda muddatda bölsa muddatlarda
 baravarigaça	miqdorda mansabdor bölgan miqdorida
 ozodlikdan	mahrum çeklaş
-şu	jumladan kabi kabilar işni
+şu	yerda uçun kuni bilan ham jumladan
 sabab	böladi bölsa bölgan bölmaydi
 jarima	solişga yoki soliş solinişi
 mahrum	qiliş etişga etiş qilib
 kodeksning	moddasida moddasiga va moddalarida
-işda	iştirok taraf ayblanuvçi mavjud
+işda	hozir köp iştirok taraf ayblanuvçi mavjud
 çet	el davlat ellik davlatlarning
 solişga	sabab yoki yoxud doir
 sud	tomonidan majlisida majlisi hujjati
-körib	çiqiş çiqiladi çiqadi çiqilişi
+körib	çiqing qöying çiqaman qoldim çiqiş çiqiladi
 sodir	etilgan etgan etiş etganlik
 iştirok	etuvçi etiş etişi etişga
-yoki	boşqa uning uç bir
+yoki	men boşqa ertaga yöqmi uning uç
 kundan	eʼtiboran keçiktirmay boşlab keyingi
 qabul	qilingan qiliş qilgan qilişni
-qiliş	bilan töğrisidagi va uçun
+qiliş	kerak mumkin uçun qiyin bilan töğrisidagi
 birinçi	qismida instansiya qismining va
 ijro	etiş etuvçi varaqasi etilişi
 respublikasi	oliy vazirlar davlat hududida
@@ -96,7 +96,7 @@ huquqiga	ega egadir doir egadirlar
 soliq	tölovçi tölovçining tölovçilar soliş
 qoraqalpoğiston	respublikasi respublikasining respublikasida
 deb	eʼtirof hisoblanadi topilgan yuritiladi
-uç	yilgaça yuz yildan baravaridan
+uç	kun marta soat kişi yilgaça yuz
 kodeks	moddasining moddasi va bilan
 mansabdor	şaxslarga şaxslari şaxsi şaxs
 rad	etiş qiliş etilgan etişga
@@ -111,14 +111,14 @@ taqdim	etiş etilgan etiladi etadi
 mavjud	bölgan bölsa bölmagan bölganda
 qonunçilikda	belgilangan nazarda yoki boşqaça
 tutilgan	tartibda hollarda bölmasa hollar
-bölgan	taqdirda boşqa şaxslar yuridik
+bölgan	edi ekan iş taqdirda boşqa şaxslar
 beş	yilgaça baravarigaça baravaridan yildan
-har	bir qanday yilgi biri
+har	bir kuni xil kim qanday yilgi
 qonunga	xilof muvofiq zid köra
 ozodlikni	çeklaş çeklaşning çeklaşga çeklaşni
 maʼmuriy	huquqbuzarlik jazo huquqbuzarliklar qamoqqa
 qayta	işlaş taşkil köriş körib
-mumkin	emas bölgan bölmagan bölsa
+mumkin	emas bölsa edi bölgan bölmagan
 boşqaça	tartib qoida tarzda qoidalar
 munosabati	bilan
 eʼtirof	etiladi etiş etilgan etiladigan
@@ -131,7 +131,7 @@ axloq	tuzatiş
 vazirlar	mahkamasi mahkamasining kengaşi mahkamasiga
 qilişga	haqli va haqlidir doir
 yöli	bilan bilangina
-uçun	zarur asos belgilangan möljallangan
+uçun	rahmat kerak ham juda zarur asos
 zarur	bölgan hollarda bölsa böladigan
 himoya	qiliş çoralarini qilinişini qilişni
 bölişi	mumkin kerak lozim va
@@ -147,7 +147,7 @@ tuzatiş	işlari kiritiş işlariga işlarini
 ustidan	şikoyat berilgan nazoratni nazorat
 voyaga	yetmagan yetgan yetmaganlarning yetmaganlar
 baravaridan	ön beş uç yuz
-bu	haqda muddat holda mol
+bu	yerda juda nima kim ham safar
 haq	tölaş tölaşning tölanadigan evaziga
 yuz	baravarigaça baravaridan oltmiş ellik
 bojxona	rejimiga organi tölovlarini nazorati
@@ -157,7 +157,7 @@ nazorat	qilinadigan qiliş qiluvçi ostida
 qonunçilikka	muvofiq zid mehnat rioya
 organi	tomonidan yoki va soliq
 özini	özi himoya özbekiston tiyiş
-boşqa	şaxsga huquqiy şaxslar şaxs
+boşqa	narsa joyda payt gap odam şaxsga
 qişloq	xöjaligi xöjaligiga xöjalik aholi
 vakolatli	davlat şaxs organ organlar
 quyidagi	hollarda huquqlarga qarorlardan tartibda
@@ -165,7 +165,7 @@ yuritişga	qabul birlaştiriş doir ajratiş
 majburiy	jamoat ijro bölgan tibbiy
 xilof	ravişda deb ekanligini tarzda
 realizatsiya	qiliş qilişdan qilingan qilişga
-kelib	çiqqan tuşgan çiqadigan çiqib
+kelib	qoldi ketdi oldi turing çiqqan tuşgan
 ikkinçi	qismida qismlarida va qismining
 moddasiga	muvofiq asosan binoan
 tartibga	soliş solinadi solişning soluvçi
@@ -173,20 +173,20 @@ tutilmagan	bölsa boşqa yoki hollarda
 yildan	beş uç ön ortiq
 instansiyasi	sudi sudining sudida sudiga
 moddalarida	nazarda moddasining körsatilgan belgilangan
-bir	yil yildan neça neçta
+bir	oz marta kun narsa daqiqa xil
 öziga	xos nisbatan tegişli maʼlum
 suv	xöjaligi oliş obyektlaridan yetkazib
 çiqiş	uçun natijalari va huquqini
 qöllanilganidan	keyin
 suriştiruvçi	tergovçi yoki va tomonidan
-agar	uşbu u bunday şartnomada
+agar	vaqtingiz mumkin bölsa xohlasangiz siz uşbu
 töğrisidagi	ariza qonunçilik qaror iş
 tomonidan	belgilanadi amalga belgilangan soliq
 hollar	mustasno bundan va yuz
 huquqbuzarlik	töğrisidagi sodir maʼmuriy töğrisida
 beriş	töğrisidagi va uçun tartibi
 apellyatsiya	instansiyasi şikoyati şikoyatini yoki
-kun	içida oldin qolganida deb
+kun	tilayman davomida bilan içida oldin qolganida
 töxtatib	turiş turiladi turişga turilgan
 oliy	sudining majlisining sudi majlisi
 faoliyatini	amalga davlat tartibga tugatiş
@@ -204,7 +204,7 @@ markaziy	bank saylov bankning banki
 qilinişi	mumkin lozim kerak yoki
 jazoni	ijro ötaş ötaşdan ötayotgan
 yozma	şaklda ravişda va fikr
-işlar	böyiça vazirligi organlari taalluqlidir
+işlar	qalay yaxşi joyida böyiça vazirligi organlari
 davlat	röyxatidan maqsadli soliq organi
 şartnomasi	böyiça bekor asosida uşbu
 hakamlik	sudining sudi muhokamasi sudiga
@@ -217,14 +217,14 @@ mahkamasi	tomonidan huzuridagi belgilagan va
 qonun	bilan hujjatlariga hujjatlarida böyiça
 qoidalarini	buziş buzişi buzgan buzganlik
 bölmagan	taqdirda muddatga şaxs şaxslar
-emas	deb bundan balki va
+emas	balki edi ekan deb bundan va
 natijalari	böyiça töğrisidagi yuzasidan bilan
 çiqqan	holda taqdirda bölsa şaxs
 amal	qiliş qilişi qilişini qilgan
 kodeksda	nazarda belgilangan va boşqaça
 boğliq	bölgan bölmagan holda boşqa
 sudining	hal jinoyat qarori yoki
-dam	oliş olişi olişini
+dam	oling oliş olyapman olişi olişini
 ötkaziş	uçun töğrisidagi töğrisida tartibi
 roziligi	bilan talab bilangina mavjud
 mehnatga	haq oid layoqatsiz layoqatli
@@ -245,7 +245,7 @@ yoxud	uç boşqa bir ikki
 böyiça	sud sudlov soliq iş
 hisob	kitob kitoblar kitoblarni kitobi
 bölib	bölib tölaş xizmat qolgan
-bölsa	öşa soliq va sud
+bölsa	ham kerak ayting yozing öşa soliq
 familiyasi	ismi va ism tuğilgan
 özi	boşqariş rad bilan himoya
 özboşimçalik	bilan
@@ -259,10 +259,10 @@ yetkazib	beriş beruvçi berilgan berişni
 xuddi	şunday şuningdek şu öşa
 uçinçi	qismida qismlarida va şaxs
 tölovçi	tomonidan soliq uşbu sifatida
-olib	kiriş qöyiş çiqiş kirilgan
+olib	keling kel boraman kelaman ketdi kiriş
 saylov	komissiyasi komissiyasining komissiyalari komissiyalarining
 dastlabki	tergov himoya tergovni eşituv
-uy	joy qamoği joyni qamoğida
+uy	vazifasi vazifa işlari joy qamoği joyni
 qoida	nazarda belgilanmagan tariqasida uşbu
 tölovçilarning	konsolidatsiyalaşgan ayrim majburiyatlari identifikatsiya
 baravari	miqdorida mansabdor miqdorda miqdoridagi
@@ -294,7 +294,7 @@ xizmat	körsatiş tekşiruvi böyiça safariga
 bartaraf	etiş etilganidan etişga qiliş
 qilingan	taqdirda bölsa kundan holda
 qilişni	rad amalga talab yoki
-ikki	yildan yilgaça yuz yoki
+ikki	kun marta soat kişi yildan yilgaça
 tumanlar	va şaharlar guruhlarini suv
 sudi	tomonidan hal viloyatlar apellyatsiya
 huquqdan	mahrum foydalanadi voz
@@ -307,7 +307,7 @@ xöjalik	yurituvçi maişiy faoliyati faoliyatini
 yuzaga	kelgan keladigan keladi kelişi
 sotib	oluvçi oliş oluvçiga oluvçining
 xos	xususiyatlari xususiyatlar xususiyatlarini xususiyatlarni
-işga	qabul ötkaziş qöşib jalb
+işga	ketdim boryapman kelaman kirdim qabul ötkaziş
 çorasi	qöllanilganidan qöllanilgan qöllanilişi sifatida
 işni	köriş körib taftiş sud
 qonunçilik	palatasi bilan hujjatlari talablariga
@@ -322,7 +322,7 @@ körsatilişi	kerak mumkin lozim şart
 hisoblab	çiqariş çiqarilgan çiqariladi çiqarişning
 ozod	qiliş qilinadi etiladi etilgan
 etilişi	mumkin ustidan lozim kerak
-eng	kam köp yuqori zarur
+eng	yaxşi katta muhim avvalo kam köp
 hududidan	taşqarida olib taşqariga foydalaniş
 moliya	vazirligi yili agenti bozorida
 mustaqil	ravişda talablar şaxslar tarzda
@@ -337,7 +337,7 @@ bergan	şaxs şaxsning bölsa şaxsga
 takror	sodir iştirok köpaytiriş
 respublikasining	xalqaro respublika davlat bojxona
 ulardan	foydalaniş biri birining har
-pul	mablağlari mablağlarini kredit talabnomasidan
+pul	kerak yöq bering mablağlari mablağlarini kredit
 mulk	huquqi obyektlariga huquqini ijarasi
 davomida	takror takroran aniqlangan jami
 intellektual	mulk faoliyat mulkka faoliyatning
@@ -345,13 +345,13 @@ tibbiy	yösindagi muassasaga körikdan muassasada
 yösindagi	majburlov
 vazirligi	tomonidan huzuridagi va bilan
 oşirilişi	mumkin kerak lozim uçun
-undan	ortiq foydalaniş voz keyin
+undan	keyin ham söra oldin ortiq foydalaniş
 şartnomasida	boşqaça nazarda belgilangan yoki
 oldi	sotdi olingan sotdisi olinişi
 ijaraga	beriş oluvçi beruvçi olingan
-qilib	oliş bazaviy olingan fuqarolarga
+qilib	bering qöying ber beraman böldim oliş
 qilgan	holda bölsa sud şaxs
-köp	miqdorda bölmagan kvartirali yillik
+köp	rahmat narsa ham vaqt odam miqdorda
 ellik	baravarigaça baravaridan şaxslar baravari
 orqali	olib amalga uzatiladigan qayd
 budjet	mablağlari tizimi taşkilotlari mablağlarini
@@ -402,7 +402,7 @@ bajariş	uçun bilan çoğida töğrisidagi
 xavfli	retsidivist qilmiş bölgan mehnat
 holda	amalga sud belgilanadi aniqlanadi
 moddada	nazarda belgilangan boşqaça körsatilgan
-kerak	bölgan bundan bölsa va
+kerak	emas bölsa böladi edi ekan bölgan
 taʼminlaş	uçun çoralarini maqsadida töğrisidagi
 jamoaviy	mehnat muzokaralar himoya investitsiyalarni
 fuqaroligi	bölmagan va
@@ -417,7 +417,7 @@ yigirma	beş baravarigaça baravaridan tört
 çorasini	qöllaş qöllaşga tanlaş bekor
 vasiylik	va yoki homiylik
 kasaba	uyuşmasi uyuşmalari uyuşmalariga uyuşmalarining
-ularni	muhofaza bartaraf qayta saqlaş
+ularni	ham olib körib yaxşi muhofaza bartaraf
 şaharsozlik	faoliyati hujjatlari faoliyatini hujjatlarini
 mablağlari	hisobidan oluvçilar oluvçilarning oluvçi
 javobgarlikdan	ozod yoki
@@ -436,7 +436,7 @@ soliqqa	oid tortiş tuzatiş nisbatan
 rioya	etilişi etilgan etişi etgan
 belgilab	qöyilgan qöyiladi qöyilişi qöyilmagan
 normativ	huquqiy hujjatlar xususiyatga hujjatlarda
-öşa	harakatlar qilmiş harakat şaxs
+öşa	yerda kuni payt odam harakatlar qilmiş
 huquqidan	mahrum voz özganing bir
 nisbatan	tatbiq uşbu ham tibbiy
 muhitni	muhofaza ifloslantirganlik
@@ -454,7 +454,7 @@ tartibini	buziş belgilaydi va belgilaş
 çiqariş	va uçun taʼlimi yoki
 qilinuvçi	ayblanuvçi yoki tariqasida va
 oltmiş	soatgaça soatdan yoşdan kalendar
-şunday	huquqbuzarlik harakatlar tartibda qilmiş
+şunday	qilib ekan bölsa qilamiz huquqbuzarlik harakatlar
 tergovçi	prokuror yoki va tomonidan
 tösqinlik	qilmaydi qiliş qiladigan qilmasligi
 röyxatdan	ötkaziş ötkazilgan ötkazilişi ötgan
@@ -472,11 +472,11 @@ foydalanganlik	uçun haqi yoki
 etgan	holda şaxs taqdirda deb
 tuşgan	kundan bölsa paytdan pul
 hujjatlariga	muvofiq özgartiş şaharsozlik özgartişlar
-uning	vakili örinbosarlari örinbosari bir
+uning	ismi özi uçun oldida vakili örinbosarlari
 guruh	şaxslar tomonidan nogironligi manfaatlarini
 ixtiyoriy	ravişda tartibda ijro şaklda
 qismiga	muvofiq mutanosib nisbatan bölgan
-ruxsat	etilgan beriş etiş etiladi
+ruxsat	bering mumkinmi etilgan beriş etiş etiladi
 törtinçi	qismida qismlarida va qismiga
 muddatidan	oldin ilgari keçiktirmay kelib
 çiqarilgan	kundan sana qaror bölsa
@@ -497,7 +497,7 @@ arizani	körib qabul iş qaytariş
 tölovçilar	konsolidatsiyalaşgan deb tomonidan soliq
 jamoa	şartnomasida kelişuvlarida şartnomasi kelişuvlari
 retsidivist	tomonidan deb yoki
-ana	şu şunday
+ana	şu öşa endi şunday
 korxonalar	muassasalar va inşootlar tomonidan
 tasarruf	etiş etişga etişi etadi
 qaytariş	töğrisidagi özboşimçalik töğrisida haqidagi
@@ -511,7 +511,7 @@ suvni	muhofaza tejaydigan hisobga va
 tasdiqlovçi	hujjatlar hujjat hujjatlarni boşqa
 belgilanmagan	bölsa hollarda joylardan joylarga
 xususiyatga	ega
-unga	ilova nisbatan uşbu tegişli
+unga	ham ayting kerak aytdim yozing ilova
 emissiyaviy	qimmatli
 ijroga	qaratiş taqdim qaratişni qaratiladi
 olişga	haqli sabab yöl doir
@@ -531,7 +531,7 @@ tovarni	bojxona vaqtinça qayta sotib
 işi	böyiça bilan uçun qözğatilgan
 işlarni	körib bajariş yuritiş amalga
 javobgarlikka	tortiş tortilayotgan tortilişi sabab
-ehtiyot	çorasini çorasi çoralari qismlarini
+ehtiyot	böling böl bölişim çorasini çorasi çoralari
 zarar	uçun yetkazgan yetkazilişiga yetkaziş
 faoliyati	bilan sohasidagi subyektlari töğrisidagi
 bandlarida	nazarda körsatilgan hamda sanab
@@ -596,12 +596,12 @@ komissiyasi	tomonidan bilan tarkibiga öz
 sanitariya	muhofazasi epidemiologik himoya gigiyena
 sudya	tomonidan işni şu ajrim
 uyuşgan	guruh bozorda bozorida savdosida
-u	bilan sud yoki qabul
-ular	tomonidan mansabdor bilan orqali
+u	ham bilan yerda hozir kişi sud
+ular	ham bilan uçun hozir keldi tomonidan
 xohişiga	köra qarab
 qilinganidan	keyin söng keyingi
 mulkka	bölgan nisbatan egalik qaratiş
-şart	bölgan şaroitlar qilib şaroitlarni
+şart	emas edi bölgan şaroitlar qilib şaroitlarni
 çiqarib	yuboriş yuborişni yuborilgan taşlaş
 kalendar	kun yil kundan yilning
 tekşiruvni	amalga ötkazgan yoki ötkaziş
@@ -617,7 +617,7 @@ qonunçiligiga	muvofiq va yoki rioya
 yanvarga	qadar
 majlisida	iştirok körib raislik hozir
 tarzidagi	ehtiyot daromadlar protsessual davlat
-kuni	içida amalda va deb
+kuni	men soat keçqurun içida amalda va
 qarorlar	qabul va harakatlar ustidan
 yuritiş	tartibida uçun tartibi qoidalari
 tugatiş	töğrisidagi töğrisida haqida va
@@ -637,7 +637,7 @@ kirgan	sud kundan hal hukmi
 tört	yuz yoşga soat soatdan
 mehnatiga	haq vaqtbay
 hujjatlarni	taqdim va qabul talab
-bunday	holda hollarda bitim muddat
+bunday	bölmaydi narsa qilma holda hollarda bitim
 talabiga	köra binoan qarşi muvofiq
 qöyilişi	mumkin lozim kerak özidan
 tiklaş	töğrisidagi töğrisida va uçun
@@ -659,7 +659,7 @@ ruhiy	holati holatining kasalliklar kasalligi
 prokuror	yoki tomonidan va tergovçi
 talablarga	rioya muvofiq javob mos
 qoidalar	böyiça qöllaniladi belgilangan qöllanadi
-havo	kemasi kemalarining kemalari kemasining
+havo	juda sovuq issiq yaxşi kemasi kemalarining
 muddatli	bitimlarning mehnat uçraşuv harbiy
 yakunlari	böyiça töğrisidagi eʼlon
 söroq	qiliş qilinişi qilinuvçi qilingan
@@ -742,7 +742,7 @@ investitsiyalari	iştirokidagi va
 qöyilgan	mol bölmasa bölsa savollar
 huquqi	asosida böyiça va uçun
 madaniy	meros ahamiyatga maişiy maʼrifiy
-ularning	vakillari örinbosarlari analoglari har
+ularning	hammasi özi uçun vakillari örinbosarlari analoglari
 masalalarni	hal körib ham oldindan
 öta	oğir xavfli boşlaydi muhim
 özgartiriş	yoki va töğrisidagi uçun
@@ -766,7 +766,7 @@ layoqatsiz	deb yoki yordamga şaxslar
 undiriş	töğrisidagi töğrisida huquqiga haqidagi
 boj	olinmaydigan tarifi tarifiga
 obyektlariga	bölgan va nisbatan ega
-ham	amalga bölişi qöllaniladi ega
+ham	bor kerak yaxşi böladi men amalga
 qoidalarga	muvofiq rioya binoan köra
 operatsiyalar	böyiça amalga va ötkaziş
 ikkidan	bir
@@ -799,7 +799,7 @@ materiallar	bilan va ilova tekşiriladi
 boşqariş	organlari organi organlarining huquqidan
 maişiy	suv pudrat va çiqindilarni
 sudyasi	tomonidan taftiş bölmagan uşbu
-soat	içida yigirma vaqt qilib
+soat	neçada beşda oltida içida yigirma vaqt
 tariqasidagi	jazo jazoni maʼmuriy jazoga
 sutkagaça	muddatga maʼmuriy bölgan uzaytirilişi
 olişi	mumkin kerak uçun yoki
@@ -828,7 +828,7 @@ rasmiy	veb eʼlon hujjat kursi
 operatsiyalarni	amalga töxtatib bajariş qonunga
 deklarant	yoki bojxona tomonidan yoxud
 qaytarib	oliş olişga olib beriş
-bölmasa	yoki uşbu sud yoxud
+bölmasa	keyin ertaga menga yoki uşbu sud
 daromadlar	va böyiça mustasno hisobidan
 kelişuviga	köra muvofiq binoan
 bozorini	tartibga
@@ -885,7 +885,7 @@ tabiatni	muhofaza
 namoyiş	etiş qiliş etişda qilib
 doimiy	muassasa yaşaş foydalaniş muassasasi
 guruhi	böyiça iştirokçilari iştirokçilarining masʼul
-haqida	ajrim qaror xabardor xabar
+haqida	gaplaşamiz nima maʼlumot ajrim qaror xabardor
 yuzasidan	yozma çiqarilgan nizolaşiş öz
 muhokama	qiliş qilişni qilişga qilinadi
 yillik	mehnat daromad dov daromadi
@@ -966,7 +966,7 @@ yuborişi	şart mumkin yoki
 ilgari	şartli uşbu qabul qasddan
 layoqati	çeklangan va u
 şartlariga	muvofiq rioya mos köra
-ularga	tenglaştirilgan nisbatan tutaş şikast
+ularga	ham ayting kerak yordam tenglaştirilgan nisbatan
 organining	mansabdor rahbari qarori qaroriga
 tugatilgan	taqdirda bölsa yoki hollarda
 tijorat	maqsadlarida va banklari taşkiloti
@@ -996,7 +996,7 @@ qöşimça	ravişda hal materiallar tölovlar
 tintuv	ötkaziş va ötkazişga ötkazişni
 joriy	etiş soliq yilning moliya
 mazkur	şaxslar şaxs iş şaxslarning
-xabar	qiladi qilişi berişi beriş
+xabar	bering beraman kutaman qiladi qilişi berişi
 yetmagan	şaxs şaxsni bolalar şaxsga
 oila	aʼzolari aʼzolarining aʼzolariga töğrisidagi
 aynan	bir öxşaş öşa şu
@@ -1044,9 +1044,9 @@ bayon	etilgan qilingan etiladi qiladi
 çora	tadbirlar tadbirlarni tadbirlari tadbirlarini
 şartnomalariga	muvofiq nisbatan asosan
 qöl	yuki yukini yukida yukining
-kitob	qiliş qilingan qilinadi qilinadigan
+kitob	öqiş öqiyapman oldim qiliş qilingan qilinadi
 turuvçi	soliq prokuror prokurorga organga
-işdan	böşatiş ozod çetlaştiriş çetlaştirilgan
+işdan	keyin çiqdim çiqyapman böşatiş ozod çetlaştiriş
 deputatlari	viloyatlar tuman viloyat kengaşlari
 oşiruvçi	organning yuridik organlar organ
 uçastkalariga	bölgan nisbatan ega doir
@@ -1065,7 +1065,7 @@ muassasa	taşkilot orqali maʼmuriyati yoki
 qisman	bekor rad voz haqiqiy
 holatiga	köra taʼsir salbiy
 röyxatidan	ötkaziş ötkazilgan ötkazilişi ötkazişni
-uni	tasarruf ötkaziş bekor bergan
+uni	ham yaxşi körib olib kim tasarruf
 topilişi	mumkin yoki
 taʼminot	beriş oliş uçun va
 tovarlarning	bojxona va qiymati ayrim
@@ -1074,7 +1074,7 @@ foydali	qazilmalarni qazilmalar model qazilma
 tölovlari	tölanişini böyiça va summasi
 vakolat	bergan berilgan muddati beruvçi
 tayinlaş	töğrisidagi va töğrisida uçun
-oldin	bekor yozma xabardor yoki
+oldin	ham kelgan aytgan menga bekor yozma
 ajratiladigan	mablağlar mablağlarni yer mablağlarning
 majburiyatni	bajariş bajarmagan bajarişni asl
 xatlaş	töğrisidagi töğrisida soliq çoğida
@@ -1084,7 +1084,7 @@ oqilona	foydalaniş muddatda muddat va
 sanoati	va
 lavozimidan	çetlaştiriş ozod qonunga böşaş
 tariqasida	iştirok işda jalb qatʼiy
-odam	ölişiga öldiriş taşiş
+odam	bor yöq köp ölişiga öldiriş taşiş
 iborat	böladi bölgan tarkibda bölib
 viloyat	tuman toşkent budjetlarining budjetlaridan
 çiqadi	va hamda bundan
@@ -1117,7 +1117,7 @@ vositalarini	boşqariş bojxona olib psixotrop
 erkinliklari	va
 körişi	şart mumkin va lozim
 imzo	qöydirib varaqalari qöyadi varaqalarining
-telefon	orqali raqami raqamlari raqamiga
+telefon	qiling qilaman raqamingiz qildim orqali raqami
 yordamga	muhtoj
 taʼsir	körsatiş körsatadigan qiluvçi körsatuvçi
 şartli	ozod hukm ravişda çiqarib
@@ -1144,10 +1144,10 @@ qözğatiş	haqidagi töğrisidagi haqida töğrisida
 javobgarlik	töğrisidagi töğrisida nazarda çoralari
 onalik	huquqidan huquqini huquqi huquqining
 qanoatlantirişni	rad faqat
-vaqt	uçun va mobaynida rejimida
+vaqt	bor yöq qoldi kerak uçun va
 özgartirilişi	mumkin yoki va
 majburiyatlar	ham böyiça yuzaga bajarilişini
-heç	bölmaganda qanday kim biri
+heç	narsa kim qaçon qanday bölmaganda biri
 foydalanilişi	mumkin ustidan töğrisidagi mumkinligi
 summasi	soliq uşbu va sifatida
 keyingi	yilning oyning iş kundan
@@ -1279,7 +1279,7 @@ ikkilamçi	ijaraga ijara
 idoraviy	normativ quriliş taalluqliligi
 tortişga	haqli va yöl bordi
 röyxati	özbekiston va şuningdek bilan
-töğri	keladigan hal kelmaydigan kelsa
+töğri	aytasiz aytding keladi tuşunding keladigan hal
 homiladorlik	va holatini
 zid	bölmagan bölsa bölgan bölmasa
 yetarli	asoslar darajada bölmasa bölmagan
@@ -1293,7 +1293,7 @@ audio	va yoki videoyozuvlar
 muddati	tugaganidan ötgan va davomida
 bayonnoma	tuziladi tuzadi tuzgan tuziş
 oldiga	qöyilgan ilgari qöşimça
-vaqtida	taqdim tartibga va xabardor
+vaqtida	keling kelaman taqdim tartibga va xabardor
 transportda	taşiş
 hisobdan	çiqariş çiqarilgan çiqariladi çiqarilganda
 resurslaridan	foydalanganlik foydalaniş kompleks
@@ -1338,12 +1338,12 @@ jöqorği	kengesi kengesining kengesiga
 kelmagan	taqdirda va bölsa şaxslar
 daromadlari	va böyiça hamda deb
 taraflar	va tomonidan örtasida örtasidagi
-yili	uçun davomida mobaynida oyi
+yili	men boşida uçun davomida mobaynida oyi
 şirkat	şartnomasi şartnomasida şartnomasining şartnomasiga
 zararli	taʼsir va taʼsirining fizikaviy
 transportida	taşiş va xalqaro olib
 predmetiga	nisbatan oid taalluqli
-yozib	qöyiladi oliş qöyilgan beriş
+yozib	yuboring qoldiring bering qöyiladi oliş qöyilgan
 predmet	töğrisidagi töğrisida
 boji	va hamda undirilmaydi tölaşdan
 uçastkasini	ijaraga qaytariş saqlaş ikkilamçi
@@ -1356,7 +1356,7 @@ hukmlari	ajrimlari va ustidan
 sabablari	va töğrisida sud körsatilgan
 ruxsatnoma	beriş olgan oliş berişni
 tartibli	koloniyalarda koloniyaga koloniyalar psixiatriya
-ovqat	mahsulotlari yeyişni va
+ovqat	yeb yedingizmi tayyor mahsulotlari yeyişni va
 beriladi	va yoki bundan mazkur
 buning	uçun natijasida oqibatida iloji
 böliş	yoki va huquqiga qoidalarini
@@ -1399,7 +1399,7 @@ xususiyatlar	hisobga inobatga
 muddatning	oxirgi ötişi tamom tugaşi
 notarial	tartibda tasdiqlangan tasdiqlanişi harakatlarni
 qolgan	qismi taqdirda bölsa holda
-qanday	şaklda bosqiçida şaxs iş
+qanday	qilib yordam boryapti bölsa ekan şaklda
 yaşab	turgan
 yetgan	mehnatga oila mahkumlar
 olinayotgan	bolaning bola
@@ -1555,7 +1555,7 @@ varaqasini	ijroga beriş çaqirib bergan
 hujjatining	qaytarma ijrosi ijrosini majburiy
 hujjatlarini	işlab ijro yangi taqdim
 sonli	qonunining qonuni vakillaridan
-tamom	bölganidan bölgan bölişi bölmagan
+tamom	böldi endi bölganidan bölgan bölişi bölmagan
 video	qayd
 ayblanuvçiga	nisbatan sudlanuvçiga yoki himoyaçiga
 analoglari	yoki psixotrop hisoblanmaydigan yoxud
@@ -1577,8 +1577,8 @@ uçdan	bir ikki biriga
 ötgan	bölsa taqdirda soliq va
 binoan	sud boşqa özbekiston amalga
 amnistiya	aktini aktiga akti yoki
-aka	uka ukalari ukalar
-bolalar	masalalari uçun ota bilan
+aka	qalaysiz yaxşimisiz rahmat uka ukalari ukalar
+bolalar	bilan uçun ham masalalari ota
 qonunçiligida	belgilangan nazarda yoki va
 ahamiyatiga	molik ega
 moddalar	bilan modda va moddalar
@@ -1595,7 +1595,7 @@ oldida	javobgar solidar tengligi ijro
 joyning	özida öziga özgarişi maʼmuriyati
 tuşunçasi	va
 obyektlarining	bojxona holatiga suvni va
-faqat	uşbu qonunga sud bitta
+faqat	men bitta bugun şu siz uşbu
 xarajatlarning	örnini örni yalpi alohida
 solidar	javobgar javobgarlik qarzdorlar javob
 norezidenti	bölgan
@@ -1713,7 +1713,7 @@ rejimida	turgan ötkaziş ötkazişga turiş
 ombor	bojxona guvohnomasi tugatilgan va
 joylaştirilgan	tovar tovarlarni tovarlar tovarni
 insonparvarlik	yordami yordamini
-barça	zarur hollarda protsessual masalalar
+barça	narsa uçun zarur hollarda protsessual masalalar
 maqsadga	muvofiq muvofiqligi erişiş köra
 hujjatlarga	va mehnat muvofiq hamda
 tartibni	buzgan buzganlik taʼminlaş saqlab
@@ -1811,7 +1811,7 @@ yuritişda	iştirok
 fakslari	raqamlari
 xarajatlari	tölanganligini uşbu belgilangan şu
 rejimidagi	sud majlisida
-bor	yöqligini deb ayollar ayollarga
+bor	ekan edi yoki bölsa yöqligini deb
 omma	oldida
 moliyalaştiriladigan	budjet taşkilotlar taşkilotlarning taşkilotlarda
 tiklaniş	va
@@ -1853,7 +1853,7 @@ faoliyatdan	olingan olinadigan taşqari
 taşkiloti	tomonidan yoki va faoliyatini
 olişni	amalga va rad bekor
 qarorning	köçirma xulosa ijrosi nusxasi
-böladi	va hamda sud
+böladi	rahmat ertaga lekin endi va hamda
 naqd	pul pulsiz milliy çet
 bajarmaganligi	yoki uçun oqibatida
 materiallariga	qöşib
@@ -2001,7 +2001,7 @@ belgilanadigan	tartibda miqdorda boşqa bojxona
 fan	texnika adabiyot va sanʼat
 ekspertizasini	ötkaziş tayinlagan tayinlaş amalga
 vaqtga	mutanosib kelib
-notöğri	maʼlumotlar maʼlumotlarni tarjima qöllanilganligi
+notöğri	tuşunibsiz aytding ekan maʼlumotlar maʼlumotlarni tarjima
 etganidan	keyin söng
 ketma	ketlikda ketligi ket ketlikdagi
 oşmagan	muddatda muddatga yoki bölsa
@@ -2077,13 +2077,13 @@ nikoh	tuziş şartnomasi yoşiga tuzişga
 qiladigan	holatlar boşqa jazoni yoki
 topişi	mumkin
 hisoblanadi	va hamda bundan agar
-uka	va opa
+uka	qalaysan yaxşimisan rahmat va opa
 layoqatiga	ega va
 aholini	ijtimoiy joylaştiriş muntazam va
 qilinganligi	töğrisida töğrisidagi sudning haqida
 mahsulotlarining	çiqiş
 kuzatuv	hujjatlarini hujjatlari kengaşi kuçaytirilgan
-tez	buziladigan alangalanuvçi tibbiy uçuvçi
+tez	orada kunda keling buziladigan alangalanuvçi tibbiy
 belgilaşga	haqli yöl taʼsir doir
 qöllanilmagan	holda
 avariya	yoki holatini
@@ -2126,7 +2126,7 @@ xatti	harakatlari harakatlar harakatlarga harakatlarini
 mazmunan	körib köriş hal körilişi
 dalil	deb sifatida hisoblanadi bilan
 nizoli	huquqiy mol munosabatni yoki
-birga	sudga kelib olib yaşaydigan
+birga	boramiz qilamiz boraylik işlaymiz sudga kelib
 ajrimida	quyidagilar uşbu körsatilgan qarorida
 özganing	yer foydasiga mol mulkini
 budjetlaridan	va moliyalaştiriladigan
@@ -2148,7 +2148,7 @@ bitimi	yoki bilan tuzilgan sud
 daʼvolar	böyiça daʼvogarning
 markaziga	joylaştiriş
 çegarasidan	çetga olib quvur ötkaziş
-odamlar	ölimiga
+odamlar	köp ham bilan ölimiga
 taklifiga	köra
 işlariga	hukm doir majburiy jalb
 buzganligi	uçun
@@ -2229,7 +2229,7 @@ kimning	manfaatlarini foydasiga huquqi huzuriga
 dov	daraxtlar daraxtlarni daraxtlarga
 örinbosarlari	qoraqalpoğiston özbekiston taşkilot bazaviy
 çiqayotgan	sud bojxona sudning sudga
-kim	tomonidan oşdi haqida öziga
+kim	bilan bu keldi aytdi biladi tomonidan
 vakilining	telefonlari yoxud iltimosnomasiga taftiş
 işonçnoma	ilova yoki bergan asosida
 tarkibini	eʼlon şakllantiriş rad taşkil
@@ -2406,9 +2406,9 @@ fermer	xöjaligi va dehqon xöjaliklariga
 kapital	taʼmirlaş qöyilmalar xarajatlar taʼmirlaşi
 oiv	kasalligi
 belgi	qöyiladi darajasidagi va qöyilgan
-opa	singillari singillar singillarini singil
+opa	qalaysiz yaxşimisiz rahmat singillari singillar singillarini
 vaqtdan	boşlab eʼtiboran kelib taşqari
-bola	bilan farzandlikka uçun tuğilgan
+bola	çaqa ham bilan farzandlikka uçun tuğilgan
 qarorlarini	ijro tan bekor özbekiston
 ajrimiga	köra binoan asosan
 erişilmagan	taqdirda bölsa
@@ -2432,7 +2432,7 @@ siyosatini	amalga işlab
 kiriladigan	tovarning tovarga tovarlarning tovarlar
 keyinçalik	qayta boşqa özbekiston bojxona
 reyestriga	kiritilgan kiritiş kiritiladi tegişli
-lekin	köpi bu u ön
+lekin	men hali hozir keyin bu köpi
 kiradi	va xususan hamda
 buzganlikda	aybdor
 yirik	soliq investitsiya investorning aholisining
@@ -2468,7 +2468,7 @@ loyihalaştiriş	quriş va
 salomatligi	qömitasining qömitasi uçun
 kub	metrdan metr metrgaça
 qoplanişini	talab taʼminlaş
-muhim	ahamiyatga va şartlari davlat
+muhim	emas gap iş ahamiyatga va şartlari
 kanallar	suğoriş kollektor
 harakatlarida	iştirok jinoyat jinoyatning
 sudyani	rad va yoki
@@ -2587,7 +2587,7 @@ söm	tonna miqdorida kg kub
 körsatişdan	olingan olgan
 summasining	foizi kamayişiga foizidan hisob
 xarajatlarni	tölaş amalga qoplaş kompensatsiya
-qiyin	bölgan bölsa
+qiyin	emas ekan bölmaydi bölgan bölsa
 tölmagan	nogironligi bolalari şaxslarning şaxs
 litsenziya	şartnomasi axborot asosida kompleksiga
 ötkazuvçi	organ organning komissiyalarning şaxs
@@ -2689,7 +2689,7 @@ bölişidan	qatʼi
 biriga	nisbatan yoki qarşi teng
 sobiq	er xotiniga eriga eri
 otalikni	belgilaş
-unda	körsatilgan nazarda hakamlik belgilangan
+unda	men ertaga yaxşi kelişdik körsatilgan nazarda
 majburiyatlarga	ega nisbatan
 joyga	bölgan köçişi yetkazib köçişni
 hisobvaraqlaridagi	pul mablağlardan
@@ -2746,7 +2746,7 @@ maʼlumotlardan	taşqari foydalaniladi
 tanlaşga	haqli
 oyga	uzaytirilişi töğri teng qadar
 körsatuvçi	boşqa çet xöjaliklardan mehnat
-hammaga	maʼlum
+hammaga	rahmat salom omad ayting maʼlum
 stavkasidan	kelib
 qimmatga	ega yoki
 aktivlar	böyiça va aylanmasi bilan
@@ -2768,7 +2768,7 @@ havza	boşqarmalari yoki boşqarmalariga irrigatsiya
 metrgaça	bölgan bölganda
 inspeksiyasi	organlari organlariga nomidan hamda
 referendum	ötkazuvçi ötkaziş
-neçta	javobgarga yuridik talabni talab
+neçta	bor kerak odam qoldi javobgarga yuridik
 huquqlaridan	foydalanadi mahrum qatʼi ozod
 prokurorlari	va yoki özbekiston
 qöli	bilan
@@ -3047,7 +3047,7 @@ qismini	yengilroq alohida ijro imzolaydi
 aniqlaydi	va şuningdek mansabdor
 irqi	millati
 millati	tili
-qaysi	biri bojxona şaxsga biriga
+qaysi	biri kuni payt joyda biringiz bojxona
 kiyim	boş va boşlari
 qolişga	haqli doir
 otasi	yoki deb
@@ -3103,7 +3103,7 @@ xabarlar	va
 yiğimlarni	hisoblab tölaş tölaşdan undiriş
 xatlab	qöyiş qöyilgan qöyilişi
 buzilişlarini	bartaraf
-hamma	foydalanişi narsani narsa tanişib
+hamma	narsa joyda yaxşi uyda biladi foydalanişi
 oluvçilar	tomonidan böyiça va bilan
 qoldiq	qiymati
 resursi	orqali
@@ -3440,7 +3440,7 @@ nazar	sud qonun fuqarolik amalga
 manzillari	mavjud va
 tuşuntiriş	töğrisidagi uçun beriş berişni
 ajrimlar	ustidan va
-ammo	huquqlari sud huquq qonunçilikda
+ammo	men bu hali huquqlari sud huquq
 şaxsdan	uni talab uşbu yoki
 imzolanganligi	aniqlansa
 etsa	nizoli sud va yoki
@@ -3599,7 +3599,7 @@ oşişiga	olib
 uluşini	aniqlaş aniqlaşda ajratiş
 qondiriş	uçun bilan va
 berilişini	talab nazarda taʼminlaşi
-qança	miqdorda hajmda vaqt muddatga
+qança	turadi vaqt pul kerak böladi miqdorda
 nikohda	bölmagan bölgan turgan
 qimmatni	kamsituvçi
 tutingan	ota
@@ -3676,7 +3676,7 @@ muddatlarini	uzaytiriş buziş uzrli özgartiriş
 olmasa	u uning
 harakatlarini	ötkaziş amalga yuritiş yuritişda
 ötkazişda	hozir ekspertlarning iştirok şuningdek
-umuman	yoki haqiqiy
+umuman	olganda yaxşi yöq yoki haqiqiy
 ekspertni	mutaxassisni rad söroq jalb
 dalolatnomasiga	doir
 qaytarilgan	taqdirda ariza kundan yoki
@@ -3823,7 +3823,7 @@ arbitrajida	hal
 himoyaçidan	voz
 yuklanişi	mumkin
 himoyaçining	iştirok sud işda iştiroki
-aytib	ötilgan
+aytib	bering ber qöying beraman ötilgan
 bajarmaslik	oqibatlari tufayli yoxud yoki
 guvohning	advokati bila yoki qonuniy
 iştirokisiz	körib körilgan işni köriş
@@ -3834,7 +3834,7 @@ asoslarini	bayon tasdiqlovçi
 qarorga	iltimosnomani muvofiq yoki rozi
 qanoatlantirmay	qoldirişga qoldiriş
 etadigan	yangi yuridik hamda holatlar
-kelganda	yöl
+kelganda	ayting gaplaşamiz yöl
 eşitiladi	taqdim
 sudlanuvçini	lavozimidan yangi
 daʼvodan	voz
@@ -3974,7 +3974,7 @@ joylaştirgan	şaxs holda
 sotişga	va haqli taklif nisbatan
 namunalarini	yoki
 aniqlanadi	va hamda
-kabi	bojxona voqea boşqa tovarlar
+kabi	narsalar böladi bojxona voqea boşqa tovarlar
 ketişiga	olib sabab yoki yöl
 kirilişi	taqiqlangan va yoki
 vakolatxonalar	va
@@ -4136,7 +4136,7 @@ kirişişi	mumkin kerak şart
 advokatning	yuridik işda iştirok vakolatlari
 mutaxassislarning	maslahatlari maslahatlarini
 eʼtirozlariga	asos
-kimdan	olingan
+kimdan	söray oldingiz eşitdingiz olingan
 tuşuntirib	beriş berişni berişi beradi
 organga	yoxud yoki olib keltirilgan
 tuzilişiga	yöl
@@ -4308,7 +4308,7 @@ zaharvandlikka	yöliqqan
 şikoyatlarni	körib
 vijdonan	munosabatda
 jazosi	bilan afv ötalganidan tayinlanganda
-kasal	bölib
+kasal	bölib böldim
 erkaklar	va saqlanadigan
 şaroitida	ötaydilar
 bölgunga	qadar
@@ -4351,7 +4351,7 @@ tortganlik	uçun va
 spirtli	içimliklarni içimliklar
 daʼvosiga	köra binoan
 miqdoriga	mutanosib taʼsir va
-soğliq	uçun
+soğliq	tilayman uçun
 murojaatlari	töğrisidagi mavjud
 boquvçisini	yöqotganlik
 yöqotganlik	uçun
@@ -4374,7 +4374,7 @@ bajarilguniga	qadar
 davlatlar	va hududida diplomatik avtotransport
 qaytarilmagan	bölsa
 çiqilayotgan	tovarning tovarni şaxs tovarlarga
-tayyor	mahsulotlar mahsulot bölgan mahsulotlarni
+tayyor	böldi hammasi emas mahsulotlar mahsulot bölgan
 çeklovlar	mustasno belgilanişi joriy belgilaş
 bobining	qoidalariga
 saqlagan	holda
@@ -4700,7 +4700,7 @@ taşişdan	kelib
 şaklga	rioya
 olingunça	saqlanadigan
 hisobvaraqdagi	pul
-berib	turişi yuborilgan turiş qöyilgan
+berib	yuboring qöying turişi yuborilgan turiş qöyilgan
 yöqolmagan	bölsa
 şeriklar	örtasidagi tomonidan
 mukofotni	tölaş oşkora
@@ -4856,7 +4856,7 @@ vasiy	yoki qilib
 tuğilişni	qayd
 arizalarni	körib
 dalolatnomalari	yozuvlarini yozuvlari
-kimga	nisbatan tegişli
+kimga	kerak aytdingiz yozay nisbatan tegişli
 bojxonaga	oid
 vositasiga	nisbatan tovarlarni
 xususiyatlaridan	kelib
@@ -5108,7 +5108,7 @@ obyektlaridagi	favqulodda avariyalar
 berganidan	keyin
 olmasdan	turib
 manbalarining	sanitariya
-yoz	kuz
+yoz	menga keyin kuz
 zonasining	birinçi ikkinçi
 örganilganligi	hisobga
 mintaqalari	kengligining belgilanadi va
@@ -5134,7 +5134,7 @@ nizolarga	yöl
 tegişlilikning	umumiy
 eksperti	boşqa nodavlat
 keçirişda	iştirok
-balki	ekspertiza boşqa
+balki	ertaga keyin siz boşqa ekspertiza
 körsatuvlari	işda ekspertlarning oldindan töğri
 bayonotlar	beriş
 buzayotgan	bölsa
@@ -5219,9 +5219,9 @@ suğorilmaydigan	yerlarga yerlarda
 reyestridan	elektron
 çegaralari	doirasida va
 hokimining	qaroriga qarori
-uyga	tutaş
+uyga	ketdim boryapman kelaman keling tutaş
 taklifni	tanlab
-yana	bir öttiz
+yana	bir nima kelaman qaytaraman öttiz
 mulkdorlari	tomonidan
 xöjaligida	foydalaniladigan şu
 kelişiga	sabab
@@ -5276,7 +5276,7 @@ daftarçasidan	köçirmani
 köçişi	munosabati
 toksik	modda
 çetlaştirilgan	xodimga davr hollarda bölsa
-qaçon	va
+qaçon	kelasiz kelasan boşlanadi böladi körişamiz va
 maxfiy	axborot axborotni
 roziligisiz	uçinçi va amalga bekor
 davomiyligidan	taşqari oşadigan
@@ -5325,7 +5325,7 @@ topşirilib	tilxat
 tavsifi	va
 da	biroq lekin
 yeçintirib	yalanğoçlaş
-qayerda	va ekanligi
+qayerda	siz bu joylaşgan körişamiz va ekanligi
 ötkaziladi	bunda
 suriştiruvçini	tergovçini
 taftişga	ruxsat
@@ -5455,7 +5455,7 @@ murojaatining	köçirma
 yölning	qatnov
 vositasining	mulkdori egasi bojxona uşbu
 jarohati	yoki yetkaziş
-narsa	bölgan yoki
+narsa	yöq bor kerak qilmadim bölgan yoki
 işlarining	tört sifati ötalmagan
 atayin	notöğri
 soğliqning	qisqa
@@ -5615,7 +5615,7 @@ etilsa	uşbu
 zarurligidan	kelib
 çoralariga	rioya
 şikastlangan	yoki pul
-köproq	muddatga bölgan foizni miqdorda
+köproq	vaqt narsa ham muddatga bölgan foizni
 etmasdan	amalga tadbirkorlik
 uzib	qöymaydi
 turkumlar	bilan
@@ -6123,7 +6123,7 @@ ijrosining	budjet
 jamğarmasi	mablağlari tuman daromadlari
 jamğarmasining	ijro
 dasturlariga	muvofiq
-maktabdan	taşqari
+maktabdan	keyin keldim taşqari
 donorlar	bilan
 soha	va tadbirkorlik
 vazirliklari	va
@@ -6329,7 +6329,7 @@ tortişi	deb
 manzilga	yetkazib
 holida	bajarişdan ajratib
 odatlaridan	boşqaça yoki
-borib	beriş
+borib	keldim kelaman körişamiz beriş
 kontraktini	tuziş
 kontraktatsiya	şartnomasiga şartnomasida
 paragraf	qoidalari
@@ -6798,7 +6798,7 @@ kodeksdan	va
 omborlar	bölişi
 mezonlari	va
 energiyaning	boşqa
-şuning	oqibatida
+şuning	uçun bilan oqibatida
 erişişga	qaratilgan
 punktida	joylaşgan
 taşilgan	taqdirda
@@ -6979,7 +6979,7 @@ qismlardan	iborat
 hukumatlari	xalqaro
 epizootiyalar	va
 aktivlarga	nisbatan
-kitobni	amalga
+kitobni	öqib oldim bering amalga
 operatsiyani	amalga
 keçiktirgan	holda
 pay	investitsiya
@@ -7225,7 +7225,7 @@ ekinzorlarining	normativ
 yerlarining	sifati
 uçastkalarida	quriliş va qurilgan
 kattaroq	hajmda
-bölmaydi	bundan
+bölmaydi	ekan boşqa lekin bundan
 resurslarining	yer
 sovitiş	uçun
 hajmining	hisobini qisqarişiga
@@ -7398,7 +7398,7 @@ turişning	huquqiy asosli
 qoldiradi	agar va
 çiqimlari	sud
 tayinlansa	tölanişi
-olsa	sud yoki
+olsa	böladi sud yoki
 törtgaça	bajarilişi
 poçtaga	topşirilgan
 jarimalarini	soliş
@@ -7787,7 +7787,7 @@ pedagogning	va
 bölganlarga	nisbatan
 oşirilganligi	haqida
 yuzlaştiriş	çoğida
-savol	berişi
+savol	bor bermoqçiman beriş berişi
 qilinuvçilar	ayblanuvçilar
 ogohlantirilişi	lozim
 şaroit	va
@@ -7906,7 +7906,7 @@ lozimligi	nazarda
 odatlarida	belgilangan
 biriktiriş	töğrisidagi
 kontraktining	bajarilişi
-avval	tuzilgan
+avval	ham aytganimdek salom men tuzilgan
 sotiladigan	korxona
 qarzning	boşqa
 ayirboşlanadigan	tovarlar
@@ -8306,7 +8306,7 @@ separatizm	va
 öğrilik	yoki
 talonçilik	yöli
 birovga	ötkaziş
-keça	kunduzdan
+keça	keçqurun men kelgan körgan kunduzdan
 sintetik	yoki
 töqnaşuvlarining	oldini
 emissiyasini	amalga
@@ -8391,3 +8391,200 @@ ijroning	keçiktirib
 dispozitiv	norma
 keçikib	olingan
 vaziyatning	jiddiy
+sen	ham qayerdasan bilan nima uçun
+biz	ham bilan uçun hozir birga
+seni	yaxşi soğindim kutyapman sevaman körgim
+meni	kutib yaxşi ham kut tuşun
+sizni	kutyapman kutamiz tabriklayman yaxşi soğindim
+bizni	kutib ham kutyapti yaxşi
+menga	ham yozing ber kerak yoqdi ayting
+senga	ham kerak aytaman yozaman beraman
+bizga	ham kerak keling yordam yoqdi
+mening	uyim ismim fikrimça özim telefonim
+sening	isming fikring özing uçun
+sizning	fikringiz ismingiz uçun yordamingiz
+bizning	uyda jamoa maktabda uçun
+menda	ham bor yöq hozir
+senda	bormi bor ham
+sizda	bormi bor ham qanday
+bizda	ham bor hammasi bugun
+mendan	ham salom xafa söra
+sendan	ham iltimos xafa söradi
+sizdan	ham iltimos uzr söramoqçiman
+mana	şu bu endi körasiz
+nimaga	kelmadingiz unday kerak yozmayapsan
+nega	kelmadingiz unday yozmayapsan indamaysan
+qanaqa	qilib yangiliklar narsa
+qalay	işlar boryapti
+qalaysan	işlar nima yaxşimisan
+yaxşimisiz	işlaringiz uydagilar rahmat
+yaxşimisan	işlaring nima qayerdasan
+qayerdan	olding keldingiz topdingiz
+qayerga	boryapsan ketyapsiz boramiz
+neçada	kelasiz boşlanadi körişamiz
+endi	nima men keyin boramiz böldi
+indinga	boramiz ham körişamiz
+keçqurun	körişamiz kelaman uyda gaplaşamiz
+ertalab	soat turib barvaqt
+tuşda	ovqatga körişamiz kelaman
+hammasi	yaxşi joyida tayyor böladi
+ozgina	kuting vaqt qoldi
+yaxşiroq	böladi ekan qiliş
+zör	ekan böldi çiqibdi rahmat
+çiroyli	ekan çiqibdi rasm
+eski	telefon uy kitob
+mumkinmi	söraş kelsam hozir
+bormi	sizda hozir yoki
+yöqmi	sizda hozir
+ekan	rahmat endi lekin şuning
+edi	lekin endi keyin
+bölsin	iltimos hammasi
+böldi	rahmat endi keyin
+böldimi	hammasi iş hozir
+bölyapti	hozir u
+bölaman	hozir uyda keyin
+bölyapsan	nima hozir
+çunki	men bu u hozir
+hali	ham kelmadi yöq vaqt bor
+doim	birga ham soğ
+nimadir	böldimi kerak qiliş
+kimdir	keldi bormi
+xop	mayli böladi rahmat
+tuşunarli	rahmat endi
+tuşundim	rahmat endi hozir
+tuşunmadim	qayta nima
+bilaman	lekin seni ham
+bilmayman	lekin men nima
+bilasizmi	u nima qayerda
+bilasanmi	u nima qayerda
+alaykum	hurmatli aka hammaga
+assalom	qalaysiz yaxşimisiz
+kutyapman	seni tezroq sizni
+kutaman	seni sizni ertaga
+kuting	hozir iltimos kelaman
+kut	hozir meni kelaman
+kelaman	hozir keyin ertaga kutib
+kelasan	qaçon ertaga
+kelasiz	qaçon ertaga
+kelasizmi	bugun ertaga
+keldim	hozir uyga endi
+keldi	hozir endi menga
+kelyapman	hozir uyga yöldaman
+kelyapsizmi	hozir bugun
+keldingizmi	uyga hozir
+keling	birga uyga bugun
+kel	tezroq uyga birga
+boraman	hozir keyin ertaga ham
+boramiz	birga ertaga keyin
+borasizmi	bugun ertaga
+borasanmi	bugun ertaga
+boryapman	hozir uyga işga
+bordim	lekin uyga
+qilaman	hozir keyin ertaga
+qilamiz	birga ertaga keyin
+qilyapman	hozir uyda
+qilyapsan	hozir uyda bugun
+qilyapsiz	hozir bugun
+qildim	hozir endi lekin
+qiling	iltimos hozir menga
+qilmang	iltimos unday
+aytaman	hozir keyin senga
+aytdim	lekin unga senga
+aytdi	menga lekin
+ayting	iltimos nima menga unga
+aytiş	kerak mumkin qiyin
+yozaman	keyin hozir senga
+yozing	menga iltimos keyin
+yubor	menga tezroq
+yuboring	iltimos menga
+yuboraman	hozir keyin sizga
+yubordim	qarang körib
+beraman	hozir keyin senga
+bering	iltimos menga hozir
+ber	menga iltimos
+oldim	rahmat hozir lekin
+olaman	hozir keyin ertaga
+oling	iltimos menga
+köraman	seni hozir keyin
+kördim	lekin yaxşi
+kör	buni qanday
+sevaman	seni jonim
+soğindim	seni sizni juda
+öylayman	böladi yaxşi keladi
+öylab	köraman köring
+xohlayman	men lekin
+xohlasangiz	birga men ertaga
+gaplaşamiz	keyin ertaga unda
+raqamingiz	bormi neçinçi
+raqamini	bering yuboring
+rasmini	yuboring yubor
+manzilni	yuboring yubor
+lokatsiya	yuboring taşlang
+pulni	ötkazdim qaytaraman olib
+vaqtim	yöq bor bölmadi
+vaqtingiz	bormi bölsa
+işim	bor köp çiqib
+işlaringiz	yaxşimi qalay
+işdaman	hozir keyin
+uyda	hozir heç kim ham
+uydaman	hozir kelsangiz
+uydan	çiqdim çiqyapman
+maktab	öquvçilari hovlisi direktori
+maktabga	boraman ketdim boryapman
+maktabda	hozir öqiydi
+dars	boşlandi tugadi soat jadvali
+darsda	hozir
+darsdan	keyin çiqdim
+bolam	qalaysan kel
+onam	ham bilan aytdi
+onamga	ayt yordam
+otam	ham bilan aytdi
+döstim	qalaysan bilan ham
+jonim	yaxşimisan seni mening
+azizim	qalaysan yaxşimisan
+gap	yöq bor bunda
+gapni	qöy eşit
+savolim	bor
+fikrimça	bu yaxşi töğri
+menimça	bu yaxşi ham töğri
+masalan	bugun bu men
+aslida	men bu ham
+demak	ertaga bu biz
+kuning	bilan muborak
+yaxşilab	öylab dam körib
+ovqatga	keling kel boramiz
+çoy	içamiz iç damla
+bozorga	boraman ketdim
+şaharga	boraman ketdim keldim
+toşkentga	boraman keldim
+özim	ham qilaman boraman aytaman
+özing	qalaysan ham bilasan
+özingiz	qalaysiz ham bilasiz
+özingizga	ham yaxşi
+tezroq	kel keling yozing
+sal	keyin keçikaman kuting
+biroz	kuting keyin vaqt
+keçikaman	uzr biroz
+keçikdim	uzr
+yöldaman	hozir kelyapman
+tayyormisiz	ketdik
+xafa	bölma bölmang emasman
+xursand	böldim bölaman
+çarçadim	juda bugun
+qarang	bu menga
+qara	bu menga
+oson	emas ekan
+böldim	endi rahmat hozir
+ketdim	endi hozir keyin
+ketyapman	hozir uyga işga
+xursandman	rahmat juda
+yaxşiman	rahmat özingiz
+qandaysiz	yaxşimisiz işlaringiz
+sekin	gapiring keling
+imtihon	ertaga bor topşirdim
+bizdan	ham keyin
+qildi	lekin keyin endi
+yozdim	senga sizga lekin
+kerakmi	sizga hozir yoki
+ajoyib	böldi ekan rahmat
+döstlar	bilan salom ertaga

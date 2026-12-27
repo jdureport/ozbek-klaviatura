@@ -40,7 +40,8 @@ public class MainActivity extends Activity {
         logo.setTextColor(0xFFFFFFFF);
         logo.setGravity(Gravity.CENTER);
         GradientDrawable lg = new GradientDrawable();
-        lg.setColor(0xFF0E7C86);
+        lg.setOrientation(GradientDrawable.Orientation.TL_BR);
+        lg.setColors(Ui.ICON);
         lg.setCornerRadius(ui.px(18));
         logo.setBackground(lg);
         hero.addView(logo, new LinearLayout.LayoutParams(ui.px(60), ui.px(60)));
@@ -135,7 +136,7 @@ public class MainActivity extends Activity {
         field.setGravity(Gravity.TOP | Gravity.START);
         field.setPadding(ui.px(14), ui.px(12), ui.px(14), ui.px(12));
         GradientDrawable fg = new GradientDrawable();
-        fg.setColor(ui.night ? 0xFF24272B : 0xFFF3F5F7);
+        fg.setColor(ui.field);
         fg.setCornerRadius(ui.px(14));
         field.setBackground(fg);
         test.addView(field);
@@ -211,7 +212,7 @@ public class MainActivity extends Activity {
         if (selected) {
             statusTitle.setText("Hammasi tayyor");
             statusText.setText("Klaviatura yoqilgan va tanlangan. Yozişingiz mumkin!");
-            dot = 0xFF2F9E44;
+            dot = 0xFF1F5CF0;
         } else if (enabled) {
             statusTitle.setText("Bir qadam qoldi");
             statusText.setText("Klaviatura yoqilgan. Endi uni asosiy qilib tanlang.");

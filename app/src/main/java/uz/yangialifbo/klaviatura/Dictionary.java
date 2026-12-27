@@ -610,7 +610,70 @@ final class Dictionary {
         if (s != null) {
             for (int i = 0; i < s.length; i++) insert(out, outScore, s[i], 500 - i, max);
         }
+        // Bazada davomi kam bölsa — qoida böyiça töldiriladi: takliflar heç qaçon uzilib qolmaydi.
+        // "Assalomu alaykum" kabi turğun iboralarga heç narsa qöşilmaydi.
+        boolean fixed = "assalomu".equals(prev) || "vaalaykum".equals(prev);
+        if (out.size() < max && !(fixed && s != null)) {
+            for (String w : fallback(prev)) {
+                if (out.size() >= max) break;
+                if (!w.equals(prev) && !out.contains(w)) out.add(w);
+            }
+        }
         return out;
+    }
+
+    /** Özbekça qöşimçalar va ulardan keyin tez-tez keladigan sözlar (uzun qöşimçalar oldinda). */
+    private static final String[][] UZ_ENDINGS = {
+            {"moqçiman", "lekin", "agar", "va"},
+            {"moqçi", "bölsangiz", "edim", "bölgan"},
+            {"yapman", "hozir", "lekin", "va"},
+            {"yapti", "hozir", "lekin", "va"},
+            {"yapsiz", "hozir", "bugun", "ham"},
+            {"ganda", "ham", "men", "u"},
+            {"gandan", "keyin", "söng", "ham"},
+            {"kandan", "keyin", "söng", "ham"},
+            {"qandan", "keyin", "söng", "ham"},
+            {"larni", "ham", "olib", "körib"},
+            {"ning", "özi", "ham", "hammasi"},
+            {"aman", "keyin", "hozir", "va"},
+            {"yman", "keyin", "hozir", "va"},
+            {"amiz", "keyin", "birga", "va"},
+            {"dim", "lekin", "endi", "va"},
+            {"dik", "lekin", "endi", "va"},
+            {"dingiz", "rahmat", "lekin", "endi"},
+            {"adi", "lekin", "keyin", "va"},
+            {"ydi", "lekin", "keyin", "va"},
+            {"gan", "edi", "ekan", "bölsa"},
+            {"kan", "edi", "ekan", "bölsa"},
+            {"qan", "edi", "ekan", "bölsa"},
+            {"dan", "keyin", "ham", "boşlab"},
+            {"iş", "kerak", "uçun", "mumkin"},
+            {"ib", "bering", "keldim", "ketdi"},
+            {"ni", "ham", "olib", "körib"},
+            {"ga", "ham", "keldim", "boraman"},
+            {"da", "ham", "bor", "edi"},
+            {"sa", "ham", "kerak", "yaxşi"},
+    };
+    private static final String[] UZ_COMMON = {"ham", "va", "bilan", "uçun"};
+    private static final String[] KAA_COMMON = {"hám", "menen", "ushın", "da"};
+    private static final String[] EN_COMMON = {"and", "is", "to", "the"};
+    private static final String[] RU_COMMON = {"и", "в", "не", "на"};
+
+    private String[] fallback(String prev) {
+        switch (name) {
+            case "uz":
+                for (String[] e : UZ_ENDINGS) {
+                    // Qisqa sözlarda oxirgi harflar qöşimça bölmasligi mumkin ("oda", "yangi").
+                    if (prev.length() >= e[0].length() + 2 && prev.endsWith(e[0])) {
+                        return Arrays.copyOfRange(e, 1, e.length);
+                    }
+                }
+                return UZ_COMMON;
+            case "kaa": return KAA_COMMON;
+            case "en": return EN_COMMON;
+            case "ru": return RU_COMMON;
+            default: return new String[0];
+        }
     }
 
     /** "prev word" juftligini eslab qoliş. */

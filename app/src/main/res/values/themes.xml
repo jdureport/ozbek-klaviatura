@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:colorPrimary">@color/firuza</item>
-        <item name="android:colorPrimaryDark">@color/firuza</item>
-        <item name="android:colorAccent">@color/firuza</item>
-        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorPrimary">@color/urgu</item>
+        <item name="android:colorPrimaryDark">@color/fon</item>
+        <item name="android:colorAccent">@color/urgu</item>
+        <item name="android:windowBackground">@color/fon</item>
+        <item name="android:alertDialogTheme">@style/Oyna</item>
+    </style>
+    <style name="Oyna" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/urgu</item>
+        <item name="android:windowBackground">@drawable/oyna_fon</item>
     </style>
 </resources>

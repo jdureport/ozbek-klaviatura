@@ -11,32 +11,44 @@ import android.content.res.Configuration;
 final class Theme {
 
     /** Tayyor mavzular: id, nom, fon, tugma, harf, urğu. */
-    static final String[] PRESET_IDS = {"auto", "yorug", "qorongi", "tun", "anor", "osmon", "lola", "qum"};
-    static final String[] PRESET_NAMES = {"Avtomatik", "Yoruğ", "Qorönği", "Tun", "Anor", "Osmon", "Lola", "Qum"};
+    static final String[] PRESET_IDS = {"auto", "yorug", "qorongi", "firuza", "tun", "anor", "osmon", "lola", "qum"};
+    static final String[] PRESET_NAMES = {"Avtomatik", "Yoruğ", "Qoronği", "Firuza", "Tun", "Anor", "Osmon", "Lola", "Qum"};
     private static final int[][] PRESET_COLORS = {
             null,
+            {0xFFDFE8FD, 0xFFFFFFFF, 0xFF0E1A4A, 0xFF1F5CF0},
+            {0xFF0C1230, 0xFF34427C, 0xFFEEF2FF, 0xFF1F5CF0},
             {0xFFEDEFF2, 0xFFFFFFFF, 0xFF1A1C20, 0xFF0E7C86},
-            {0xFF141518, 0xFF2B2D31, 0xFFECEDEF, 0xFF23A3AE},
             {0xFF000000, 0xFF1C1C1E, 0xFFFFFFFF, 0xFF23A3AE},
             {0xFFF6E9EA, 0xFFFFFFFF, 0xFF2A1215, 0xFFB3263E},
             {0xFFE3ECF7, 0xFFFFFFFF, 0xFF13233A, 0xFF1F6FEB},
             {0xFFF8E8F0, 0xFFFFFFFF, 0xFF2E1424, 0xFFD63384},
             {0xFFEFE6D8, 0xFFFFFBF4, 0xFF2B2117, 0xFFB7791F},
     };
+    /** Firuza mavzuning tungi körinişi. */
+    private static final int[] TEAL_NIGHT = {0xFF141518, 0xFF2B2D31, 0xFFECEDEF, 0xFF23A3AE};
     static final String CUSTOM = "maxsus";
 
     /** Rang tanlaş oynasidagi tayyor ranglar. */
     static final int[] SWATCHES = {
             0xFFFFFFFF, 0xFFF1F2F4, 0xFFE6E8EC, 0xFFC8CDD5, 0xFF8A8F99,
             0xFF33353A, 0xFF1C1C1E, 0xFF000000, 0xFF0E7C86, 0xFF23A3AE,
-            0xFF1F6FEB, 0xFF5B4BDB, 0xFFD63384, 0xFFB3263E, 0xFFE8590C,
+            0xFF1F5CF0, 0xFF5B4BDB, 0xFFD63384, 0xFFB3263E, 0xFFE8590C,
             0xFFB7791F, 0xFF2F9E44, 0xFF0B7285, 0xFFF6E9EA, 0xFFEFE6D8,
     };
 
     final int background, key, text, accent;
     final int specialKey, pressed, specialPressed, shadow, hint, accentPressed, onAccent;
+    /** Şişasimon mavzu: gradientli fon va tugmalar. false — bir tekis ranglar. */
+    final boolean glass;
+    final int bgTop, bgBottom, glow, keyTop, keyBottom, specialTop, specialBottom, stroke, specialStroke;
+    final int accentStart, accentEnd, accentText, layerKey, icon, pill;
 
     Theme(int background, int key, int text, int accent) {
+        this(background, key, text, accent, false);
+    }
+
+    private Theme(int background, int key, int text, int accent, boolean glass) {
+        this.glass = glass;
         this.background = background;
         this.key = key;
         this.text = text;
@@ -45,8 +57,35 @@ final class Theme {
         specialKey = mix(background, text, light ? 0.09f : 0.08f);
         pressed = mix(key, text, 0.10f);
         specialPressed = mix(specialKey, text, 0.12f);
-        shadow = mix(background, 0xFF000000, light ? 0.25f : 0.55f);
-        hint = mix(text, key, 0.52f);
+        if (glass) {
+            bgTop = light ? 0xFFEDF2FF : 0xFF121A40;
+            bgBottom = light ? 0xFFD3DFFC : 0xFF080C22;
+            glow = light ? 0xBFA8C3FF : 0xBF1C2A68;
+            keyTop = light ? 0xFFFFFFFF : 0xFF37457F;
+            keyBottom = light ? 0xFFF5F8FF : 0xFF2D3A70;
+            specialTop = light ? 0xFFF3F7FF : 0xFF232E61;
+            specialBottom = light ? 0xFFD9E4FD : 0xFF1D2752;
+            stroke = light ? 0xFFFFFFFF : 0x33A0B6FA;
+            specialStroke = light ? 0xE6FFFFFF : 0x24A0B6FA;
+            accentStart = 0xFF2A72F0;
+            accentEnd = 0xFF3A3BE0;
+            accentText = light ? 0xFF1D4ED8 : 0xFFA8C4FF;
+            layerKey = light ? 0xFFCFDCFF : 0xFF2B3F8F;
+            icon = light ? 0xFF33406D : 0xFFC6D0F2;
+            shadow = light ? 0x423A5CBE : 0x73000000;
+            hint = light ? 0xFF4A5783 : 0xFFA9B5E0;
+        } else {
+            bgTop = bgBottom = background;
+            glow = stroke = specialStroke = 0;
+            keyTop = keyBottom = key;
+            specialTop = specialBottom = specialKey;
+            accentStart = accentEnd = accentText = accent;
+            layerKey = mix(specialKey, accent, 0.16f);
+            shadow = 0;
+            hint = mix(text, key, 0.52f);
+            icon = hint;
+        }
+        pill = (accentText & 0x00FFFFFF) | (light ? 0x1C000000 : 0x2B000000);
         accentPressed = mix(accent, 0xFF000000, 0.18f);
         onAccent = luminance(accent) > 0.55 ? 0xFF111214 : 0xFFFFFFFF;
     }
@@ -66,13 +105,11 @@ final class Theme {
 
     static Theme preset(String id, Context c) {
         int i = indexOf(id);
-        if (i <= 0) {
-            boolean night = (c.getResources().getConfiguration().uiMode
-                    & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-            i = night ? 2 : 1;
-        }
-        int[] v = PRESET_COLORS[i];
-        return new Theme(v[0], v[1], v[2], v[3]);
+        boolean night = (c.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        if (i <= 0) i = night ? 2 : 1;
+        int[] v = "firuza".equals(PRESET_IDS[i]) && night ? TEAL_NIGHT : PRESET_COLORS[i];
+        return new Theme(v[0], v[1], v[2], v[3], i <= 2);
     }
 
     static String mode(Context c) {

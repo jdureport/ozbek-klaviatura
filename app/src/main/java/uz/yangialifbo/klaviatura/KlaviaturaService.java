@@ -1064,7 +1064,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         shownRaw = raw;
         List<String> display = new ArrayList<>(raw.size());
         for (String w : raw) display.add(lang.matchCase(typed, w));
-        if (view != null) view.setSuggestions(display);
+        if (view != null) view.setSuggestions(display, !raw.isEmpty());
     }
 
     private static boolean isEmoji(String s) {

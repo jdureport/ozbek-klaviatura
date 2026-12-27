@@ -105,7 +105,7 @@ public class SettingsActivity extends Activity {
             preview.loadSizes();
         }));
         size.addView(ui.divider());
-        size.addView(ui.row("Tugmalar oralığı", null, null, null));
+        size.addView(ui.row("Tugmalar oraliği", null, null, null));
         size.addView(ui.segmented(Prefs.GAP_NAMES, Prefs.gap(this), i -> {
             Prefs.setGap(this, i);
             preview.loadSizes();
@@ -194,9 +194,9 @@ public class SettingsActivity extends Activity {
         col.addView(ui.section("Imo-işoralar"));
         LinearLayout tips = ui.card();
         String[][] gestures = {
-                {"Böş joyni surish", "Tilni almaştiradi"},
-                {"Böş joyni bosib turib surish", "Kursorni çapga-öngga suradi"},
-                {"⌫ ni çapga surish", "Oxirgi sözlarni belgilab öçiradi"},
+                {"Böş joyni suriş", "Tilni almaştiradi"},
+                {"Böş joyni bosib turib suriş", "Kursorni çapga-öngga suradi"},
+                {"⌫ ni çapga suriş", "Oxirgi sözlarni belgilab öçiradi"},
                 {"Harfni bosib turiş", "Qöşimça belgi: ç → c, v → w"},
                 {"Ö tugmasi (asboblar qatori)", "Matnni kirill yoki eski lotindan yangi alifboga öğiradi"},
                 {"Buferdagi yozuvni bosib turiş", "Uni mahkamlaydi 📌"}};
@@ -336,7 +336,7 @@ public class SettingsActivity extends Activity {
             grid.addView(sw, lp);
         }
         box.addView(grid);
-        TextView hint = ui.text("HEX kod (masalan, #0E7C86):", 14, 0xFF8A8F99, false);
+        TextView hint = ui.text("HEX kod (masalan, #1F5CF0):", 14, 0xFF8A8F99, false);
         hint.setPadding(0, ui.px(12), 0, 0);
         box.addView(hint);
         box.addView(hex);

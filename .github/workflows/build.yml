@@ -2,7 +2,7 @@ name: APK yiğiş
 
 on:
   push:
-    branches: [main]
+    branches: [main, faylgir-dizayni]
   workflow_dispatch:
 
 permissions:
@@ -51,7 +51,9 @@ jobs:
             ozbek-klaviatura.apk
             ozbek-klaviatura-play.aab
 
+      # Reliz faqat main dan; sinov şoxlari artefakt sifatida qoladi.
       - name: Reliz çiqariş
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}

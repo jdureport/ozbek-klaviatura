@@ -29,21 +29,26 @@ final class Ui {
     final Activity a;
     final float d;
     final boolean night;
-    final int bg, card, text, muted, accent, onAccent, divider, tonal;
+    /** Ikonka va asosiy tugma gradientlari. */
+    static final int[] ICON = {0xFF4B9BFF, 0xFF1F5CF0, 0xFF3A32D8};
+    private static final int[] PRIMARY = {0xFF2A72F0, 0xFF1F5CF0, 0xFF3A3BE0};
+    /** bg — panel ostidagi rang; card — kartoçkaning örtaça rangi; field — matn maydoni foni. */
+    final int bg, card, text, muted, accent, onAccent, divider, tonal, field;
 
     Ui(Activity activity) {
         a = activity;
         d = activity.getResources().getDisplayMetrics().density;
         night = (activity.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        bg = night ? 0xFF0F1012 : 0xFFF3F5F7;
-        card = night ? 0xFF1A1C1F : 0xFFFFFFFF;
-        text = night ? 0xFFF1F2F4 : 0xFF15171A;
-        muted = night ? 0xFF9095A0 : 0xFF5E646E;
-        accent = night ? 0xFF23A3AE : 0xFF0E7C86;
-        onAccent = night ? 0xFF04282B : 0xFFFFFFFF;
-        divider = night ? 0xFF2A2D31 : 0xFFE9ECEF;
-        tonal = night ? 0xFF16363A : 0xFFDDF0F1;
+        bg = night ? 0xFF080C22 : 0xFFD3DFFC;
+        card = night ? 0xFF1C2654 : 0xFFF6F9FF;
+        text = night ? 0xFFEEF2FF : 0xFF0E1A4A;
+        muted = night ? 0xFFA9B5E0 : 0xFF4A5783;
+        accent = night ? 0xFFA8C4FF : 0xFF1D4ED8;
+        onAccent = 0xFFFFFFFF;
+        divider = night ? 0x298CA4F0 : 0x29627ECD;
+        tonal = night ? 0x2B628CFF : 0x1F2F6BFF;
+        field = night ? 0x33101840 : 0x142F6BFF;
     }
 
     int px(float dp) {
@@ -55,7 +60,7 @@ final class Ui {
     /** Butun ekran: fon, tizim panellari uçun çetdan joy, aylantiriladigan ustun. */
     LinearLayout screen() {
         ScrollView scroll = new ScrollView(a);
-        scroll.setBackgroundColor(bg);
+        scroll.setBackground(new Backdrop());
         scroll.setClipToPadding(false);
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -94,6 +99,43 @@ final class Ui {
         return col;
     }
 
+    /** Ekran foni: havorang gradient va öng yuqoridagi doira. */
+    private final class Backdrop extends android.graphics.drawable.Drawable {
+        private final android.graphics.Paint paint =
+                new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private android.graphics.Shader ground, orb;
+
+        @Override
+        protected void onBoundsChange(android.graphics.Rect b) {
+            android.graphics.Shader.TileMode clamp = android.graphics.Shader.TileMode.CLAMP;
+            ground = new android.graphics.LinearGradient(b.width() * 0.3f, 0, b.width() * 0.7f, b.height(),
+                    night ? new int[]{0xFF121A40, 0xFF0C1230, 0xFF080C22}
+                            : new int[]{0xFFEDF2FF, 0xFFDFE8FD, 0xFFD3DFFC},
+                    new float[]{0, 0.55f, 1}, clamp);
+            orb = new android.graphics.LinearGradient(0, 0, 0, px(230),
+                    night ? 0xFF25367F : 0xFFA9C4FF, night ? 0xFF141D4C : 0xFFDBE6FF, clamp);
+        }
+
+        @Override
+        public void draw(android.graphics.Canvas canvas) {
+            paint.setShader(ground);
+            canvas.drawRect(getBounds(), paint);
+            paint.setShader(orb);
+            canvas.drawCircle(getBounds().width() - px(60), px(40), px(190), paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {}
+
+        @Override
+        public void setColorFilter(android.graphics.ColorFilter f) {}
+
+        @Override
+        public int getOpacity() {
+            return android.graphics.PixelFormat.OPAQUE;
+        }
+    }
+
     // ---- Matn ----
 
     TextView text(String s, float sp, int color, boolean bold) {
@@ -101,7 +143,7 @@ final class Ui {
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(bold ? Fonts.bold(a) : Fonts.regular(a));
         t.setLineSpacing(px(2), 1f);
         return t;
     }
@@ -119,14 +161,13 @@ final class Ui {
             lp.rightMargin = px(6);
             row.addView(arrow, lp);
         }
-        TextView t = text(s, 30, text, true);
+        TextView t = text(s, 28, text, true);
         row.addView(t);
         return row;
     }
 
     TextView section(String s) {
-        TextView t = text(s.toUpperCase(java.util.Locale.ROOT), 13, accent, true);
-        t.setLetterSpacing(0.08f);
+        TextView t = text(s, 16, text, true);
         t.setPadding(px(6), px(22), 0, px(8));
         return t;
     }
@@ -137,7 +178,9 @@ final class Ui {
         LinearLayout c = new LinearLayout(a);
         c.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable g = new GradientDrawable();
-        g.setColor(card);
+        g.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+        g.setColors(night ? new int[]{0x6B3E4E92, 0x5C263168} : new int[]{0xD9FFFFFF, 0x99F0F5FF});
+        g.setStroke(Math.max(1, px(1)), night ? 0x3D8CA4F0 : 0xE6FFFFFF);
         g.setCornerRadius(px(22));
         c.setBackground(g);
         c.setClipToOutline(true);
@@ -196,10 +239,24 @@ final class Ui {
         Switch s = new Switch(a);
         s.setChecked(checked);
         int[][] states = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new ColorStateList(states, new int[]{accent, night ? 0xFF9095A0 : 0xFFFFFFFF}));
-        s.setTrackTintList(new ColorStateList(states,
-                new int[]{Theme.mix(accent, card, 0.45f), night ? 0xFF3A3D42 : 0xFFC9CED6}));
-        s.setOnCheckedChangeListener((b, on) -> onChange.accept(on));
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(0xFFFFFFFF);
+        dot.setSize(px(22), px(22));
+        s.setThumbDrawable(new android.graphics.drawable.InsetDrawable(dot, px(3)));
+        android.graphics.drawable.StateListDrawable track = new android.graphics.drawable.StateListDrawable();
+        GradientDrawable on = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, PRIMARY);
+        GradientDrawable off = new GradientDrawable();
+        off.setColor(night ? 0x806E82BE : 0x996E82BE);
+        for (GradientDrawable g : new GradientDrawable[]{on, off}) {
+            g.setCornerRadius(px(14));
+            g.setSize(px(50), px(28));
+        }
+        track.addState(states[0], on);
+        track.addState(states[1], off);
+        s.setTrackDrawable(track);
+        s.setSwitchMinWidth(px(50));
+        s.setOnCheckedChangeListener((b, v) -> onChange.accept(v));
         return s;
     }
 
@@ -213,8 +270,8 @@ final class Ui {
     LinearLayout segmented(String[] labels, int selected, IntConsumer onPick) {
         LinearLayout box = new LinearLayout(a);
         GradientDrawable g = new GradientDrawable();
-        g.setColor(night ? 0xFF24272B : 0xFFEEF0F3);
-        g.setCornerRadius(px(14));
+        g.setColor(tonal);
+        g.setCornerRadius(px(15));
         box.setBackground(g);
         box.setPadding(px(4), px(4), px(4), px(4));
         TextView[] items = new TextView[labels.length];
@@ -244,11 +301,13 @@ final class Ui {
         for (int i = 0; i < items.length; i++) {
             boolean on = i == selected;
             GradientDrawable g = new GradientDrawable();
-            g.setCornerRadius(px(11));
-            g.setColor(on ? card : 0x00000000);
+            g.setCornerRadius(px(12));
+            if (on) {
+                g.setOrientation(GradientDrawable.Orientation.TL_BR);
+                g.setColors(PRIMARY);
+            }
             items[i].setBackground(g);
-            items[i].setTextColor(on ? accent : muted);
-            items[i].setElevation(on ? px(1) : 0);
+            items[i].setTextColor(on ? onAccent : muted);
         }
     }
 
@@ -257,17 +316,19 @@ final class Ui {
         TextView b = text(label, 16, onAccent, true);
         b.setGravity(Gravity.CENTER);
         b.setPadding(px(22), px(14), px(22), px(14));
-        b.setBackground(ripple(accent, px(26)));
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, PRIMARY);
+        g.setCornerRadius(px(17));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), g, null));
         b.setOnClickListener(click);
         return b;
     }
 
     /** Ikkilamçi (yumşoq rangli) tugma. */
     TextView tonalButton(String label, View.OnClickListener click) {
-        TextView b = text(label, 15, night ? 0xFF8FE3EA : 0xFF0A5A61, true);
+        TextView b = text(label, 15, accent, true);
         b.setGravity(Gravity.CENTER);
         b.setPadding(px(18), px(12), px(18), px(12));
-        b.setBackground(ripple(tonal, px(24)));
+        b.setBackground(ripple(tonal, px(15)));
         b.setOnClickListener(click);
         return b;
     }
@@ -278,7 +339,7 @@ final class Ui {
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
         g.setColor(color);
-        g.setStroke(px(1), night ? 0xFF4A4D52 : 0xFFD5D9DF);
+        g.setStroke(px(1), night ? 0x668CA4F0 : 0x66627ECD);
         v.setBackground(g);
         v.setLayoutParams(new LinearLayout.LayoutParams(px(sizeDp), px(sizeDp)));
         return v;

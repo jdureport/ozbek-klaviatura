@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="firuza">#0E7C86</color>
-    <color name="ikonka_fon">#0E7C86</color>
+    <color name="urgu">#1F5CF0</color>
+    <color name="fon">#DFE8FD</color>
+    <color name="oyna">#F7F9FF</color>
 </resources>
