@@ -69,7 +69,8 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         super.init(frame: frame)
         isMultipleTouchEnabled = true
         contentMode = .redraw
-        isOpaque = true
+        isOpaque = false
+        backgroundColor = .clear
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -187,7 +188,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
 
     override func draw(_ rect: CGRect) {
         guard let c = UIGraphicsGetCurrentContext() else { return }
-        fill(c, UIBezierPath(rect: bounds), bounds, theme.bg)
+        drawBackground(c)
         if theme.glass, let g = CGGradient(colorsSpace: nil, colors: [theme.glow.cgColor, theme.glow.withAlphaComponent(0).cgColor] as CFArray, locations: nil) {
             // Öng yuqori burçakdagi yumşoq yoğdu
             c.saveGState()
@@ -196,6 +197,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
             c.drawRadialGradient(g, startCenter: .zero, startRadius: 0, endCenter: .zero, endRadius: 1, options: [])
             c.restoreGState()
         }
+        fadeBottom(c)
         drawStrip(c)
         for k in rows.joined() { drawKey(c, k) }
         if oneHand != 0 {
@@ -216,6 +218,24 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
             theme.accentFlat.withAlphaComponent(0.7).setStroke()
             b.stroke()
         }
+    }
+
+    private func drawBackground(_ c: CGContext) {
+        // iOS 26 dan boşlab tizim klaviaturasining yuqori burçaklari yumaloq
+        var r: CGFloat = 0
+        if #available(iOS 26, *) { r = 26 }
+        let p = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: r, height: r))
+        p.addClip()
+        fill(c, p, bounds, theme.bg)
+    }
+
+    /// Fon pastga qarab tizimning özi çizadigan 🌐 qatoriga silliq ötadi.
+    private func fadeBottom(_ c: CGContext) {
+        guard let g = CGGradient(colorsSpace: nil, colors: [UIColor.clear.cgColor, UIColor.black.cgColor] as CFArray, locations: nil) else { return }
+        c.saveGState()
+        c.setBlendMode(.destinationOut)
+        c.drawLinearGradient(g, start: CGPoint(x: 0, y: bounds.height - 70), end: CGPoint(x: 0, y: bounds.height), options: [])
+        c.restoreGState()
     }
 
     private func fill(_ c: CGContext, _ path: UIBezierPath, _ r: CGRect, _ colors: [UIColor], diagonal: Bool = false) {

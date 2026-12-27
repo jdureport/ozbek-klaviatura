@@ -91,6 +91,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = .clear
         kb.delegate = self
         kb.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(kb)
@@ -185,7 +186,6 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     private func applyTheme() {
         let night = proxy.keyboardAppearance == .dark || traitCollection.userInterfaceStyle == .dark
         kb.theme = Theme(Prefs.theme, night: night)
-        view.backgroundColor = kb.theme.bg.last
     }
 
     private func updateHeight() {

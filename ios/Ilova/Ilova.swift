@@ -95,6 +95,10 @@ struct BoshSahifa: View {
             .padding(16)
         }
         .background(LinearGradient(colors: th.bg.map { Color($0) }, startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+        .overlay(alignment: .top) {
+            // Matn soat va batareya ostidan ötganda aralaşib ketmasin
+            Color.clear.frame(height: 0).background(.ultraThinMaterial, ignoresSafeAreaEdges: .top)
+        }
         .onChange(of: phase) { _ in yoqilgan = Self.tekşir() }
         .sheet(isPresented: $litsenziya) { Litsenziya(th: th) }
     }

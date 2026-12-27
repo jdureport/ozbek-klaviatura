@@ -88,7 +88,10 @@ targets:
   EkranSinov:
     type: bundle.ui-testing
     platform: iOS
-    sources: [EkranSinov]
+    sources:
+      - path: EkranSinov
+      - path: Umumiy
+      - path: Klaviatura/KeyboardView.swift
     dependencies:
       - target: Ilova
     settings:
