@@ -12,6 +12,12 @@ jobs:
   sinov:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        rejim: [kun, tun]
+    env:
+      REJIM: ${{ matrix.rejim }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -37,11 +43,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rasmlar
+          name: rasmlar-${{ matrix.rejim }}
           path: rasmlar
       # Rasmlarni köriş oson bölsin deb alohida şoxga ham qöyiladi
       - if: always()
         run: |
-          cd rasmlar && git init -qb sinov-rasmlar && git add -A
+          cd rasmlar && git init -qb sinov-rasmlar-$REJIM && git add -A
           git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "Sinov rasmlari"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sinov-rasmlar
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sinov-rasmlar-$REJIM

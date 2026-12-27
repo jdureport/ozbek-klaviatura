@@ -743,12 +743,15 @@ public class KlaviaturaView extends View {
 
     /** Yuqori qatordagi ikonka; bosilganda yoki yoqiq bölsa — dumaloq fon ustida. */
     private void drawStripIcon(Canvas canvas, Key t, Path icon, boolean on) {
-        if (on || isPressed(t)) {
-            keyPaint.setColor(on ? c.layerKey : c.pill);
-            canvas.drawCircle(t.rect.centerX(), t.rect.centerY(), stripHeight * 0.43f, keyPaint);
+        boolean edge = t == moreKey || t == micKey;   // çetdagilar doim doira içida
+        if (on || edge || isPressed(t)) {
+            keyPaint.setColor(on ? c.accent : t == moreKey ? c.layerKey : t == micKey ? c.keyTop : c.pill);
+            canvas.drawCircle(t.rect.centerX(), t.rect.centerY(), stripHeight * 0.41f, keyPaint);
+            if (edge && isPressed(t)) keyPaint.setColor(c.pill);
+            canvas.drawCircle(t.rect.centerX(), t.rect.centerY(), stripHeight * 0.41f, keyPaint);
         }
         drawRect.set(t.rect);
-        int color = on ? c.accentText : c.icon;
+        int color = on ? c.onAccent : t == moreKey ? c.accentText : c.icon;
         if (icon != null) {
             iconPaint.setStyle(Paint.Style.STROKE);
             iconPaint.setColor(color);

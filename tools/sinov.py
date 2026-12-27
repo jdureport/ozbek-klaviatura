@@ -33,6 +33,9 @@ adb('root')
 time.sleep(4)
 adb('wait-for-device')
 ime = f'{PKG}/{CLS}KlaviaturaService'
+# Gboard özini qayta asosiy qilib olmasin
+print(sh('pm disable-user --user 0 com.google.android.inputmethod.latin'))
+time.sleep(2)
 for _ in range(10):
     print(sh(f'ime enable {ime}'), sh(f'ime set {ime}'))
     time.sleep(2)
@@ -120,11 +123,10 @@ def run(tag):
     shot(f'{tag}-c-harflar')
 
 
-sh('cmd uimode night no')
-run('kun')
-sh('cmd uimode night yes')
+tag = os.environ.get('REJIM', 'kun')
+sh('cmd uimode night ' + ('yes' if tag == 'tun' else 'no'))
 time.sleep(2)
-run('tun')
+run(tag)
 sh('input keyevent 3')
 time.sleep(1)
 sh('input swipe 540 1900 540 400 300')

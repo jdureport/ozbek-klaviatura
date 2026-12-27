@@ -85,7 +85,7 @@ public class SettingsActivity extends Activity {
         for (int i = 0; i < Theme.PRESET_IDS.length; i++) chips.addView(themeChip(i));
         String[] colorNames = {"Fon", "Tugmalar", "Harflar", "Urğu rangi"};
         String[] colorHints = {"Klaviaturaning orqa foni", "Harf tugmalarining rangi",
-                "Tugmalardagi yozuvlar", "↵, ⇧ va tanlangan elementlar"};
+                "Tugmalardagi yozuvlar", "Enter tugmasi va tanlangan elementlar"};
         for (int i = 0; i < 4; i++) {
             final int which = i;
             look.addView(ui.divider());
