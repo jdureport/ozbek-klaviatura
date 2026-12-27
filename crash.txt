@@ -1,0 +1,32 @@
+--------- beginning of crash
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: FATAL EXCEPTION: main
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: Process: com.google.android.inputmethod.latin, PID: 1332
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.latin.preference.SettingsActivity}: java.lang.ClassCastException: com.google.android.apps.inputmethod.libs.theme.listing.preference.ThemeListingFragment cannot be cast to com.google.android.libraries.inputmethod.preferencewidgets.PreferenceHeaderFragment
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4048)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6304)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: Caused by: java.lang.ClassCastException: com.google.android.apps.inputmethod.libs.theme.listing.preference.ThemeListingFragment cannot be cast to com.google.android.libraries.inputmethod.preferencewidgets.PreferenceHeaderFragment
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at lix.X(PG:12)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at lix.P(PG:23)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at lix.onCreate(PG:97)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at fsy.onCreate(PG:14)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at com.google.android.apps.inputmethod.latin.preference.SettingsActivity.onCreate(PG:36)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-27 06:13:33.733  1332  1332 E AndroidRuntime: 	... 16 more
