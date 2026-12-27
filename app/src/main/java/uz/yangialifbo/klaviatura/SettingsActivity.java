@@ -198,7 +198,7 @@ public class SettingsActivity extends Activity {
                 {"Böş joyni bosib turib suriş", "Kursorni çapga-öngga suradi"},
                 {"⌫ ni çapga suriş", "Oxirgi sözlarni belgilab öçiradi"},
                 {"Harfni bosib turiş", "Qöşimça belgi: ç → c, v → w"},
-                {"Ö tugmasi (asboblar qatori)", "Matnni kirill yoki eski lotindan yangi alifboga öğiradi"},
+                {"Ö tugmasi (yuqori qatorda)", "Matnni kirill yoki eski lotindan yangi alifboga öğiradi"},
                 {"Buferdagi yozuvni bosib turiş", "Uni mahkamlaydi 📌"}};
         for (int i = 0; i < gestures.length; i++) {
             if (i > 0) tips.addView(ui.divider());

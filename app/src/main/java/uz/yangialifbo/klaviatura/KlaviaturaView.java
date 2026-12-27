@@ -75,11 +75,15 @@ public class KlaviaturaView extends View {
     private boolean stripVisible = true;
     private final Key[] toolKeys = {
             new Key(Key.TOOL_CLIP, "", null, 1f), new Key(Key.TOOL_CONVERT, "", null, 1f),
-            new Key(Key.TOOL_ONEHAND, "", null, 1f), new Key(Key.TOOL_MIC, "", null, 1f),
+            new Key(Key.TOOL_ONEHAND, "", null, 1f),
             new Key(Key.TOOL_SETTINGS, "", null, 1f)};
     private final Key moreKey = new Key(Key.TOOL_MORE, "", null, 1f);
-    /** Takliflar yonida asboblar tugmasi bormi; asboblar hozir oçiqmi. */
-    private boolean moreVisible, toolsOpen;
+    private final Key micKey = new Key(Key.TOOL_MIC, "", null, 1f);
+    /** Yuqori qator çetlarida ▦ va 🎤 turadimi; ▦ paneli oçiqmi. */
+    private boolean edgesVisible = true, menuOpen;
+    private final Path gridPath = new Path();
+    private final Path swapPath = new Path();
+    private final Path boltPath = new Path();
     /** Birlik katakdagi gradientlar — har tugmaga matritsa bilan moslanadi. */
     private Shader keyShade, specialShade, accentShade, bgShade, glowShade;
     private Typeface regular, medium, bold;
@@ -249,6 +253,33 @@ public class KlaviaturaView extends View {
         gearPath.moveTo(11, 17);
         gearPath.lineTo(20, 17);
         gearPath.addCircle(8.5f, 17, 2.5f, Path.Direction.CW);
+
+        // ▦ — barça imkoniyatlar
+        for (int gx = 0; gx < 2; gx++) {
+            for (int gy = 0; gy < 2; gy++) {
+                gridPath.addRoundRect(new RectF(4 + gx * 9, 4 + gy * 9, 11 + gx * 9, 11 + gy * 9),
+                        2, 2, Path.Direction.CW);
+            }
+        }
+        // Harf joylari: ikki yönaliş
+        swapPath.moveTo(4, 8.5f);
+        swapPath.lineTo(20, 8.5f);
+        swapPath.moveTo(16, 4.5f);
+        swapPath.lineTo(20, 8.5f);
+        swapPath.lineTo(16, 12.5f);
+        swapPath.moveTo(20, 16.5f);
+        swapPath.lineTo(4, 16.5f);
+        swapPath.moveTo(8, 12.5f);
+        swapPath.lineTo(4, 16.5f);
+        swapPath.lineTo(8, 20.5f);
+        // Qisqartmalar: çaqmoq
+        boltPath.moveTo(13, 2.5f);
+        boltPath.lineTo(5, 13.5f);
+        boltPath.lineTo(11.5f, 13.5f);
+        boltPath.lineTo(11, 21.5f);
+        boltPath.lineTo(19, 10.5f);
+        boltPath.lineTo(12.5f, 10.5f);
+        boltPath.close();
 
         // Mikrofon
         micPath.addRoundRect(new RectF(9, 3, 15, 14), 3, 3, Path.Direction.CW);
@@ -420,20 +451,24 @@ public class KlaviaturaView extends View {
     }
 
     public void setSuggestions(List<String> list) {
-        setSuggestions(list, false);
+        setSuggestions(list, true);
     }
 
-    /** {@code more} — çapda asboblarni oçadigan tugma turadi. */
-    public void setSuggestions(List<String> list, boolean more) {
-        boolean relayout = moreVisible != more || toolsOpen;
-        moreVisible = more;
-        toolsOpen = false;
+    /** {@code edges} — çetlarda ▦ va 🎤 turadi; false bölsa röyxat butun qatorni egallaydi. */
+    public void setSuggestions(List<String> list, boolean edges) {
+        boolean relayout = edgesVisible != edges;
+        edgesVisible = edges;
         int before = slotCount();
         suggestions = list == null ? new ArrayList<>() : new ArrayList<>(list);
         if (suggestions.size() > suggestionKeys.length) {
             suggestions = new ArrayList<>(suggestions.subList(0, suggestionKeys.length));
         }
         if (relayout || slotCount() != before) layoutKeys(getWidth());
+        invalidate();
+    }
+
+    public void setMenuOpen(boolean open) {
+        menuOpen = open;
         invalidate();
     }
 
@@ -534,20 +569,20 @@ public class KlaviaturaView extends View {
     private void layoutKeys(int width) {
         if (width <= 0 || rows.isEmpty()) return;
         int slots = slotCount();
-        float left = moreVisible ? stripHeight * 0.85f : 0;
-        moreKey.rect.set(0, 0, left, stripVisible ? stripHeight : 0);
-        float slot = (width - left) / (float) slots;
+        float left = edgesVisible ? stripHeight * 1.05f : 0;
+        float stripBottom = stripVisible ? stripHeight : 0;
+        moreKey.rect.set(0, 0, left, stripBottom);
+        micKey.rect.set(width - left, 0, width, stripBottom);
+        float slot = (width - 2 * left) / slots;
         for (int i = 0; i < suggestionKeys.length; i++) {
             if (i < slots) suggestionKeys[i].rect.set(left + i * slot, 0, left + (i + 1) * slot, stripVisible ? stripHeight : 0);
             else suggestionKeys[i].rect.setEmpty();
         }
-        // Asboblar: çapda 📋 Ö 📱 🎤, öngda ⚙
-        float tool = stripHeight * 1.2f;
-        for (int i = 0; i < toolKeys.length - 1; i++) {
-            float x0 = Math.max(sidePad, left) + i * tool;
-            toolKeys[i].rect.set(x0, 0, x0 + tool, stripHeight);
+        // Asboblar ▦ va 🎤 orasida teng oraliqda (Gboard kabi)
+        float tool = (width - 2 * left) / toolKeys.length;
+        for (int i = 0; i < toolKeys.length; i++) {
+            toolKeys[i].rect.set(left + i * tool, 0, left + (i + 1) * tool, stripBottom);
         }
-        toolKeys[toolKeys.length - 1].rect.set(width - sidePad - tool, 0, width - sidePad, stripHeight);
         // Bir qöl rejimi: klaviatura 80% kenglikda, yon tomonda ikki tugma
         float kbLeft = 0, kbWidth = width;
         if (oneHand != 0) {
@@ -574,7 +609,8 @@ public class KlaviaturaView extends View {
 
     /** Qator balandligi: raqamlar qatori pastroq. */
     private float rowH(List<Key> row) {
-        return !row.isEmpty() && row.get(0).small ? rowHeight * 0.8f : rowHeight;
+        if (row.isEmpty()) return rowHeight;
+        return rowHeight * (row.get(0).small ? 0.8f : row.get(0).rowScale);
     }
 
     private float rowTop(int index) {
@@ -597,15 +633,16 @@ public class KlaviaturaView extends View {
     private Key findKey(float x, float y) {
         if (rows.isEmpty()) return null;
         if (stripVisible && y < stripHeight) {
-            if (moreVisible && x < moreKey.rect.right) return moreKey;
-            float left = moreKey.rect.width();
-            int si = (int) ((x - left) / ((getWidth() - left) / slotCount()));
-            si = Math.max(0, Math.min(slotCount() - 1, si));
-            if (suggestions.isEmpty() || toolsOpen) {
+            if (edgesVisible && x < moreKey.rect.right) return moreKey;
+            if (edgesVisible && x >= micKey.rect.left) return micKey;
+            if (suggestions.isEmpty()) {
                 for (Key t : toolKeys) if (x >= t.rect.left && x < t.rect.right) return t;
                 return null;
             }
-            return si < suggestions.size() ? suggestionKeys[si] : null;
+            for (int i = 0; i < suggestions.size(); i++) {
+                if (x < suggestionKeys[i].rect.right) return suggestionKeys[i];
+            }
+            return null;
         }
         if (oneHand != 0) {
             for (Key s : sideKeys) if (s.rect.contains(x, y)) return s;
@@ -704,34 +741,35 @@ public class KlaviaturaView extends View {
                 textPaint);
     }
 
-    private void drawStrip(Canvas canvas) {
-        if (moreVisible) {
-            drawRect.set(moreKey.rect);
-            iconPaint.setStyle(Paint.Style.STROKE);
-            iconPaint.setColor(isPressed(moreKey) ? c.accentText : c.icon);
-            drawIcon(canvas, toolsOpen ? chevronLeft : chevronRight);
+    /** Yuqori qatordagi ikonka; bosilganda yoki yoqiq bölsa — dumaloq fon ustida. */
+    private void drawStripIcon(Canvas canvas, Key t, Path icon, boolean on) {
+        if (on || isPressed(t)) {
+            keyPaint.setColor(on ? c.layerKey : c.pill);
+            canvas.drawCircle(t.rect.centerX(), t.rect.centerY(), stripHeight * 0.43f, keyPaint);
         }
-        if (suggestions.isEmpty() || toolsOpen) {
-            // Asboblar: 📋 bufer, Ö alifbo, 📱 bir qöl, 🎤 ovoz, ⚙ sozlamalar
-            Path[] icons = {clipPath, null, oneHandPath, micPath, gearPath};
+        drawRect.set(t.rect);
+        int color = on ? c.accentText : c.icon;
+        if (icon != null) {
+            iconPaint.setStyle(Paint.Style.STROKE);
+            iconPaint.setColor(color);
+            drawIcon(canvas, icon, iconSize * 1.1f);
+        } else {
+            // Yangi alifboga öğiriş: "Ö" harfi
+            textPaint.setTypeface(bold);
+            drawText(canvas, "Ö", suggestionSize * 1.15f, color);
+            textPaint.setTypeface(medium);
+        }
+    }
+
+    private void drawStrip(Canvas canvas) {
+        if (edgesVisible) {
+            drawStripIcon(canvas, moreKey, gridPath, menuOpen);
+            drawStripIcon(canvas, micKey, micPath, false);
+        }
+        if (suggestions.isEmpty()) {
+            Path[] icons = {clipPath, null, oneHandPath, gearPath};
             for (int i = 0; i < toolKeys.length; i++) {
-                Key t = toolKeys[i];
-                if (isPressed(t)) {
-                    keyPaint.setColor(c.pressed);
-                    canvas.drawRoundRect(t.rect.left + 4, t.rect.top + 4, t.rect.right - 4,
-                            t.rect.bottom - 4, radius, radius, keyPaint);
-                }
-                drawRect.set(t.rect);
-                iconPaint.setStyle(Paint.Style.STROKE);
-                iconPaint.setColor(c.icon);
-                if (icons[i] != null) {
-                    drawIcon(canvas, icons[i]);
-                } else {
-                    // Yangi alifboga öğiriş: "Ö" harfi
-                    textPaint.setTypeface(bold);
-                    drawText(canvas, "Ö", suggestionSize * 1.05f, c.icon);
-                    textPaint.setTypeface(medium);
-                }
+                drawStripIcon(canvas, toolKeys[i], icons[i], i == 2 && oneHand != 0);
             }
             return;
         }
@@ -772,6 +810,10 @@ public class KlaviaturaView extends View {
         drawRect.set(k.rect.left + gapH / 2f, k.rect.top + gapV / 2f,
                 k.rect.right - gapH / 2f, k.rect.bottom - gapV / 2f);
 
+        if (k.type == Key.MENU) {
+            drawMenuTile(canvas, k, pressed);
+            return;
+        }
         if (k.type == Key.EMOJI || k.type == Key.EMOJI_CAT) {
             boolean selected = k.type == Key.EMOJI_CAT && "1".equals(k.alt);
             if (pressed || selected) {
@@ -926,6 +968,38 @@ public class KlaviaturaView extends View {
         }
     }
 
+    /** ▦ panelidagi katak: ikonka va ostida nomi. */
+    private void drawMenuTile(Canvas canvas, Key k, boolean pressed) {
+        float r = radius * 1.4f;
+        float left = drawRect.left, top = drawRect.top, right = drawRect.right, bottom = drawRect.bottom;
+        fill(canvas, drawRect, r, keyShade, c.key);
+        boolean on = k.index == Key.MENU_ONEHAND && oneHand != 0;
+        if (pressed || on) {
+            keyPaint.setColor(on ? c.pill : c.pressed);
+            canvas.drawRoundRect(drawRect, r, r, keyPaint);
+        }
+        float h = bottom - top;
+        drawRect.set(left, top + h * 0.12f, right, top + h * 0.62f);
+        iconPaint.setStyle(Paint.Style.STROKE);
+        iconPaint.setColor(c.accentText);
+        Path[] icons = {clipPath, null, smilePath, oneHandPath, null, boltPath, swapPath, gearPath};
+        if (icons[k.index] != null) {
+            drawIcon(canvas, icons[k.index], iconSize * 1.2f);
+        } else {
+            textPaint.setTypeface(bold);
+            drawText(canvas, k.index == Key.MENU_CONVERT ? "Ö" : "123", suggestionSize * 1.15f, c.accentText);
+            textPaint.setTypeface(medium);
+        }
+        drawRect.set(left, top + h * 0.58f, right, bottom - h * 0.08f);
+        float size = spaceSize;
+        textPaint.setTextSize(size);
+        while (size > spaceSize * 0.7f && textPaint.measureText(k.text) > right - left - hintInset * 2) {
+            size -= 1f;
+            textPaint.setTextSize(size);
+        }
+        drawText(canvas, k.text, size, c.text);
+    }
+
     /** T9 va raqamli klaviaturadagi katta tugmalar uçun pill şakl kerak emas. */
     private boolean t9Like(Key k) {
         return k.rect.width() > k.rect.height() * 1.6f && k.type != Key.ENTER;
@@ -944,9 +1018,13 @@ public class KlaviaturaView extends View {
     }
 
     private void drawIcon(Canvas canvas, Path p) {
-        float s = iconSize / 24f;
+        drawIcon(canvas, p, iconSize);
+    }
+
+    private void drawIcon(Canvas canvas, Path p, float size) {
+        float s = size / 24f;
         matrix.setScale(s, s);
-        matrix.postTranslate(drawRect.centerX() - iconSize / 2f, drawRect.centerY() - iconSize / 2f);
+        matrix.postTranslate(drawRect.centerX() - size / 2f, drawRect.centerY() - size / 2f);
         tmpPath.reset();
         p.transform(matrix, tmpPath);
         canvas.drawPath(tmpPath, iconPaint);
@@ -1040,8 +1118,6 @@ public class KlaviaturaView extends View {
                             listener.onDeleteSwipeEnd();
                         } else if (p.cursorMode) {
                             if (!p.cursorMoved) listener.onKeyLongPress(p.key);
-                        } else if (!p.consumed && p.key == moreKey) {
-                            toolsOpen = !toolsOpen;
                         } else if (!p.consumed) {
                             listener.onKeyTap(p.key);
                         }

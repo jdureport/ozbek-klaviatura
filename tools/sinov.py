@@ -77,8 +77,8 @@ def run(tag):
         sh(f'input tap {int(pos[0] * unit)} {y(pos[1])}')
 
     def pick(i):
-        left = 44 * .85 * D
-        sh(f'input tap {int(left + (i + .5) * (W - left) / 3)} {int(top + 22 * D)}')
+        left = 44 * 1.05 * D
+        sh(f'input tap {int(left + (i + .5) * (W - 2 * left) / 3)} {int(top + 22 * D)}')
         time.sleep(.6)
 
     for c in 'men ':
@@ -96,9 +96,9 @@ def run(tag):
     for c in 'mak':
         key(c)
     shot(f'{tag}-6-yozyapti')
-    sh(f'input tap {int(18 * D)} {int(top + 22 * D)}')
+    sh(f'input tap {int(22 * D)} {int(top + 22 * D)}')
     shot(f'{tag}-7-asboblar')
-    sh(f'input tap {int(18 * D)} {int(top + 22 * D)}')
+    sh(f'input tap {int(22 * D)} {int(top + 22 * D)}')
     sh(f'input tap {int(.7 * unit)} {y(3)}')
     shot(f'{tag}-8-belgilar')
     sh(f'input tap {int(.7 * unit)} {y(3)}')

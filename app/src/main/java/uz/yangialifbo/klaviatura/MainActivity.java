@@ -162,7 +162,7 @@ public class MainActivity extends Activity {
                 {"⇧", "Ikki marta bossangiz — doimiy boş harf"},
                 {"ç v", "Bosib tursangiz: ç → c, v → w"},
                 {"→", "Söz va böş joydan keyin — keyingi söz takliflari; klaviatura sizdan örganadi"},
-                {"📋", "Takliflar qatorida — oxirgi nusxalangan matnlar"},
+                {"▦", "Barça imkoniyatlar nomi bilan: bufer, alifboga öğiriş, emoji, sozlamalar"},
                 {"␣␣", "Böş joyni ikki marta bossangiz — nuqta qöyiladi"},
         };
         for (int i = 0; i < items.length; i++) {

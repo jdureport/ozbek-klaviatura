@@ -39,8 +39,12 @@ public final class Key {
     public static final int ONEHAND_SWAP = 24;
     public static final int ONEHAND_EXIT = 25;
     public static final int EMOJI_SEARCH = 26;
-    /** Takliflar turganda asboblarni oçiş / yopiş (‹ ›). */
+    /** Yuqori qatorning çap çetidagi ▦ tugmasi va u oçadigan paneldagi yozuvli katak. */
     public static final int TOOL_MORE = 27;
+    public static final int MENU = 28;
+    /** Paneldagi kataklar tartibi (index). */
+    public static final int MENU_CLIP = 0, MENU_CONVERT = 1, MENU_EMOJI = 2, MENU_ONEHAND = 3,
+            MENU_NUMBERS = 4, MENU_SHORTCUTS = 5, MENU_LAYOUT = 6, MENU_SETTINGS = 7;
 
     public final int type;
     /** Tugmada körinadigan va yoziladigan matn. */
@@ -55,6 +59,8 @@ public final class Key {
     public int index;
     /** Raqamlar qatori tugmasi (pastroq qator). */
     public boolean small;
+    /** Qator balandligi koeffitsiyenti (qatorning birinçi tugmasidan olinadi). */
+    public float rowScale = 1f;
 
     public Key(int type, String text, String alt, float width) {
         this.type = type;

@@ -166,6 +166,8 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     private final java.util.LinkedList<String> clips = new java.util.LinkedList<>();
     private ClipboardManager clipboard;
     private boolean clipMode;
+    /** ▦ paneli: barça imkoniyatlar nomi bilan. */
+    private boolean menuMode;
     private List<String> clipItems = new ArrayList<>();
     private boolean emojiMode;
     private int emojiCat = 1;
@@ -282,8 +284,12 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     }
 
     private void openSettings() {
+        openScreen(SettingsActivity.class);
+    }
+
+    private void openScreen(Class<?> screen) {
         finishComposing();
-        Intent i = new Intent(this, SettingsActivity.class);
+        Intent i = new Intent(this, screen);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(i);
         requestHideSelf(0);
@@ -313,6 +319,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         symbols = false;
         padOff = false;
         clipMode = false;
+        menuMode = false;
         emojiMode = false;
         pad = cls == InputType.TYPE_CLASS_PHONE ? 2
                 : (cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_DATETIME) ? 1 : 0;
@@ -445,7 +452,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     }
 
     private boolean t9Layout() {
-        return lang.t9 && !symbols && !inPad() && !clipMode && !emojiMode;
+        return lang.t9 && !symbols && !inPad() && !clipMode && !emojiMode && !menuMode;
     }
 
     private boolean predictive() {
@@ -507,7 +514,25 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             refreshSuggestions();
             return;
         }
+        if (menuMode && key.type != Key.TOOL_MORE && key.type != Key.TO_LETTERS) {
+            closeMenu();   // panel ustidan istalgan amal tanlansa — panel yopiladi
+        }
         switch (key.type) {
+            case Key.TOOL_MORE:
+                finishComposing();
+                if (menuMode) {
+                    closeMenu();
+                } else {
+                    menuMode = true;
+                    clipMode = false;
+                    emojiMode = false;
+                    applyLayer();
+                    refreshSuggestions();
+                }
+                break;
+            case Key.MENU:
+                menuAction(key.index);
+                break;
             case Key.CHAR:
                 typeChar(key.text, auto);
                 break;
@@ -525,8 +550,9 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
                 break;
             case Key.TO_LETTERS:
                 symbols = false;
-                if (!clipMode && !emojiMode) padOff = true;
+                if (!clipMode && !emojiMode && !menuMode) padOff = true;
                 clipMode = false;
+                menuMode = false;
                 emojiMode = false;
                 applyLayer();
                 updateAutoCaps();
@@ -678,7 +704,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     }
 
     private boolean glideAllowed() {
-        return glidePref && suggestOn && !symbols && !inPad() && !clipMode && !emojiMode && !emojiSearch
+        return glidePref && suggestOn && !symbols && !inPad() && !clipMode && !emojiMode && !menuMode && !emojiSearch
                 && lang != null && !lang.t9 && lang.dict != null;
     }
 
@@ -857,7 +883,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         list.add("🔍 " + (emojiQuery.length() == 0 ? "Söz yozing…" : emojiQuery.toString()));
         list.addAll(res);
         shownRaw = list;
-        if (view != null) view.setSuggestions(list);
+        if (view != null) view.setSuggestions(list, false);
     }
 
     @Override
@@ -1020,7 +1046,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         }
         if (undoActive) {
             shownRaw = new ArrayList<>(java.util.Collections.singletonList("↶"));
-            view.setSuggestions(java.util.Collections.singletonList("↶ Bekor qiliş (eski yoziş)"));
+            view.setSuggestions(java.util.Collections.singletonList("↶ Bekor qiliş (eski yoziş)"), false);
             return;
         }
         if (glideActive) {
@@ -1030,7 +1056,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             view.setSuggestions(d);
             return;
         }
-        if (!suggestOn || symbols || clipMode || emojiMode || !dict.isReady()) {
+        if (!suggestOn || symbols || clipMode || emojiMode || menuMode || !dict.isReady()) {
             setShown(new ArrayList<>(), "");
             return;
         }
@@ -1064,7 +1090,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         shownRaw = raw;
         List<String> display = new ArrayList<>(raw.size());
         for (String w : raw) display.add(lang.matchCase(typed, w));
-        if (view != null) view.setSuggestions(display, !raw.isEmpty());
+        if (view != null) view.setSuggestions(display);
     }
 
     private static boolean isEmoji(String s) {
@@ -1306,9 +1332,80 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
 
     // ---- Umumiy amallar ----
 
+    private void closeMenu() {
+        menuMode = false;
+        applyLayer();
+        refreshSuggestions();
+    }
+
+    private void menuAction(int index) {
+        switch (index) {
+            case Key.MENU_CLIP:
+                clipMode = true;
+                applyLayer();
+                refreshSuggestions();
+                break;
+            case Key.MENU_CONVERT:
+                convertText();
+                break;
+            case Key.MENU_EMOJI:
+                emojiMode = true;
+                emojiCat = Emoji.recent(this).isEmpty() ? 1 : 0;
+                applyLayer();
+                refreshSuggestions();
+                break;
+            case Key.MENU_ONEHAND:
+                setOneHand(view != null && view.oneHand() == 0 ? 2 : 0);
+                break;
+            case Key.MENU_NUMBERS:
+                pad = 1;
+                padOff = false;
+                symbols = false;
+                applyLayer();
+                refreshSuggestions();
+                break;
+            case Key.MENU_SHORTCUTS:
+                openScreen(ShortcutsActivity.class);
+                break;
+            case Key.MENU_LAYOUT:
+                openScreen(LayoutEditorActivity.class);
+                break;
+            case Key.MENU_SETTINGS:
+                openSettings();
+                break;
+            default:
+                break;
+        }
+    }
+
+    private List<List<Key>> menuRows() {
+        String[] names = {"Bufer", "Alifboga öğiriş", "Emoji", "Bir qöl",
+                "Raqamlar", "Qisqartmalar", "Harf joylari", "Sozlamalar"};
+        // Panel balandligi harflar qatlami bilan bir xil bölsin
+        float tile = Prefs.numberRow(this) ? 1.9f : 1.5f;
+        List<List<Key>> rows = new ArrayList<>();
+        for (int r = 0; r < 2; r++) {
+            List<Key> row = new ArrayList<>();
+            for (int i = r * 4; i < r * 4 + 4; i++) {
+                Key k = new Key(Key.MENU, names[i], null, 1f);
+                k.index = i;
+                k.rowScale = tile;
+                row.add(k);
+            }
+            rows.add(row);
+        }
+        List<Key> bottom = new ArrayList<>();
+        bottom.add(Key.special(Key.TO_LETTERS, "Klaviaturaga qaytiş", 1f));
+        rows.add(bottom);
+        return rows;
+    }
+
     private void applyLayer() {
         if (view == null || lang == null) return;
-        if (emojiMode) {
+        view.setMenuOpen(menuMode);
+        if (menuMode) {
+            view.setRows(menuRows(), true, lang);
+        } else if (emojiMode) {
             view.setRows(emojiRows(), true, lang);
         } else if (clipMode) {
             view.setRows(clipRows(), true, lang);
