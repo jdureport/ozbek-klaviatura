@@ -31,7 +31,8 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)['devices']
           c=[(k,x['name'],x['udid']) for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')]
-          last=max(k for k,_,_ in c)
+          old=[k for k,_,_ in c if 'iOS-18' in k]
+          last=max(old) if old and '${{ matrix.mac }}'=='macos-15' else max(k for k,_,_ in c)
           c=[x for x in c if x[0]==last]
           p=[x for x in c if x[1] in ('iPhone 17','iPhone 16')] or c
           print(p[0][2]); print(p[0],file=sys.stderr)")
@@ -40,6 +41,7 @@ jobs:
           xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" -b
 
       - name: Yiğiş
+        id: yigish
         run: |
           cd ios
           set -o pipefail
@@ -52,7 +54,8 @@ jobs:
           xcodebuild test-without-building -scheme Ilova -destination "id=$U" -derivedDataPath /tmp/dd -only-testing:Sinov 2>&1 | grep -E "error|passed|failed|average|SUCCEEDED|FAILED"
 
       - name: Klaviaturani yoqiş
-        if: ${{ !cancelled() }}
+        id: yoqish
+        if: ${{ !cancelled() && steps.yigish.outcome == 'success' }}
         run: |
           xcrun simctl install "$U" /tmp/dd/Build/Products/Debug-iphonesimulator/OzbekKlaviatura.app
           xcrun simctl spawn "$U" defaults write -g AppleKeyboards -array uz.volontyor.klaviatura.tugmalar
@@ -61,7 +64,7 @@ jobs:
           xcrun simctl shutdown "$U" && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" -b
 
       - name: Ekran sinovlari
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.yoqish.outcome == 'success' }}
         run: |
           cd ios
           set -o pipefail

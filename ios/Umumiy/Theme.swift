@@ -73,15 +73,23 @@ struct Theme {
         pill = accentText.withAlphaComponent(l ? 0.11 : 0.17)
     }
 
+    private static func rgb(_ c: UInt32) -> [Double] {
+        [Double(c >> 16 & 255), Double(c >> 8 & 255), Double(c & 255)]
+    }
+
     private static func lum(_ c: UInt32) -> Double {
-        (0.2126 * Double(c >> 16 & 255) + 0.7152 * Double(c >> 8 & 255) + 0.0722 * Double(c & 255)) / 255
+        let v = rgb(c)
+        let sum: Double = 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+        return sum / 255
     }
 
     private static func mix(_ a: UInt32, _ b: UInt32, _ t: Double) -> UInt32 {
-        func ch(_ s: UInt32) -> UInt32 {
-            UInt32((Double(a >> s & 255) * (1 - t) + Double(b >> s & 255) * t).rounded()) << s
+        var out: UInt32 = 0
+        for (x, y) in zip(rgb(a), rgb(b)) {
+            let v: Double = x * (1 - t) + y * t
+            out = out << 8 | UInt32(v.rounded())
         }
-        return ch(16) | ch(8) | ch(0)
+        return out
     }
 }
 
