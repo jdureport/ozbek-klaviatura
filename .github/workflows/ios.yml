@@ -1,0 +1,75 @@
+name: iPhone ilovasi
+
+on:
+  push:
+    branches: [iphone]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sinov:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Loyihani yaratiş
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          cd ios && xcodegen generate
+          xcodebuild -version
+
+      - name: Simulyatorni işga tuşiriş
+        run: |
+          U=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[(k,x['name'],x['udid']) for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')]
+          last=max(k for k,_,_ in c)
+          c=[x for x in c if x[0]==last]
+          p=[x for x in c if x[1] in ('iPhone 17','iPhone 16')] or c
+          print(p[0][2]); print(p[0],file=sys.stderr)")
+          echo "U=$U" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" -b
+
+      - name: Yiğiş
+        run: |
+          cd ios
+          set -o pipefail
+          xcodebuild build-for-testing -scheme Ilova -destination "id=$U" -derivedDataPath /tmp/dd CODE_SIGN_IDENTITY=- 2>&1 | tee /tmp/build.log | grep -E "error|warning: (var|unused|imm)|SUCCEEDED|FAILED" | sort -u
+
+      - name: Luğat sinovlari
+        run: |
+          cd ios
+          set -o pipefail
+          xcodebuild test-without-building -scheme Ilova -destination "id=$U" -derivedDataPath /tmp/dd -only-testing:Sinov 2>&1 | grep -E "error|passed|failed|average|SUCCEEDED|FAILED"
+
+      - name: Klaviaturani yoqiş
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun simctl install "$U" /tmp/dd/Build/Products/Debug-iphonesimulator/OzbekKlaviatura.app
+          xcrun simctl spawn "$U" defaults write -g AppleKeyboards -array uz.volontyor.klaviatura.tugmalar
+          xcrun simctl spawn "$U" defaults write -g AppleKeyboardsExpanded -int 1
+          xcrun simctl spawn "$U" defaults read -g AppleKeyboards
+          xcrun simctl shutdown "$U" && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" -b
+
+      - name: Ekran sinovlari
+        if: ${{ !cancelled() }}
+        run: |
+          cd ios
+          set -o pipefail
+          xcodebuild test-without-building -scheme Ilova -destination "id=$U" -derivedDataPath /tmp/dd -only-testing:EkranSinov 2>&1 | tee /tmp/ui.log | grep -E "error|passed|failed|SUCCEEDED|FAILED"
+
+      - name: Rasmlarni saqlaş
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p /tmp/rasmlar && cd /tmp/rasmlar
+          tail -c 400000 /tmp/ui.log > ui.log || true
+          grep -E "error|warning" /tmp/build.log | sort -u > build.txt || true
+          cp -r ~/Library/Logs/DiagnosticReports/*.ips . 2>/dev/null || true
+          git init -qb iphone-rasmlar && git add -A
+          git -c user.name=sinov -c user.email=sinov@users.noreply.github.com commit -qm "iPhone sinovi ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" iphone-rasmlar

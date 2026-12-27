@@ -1,0 +1,103 @@
+name: OzbekKlaviatura
+options:
+  bundleIdPrefix: uz.volontyor
+  deploymentTarget: {iOS: "15.0"}
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  Ilova:
+    type: application
+    platform: iOS
+    sources:
+      - path: Ilova
+      - path: Umumiy/Theme.swift
+      - path: ../app/src/main/assets/fonts/onest.ttf
+        buildPhase: resources
+      - path: ../app/src/main/assets/LICENSES.txt
+        buildPhase: resources
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+    dependencies:
+      - target: Klaviatura
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.volontyor.klaviatura
+        PRODUCT_NAME: OzbekKlaviatura
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Ilova/Info.plist
+      properties:
+        CFBundleDisplayName: Özbek klaviatura
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: uz
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+  Klaviatura:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Klaviatura
+      - path: Umumiy
+      - path: ../app/src/main/assets/dict
+        type: folder
+        buildPhase: resources
+      - path: ../app/src/main/assets/fonts/onest.ttf
+        buildPhase: resources
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.volontyor.klaviatura.tugmalar
+        PRODUCT_NAME: Tugmalar
+    info:
+      path: Klaviatura/Info.plist
+      properties:
+        CFBundleDisplayName: Özbek
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: uz
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrefersRightToLeft: false
+            PrimaryLanguage: uz
+            RequestsOpenAccess: true
+  Sinov:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Sinov
+      - path: Umumiy
+      - path: ../app/src/main/assets/dict
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: uz.volontyor.klaviatura.sinov
+  EkranSinov:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [EkranSinov]
+    dependencies:
+      - target: Ilova
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: uz.volontyor.klaviatura.ekransinov
+schemes:
+  Ilova:
+    build:
+      targets: {Ilova: all, Sinov: [test], EkranSinov: [test]}
+    test:
+      targets: [Sinov, EkranSinov]
