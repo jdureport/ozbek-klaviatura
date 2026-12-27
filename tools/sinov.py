@@ -109,6 +109,7 @@ def run(tag):
     sh(f'input tap {int(.7 * unit)} {y(3)}')
     shot(f'{tag}-8-belgilar')
     sh(f'input tap {int(.7 * unit)} {y(3)}')
+    time.sleep(1)
     sh(f'input tap {int(2 * unit)} {y(3)}')
     shot(f'{tag}-9-emoji')
     sh('input keyevent 4')

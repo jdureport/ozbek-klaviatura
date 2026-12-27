@@ -283,6 +283,16 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
         return k;
     }
 
+    /** Tizimning ∨ va 🌐 belgilari yoruğ fonda qoramtir, qoronğida oq bölsin. */
+    private void tintNavigationBar() {
+        if (Build.VERSION.SDK_INT < 30 || getWindow() == null || getWindow().getWindow() == null) return;
+        android.view.Window w = getWindow().getWindow();
+        android.view.WindowInsetsController c = w.getDecorView().getWindowInsetsController();
+        if (c == null) return;
+        int light = android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+        c.setSystemBarsAppearance(Theme.luminance(Theme.load(this).background) > 0.4 ? light : 0, light);
+    }
+
     private void openSettings() {
         openScreen(SettingsActivity.class);
     }
@@ -299,6 +309,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     public View onCreateInputView() {
         view = new KlaviaturaView(this);
         view.setListener(this);
+        tintNavigationBar();
         builtVersion = Prefs.version(this);
         selectLang(Prefs.currentLang(this), false);
         return view;
@@ -312,6 +323,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
     @Override
     public void onStartInputView(EditorInfo info, boolean restarting) {
         super.onStartInputView(info, restarting);
+        tintNavigationBar();
         resetComposingState();
         int cls = info.inputType & InputType.TYPE_MASK_CLASS;
         int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
@@ -345,6 +357,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             langs.clear();
             if (view != null) {
                 view.applyTheme(Theme.load(this));
+                tintNavigationBar();
                 view.loadSizes();
             }
         }
@@ -1395,7 +1408,7 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             rows.add(row);
         }
         List<Key> bottom = new ArrayList<>();
-        bottom.add(Key.special(Key.TO_LETTERS, "Klaviaturaga qaytiş", 1f));
+        bottom.add(Key.special(Key.TO_LETTERS, "Klaviaturaga qaytiş", 4f));
         rows.add(bottom);
         return rows;
     }

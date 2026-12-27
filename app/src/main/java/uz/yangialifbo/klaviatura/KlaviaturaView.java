@@ -73,6 +73,7 @@ public class KlaviaturaView extends View {
     private final Key[] suggestionKeys = new Key[8];
     private List<String> suggestions = new ArrayList<>();
     private boolean stripVisible = true;
+    private float letterRows, stretch = 1f;
     private final Key[] toolKeys = {
             new Key(Key.TOOL_CLIP, "", null, 1f), new Key(Key.TOOL_CONVERT, "", null, 1f),
             new Key(Key.TOOL_ONEHAND, "", null, 1f),
@@ -421,6 +422,11 @@ public class KlaviaturaView extends View {
     public void setRows(List<List<Key>> newRows, boolean isSymbols, Lang language) {
         cancelAllPresses();
         rows = newRows;
+        // Belgilar, emoji va panellar harflar qatlami bilan bir balandlikda — klaviatura sakramaydi.
+        float sum = 0;
+        for (List<Key> row : newRows) sum += rowFactor(row);
+        if (!isSymbols) letterRows = sum;
+        stretch = isSymbols && letterRows > sum && sum > 0 ? letterRows / sum : 1f;
         symbols = isSymbols;
         lang = language;
         layoutKeys(getWidth());
@@ -609,8 +615,12 @@ public class KlaviaturaView extends View {
 
     /** Qator balandligi: raqamlar qatori pastroq. */
     private float rowH(List<Key> row) {
-        if (row.isEmpty()) return rowHeight;
-        return rowHeight * (row.get(0).small ? 0.8f : row.get(0).rowScale);
+        return rowHeight * rowFactor(row) * stretch;
+    }
+
+    private static float rowFactor(List<Key> row) {
+        if (row.isEmpty()) return 1f;
+        return row.get(0).small ? 0.8f : row.get(0).rowScale;
     }
 
     private float rowTop(int index) {

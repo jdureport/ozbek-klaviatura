@@ -5,9 +5,9 @@ siz: bilan uçun ham qayerdasiz qanday
 u: ham bilan yerda hozir kişi
 biz: ham bilan uçun hozir birga
 ular: ham bilan uçun hozir keldi
-seni: yaxşi soğindim kutyapman sevaman körgim
-meni: kutib yaxşi ham kut tuşun
-sizni: kutyapman kutamiz tabriklayman yaxşi soğindim
+seni: kutyapman soğindim sevaman körgim ham
+meni: kutib ham kut tuşun eşit
+sizni: kutyapman tabriklayman kutamiz soğindim ham
 uni: ham yaxşi körib olib kim
 bizni: kutib ham kutyapti yaxşi
 ularni: ham olib körib yaxşi

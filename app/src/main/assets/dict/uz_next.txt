@@ -8393,9 +8393,9 @@ keçikib	olingan
 vaziyatning	jiddiy
 sen	ham qayerdasan bilan nima uçun
 biz	ham bilan uçun hozir birga
-seni	yaxşi soğindim kutyapman sevaman körgim
-meni	kutib yaxşi ham kut tuşun
-sizni	kutyapman kutamiz tabriklayman yaxşi soğindim
+seni	kutyapman soğindim sevaman körgim ham
+meni	kutib ham kut tuşun eşit
+sizni	kutyapman tabriklayman kutamiz soğindim ham
 bizni	kutib ham kutyapti yaxşi
 menga	ham yozing ber kerak yoqdi ayting
 senga	ham kerak aytaman yozaman beraman

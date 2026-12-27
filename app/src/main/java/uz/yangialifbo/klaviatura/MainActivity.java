@@ -132,6 +132,7 @@ public class MainActivity extends Activity {
         field.setHintTextColor(ui.muted);
         field.setTextColor(ui.text);
         field.setTextSize(17);
+        field.setTypeface(Fonts.regular(this));
         field.setMinLines(3);
         field.setGravity(Gravity.TOP | Gravity.START);
         field.setPadding(ui.px(14), ui.px(12), ui.px(14), ui.px(12));
