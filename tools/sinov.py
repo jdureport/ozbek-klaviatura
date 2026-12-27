@@ -58,10 +58,11 @@ def run(tag):
     sh(f'am start -n {PKG}/{CLS}MainActivity')
     time.sleep(4)
     shot(f'{tag}-1-bosh')
-    for _ in range(4):
+    for _ in range(8):
         text, b = field()
         if b and b[3] - b[1] > 60 * D:
             break
+        shot(f'{tag}-qidiruv')
         sh(f'input swipe {W // 2} 1500 {W // 2} 900 400')
     sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}')
     time.sleep(3)

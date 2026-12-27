@@ -1047,7 +1047,15 @@ public class KlaviaturaService extends InputMethodService implements KlaviaturaV
             setShown(new ArrayList<>(), "");
             return;
         }
-        setShown(dict.next(prev, SHOWN), "");
+        // Oxirgi sözlar qayta taklif qilinmaydi ("seni kutyapman seni…" kabi aylanib qolmasin).
+        List<String> list = dict.next(prev, SHOWN + 4);
+        InputConnection ic = getCurrentInputConnection();
+        CharSequence b = ic == null ? null : ic.getTextBeforeCursor(64, 0);
+        if (b != null) {
+            String[] w = lang.lower(b.toString()).trim().split("\\s+");
+            for (int i = Math.max(0, w.length - 4); i < w.length && list.size() > 1; i++) list.remove(w[i]);
+        }
+        setShown(new ArrayList<>(list.subList(0, Math.min(SHOWN, list.size()))), "");
     }
 
     private void refreshSuggestions() {
