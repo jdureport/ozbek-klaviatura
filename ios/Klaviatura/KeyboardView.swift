@@ -118,7 +118,7 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         let s = Self.strip, left = edges ? s * 1.05 : 0
         moreKey.rect = CGRect(x: 0, y: 0, width: left, height: s)
         hideKey.rect = CGRect(x: w - left, y: 0, width: left, height: s)
-        let slots = max(3, suggestions.count), slot = (w - 2 * left) / CGFloat(slots)
+        let slots = !edges && suggestions.count == 1 ? 1 : max(3, suggestions.count), slot = (w - 2 * left) / CGFloat(slots)
         suggestionKeys = suggestions.enumerated().map { i, t in
             let k = suggestionKeys.indices.contains(i) && suggestionKeys[i].text == t ? suggestionKeys[i] : Key(.suggestion, t)
             k.index = i

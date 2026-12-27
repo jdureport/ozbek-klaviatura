@@ -7,7 +7,8 @@ final class EkranSinov: XCTestCase {
     private let app = XCUIApplication()
     private let out = "/tmp/rasmlar"
     private let model = KeyboardView(frame: .zero)
-    private var width: CGFloat = 0, top: CGFloat = 0
+    private var width: CGFloat = 0, bottom: CGFloat = 0
+    private var top: CGFloat { bottom - model.totalHeight }   // T9 qatlami pastroq
     private var rows: Rows = []
 
     private func shot(_ n: String) {
@@ -82,7 +83,7 @@ final class EkranSinov: XCTestCase {
                 model.frame = CGRect(x: 0, y: 0, width: width, height: 302)
                 model.setRowHeight(52)
                 letters()
-                top = CGFloat(y) / scale + 8 - model.totalHeight
+                bottom = CGFloat(y) / scale + 8
                 print("klaviatura", top, model.totalHeight)
                 return true
             }
@@ -130,6 +131,7 @@ final class EkranSinov: XCTestCase {
         tap(.toLetters)
         letters()
         tap(.emojiKey)
+        Thread.sleep(forTimeInterval: 2)
         shot("kun-6-emoji")
         point(width / 16, KeyboardView.strip + 30).tap()
         check(value.hasSuffix("😀"), "emoji")
@@ -174,6 +176,8 @@ final class EkranSinov: XCTestCase {
         shot("tun-7-birqol")
         strip(-1, of: 3)
         tile(3)
+        write("a")
+        check(value.hasSuffix("a"), "bir qoldan keyin")
     }
 
     private func next(_ from: String) {
